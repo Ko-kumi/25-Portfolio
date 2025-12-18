@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>웹페이지 기반 목업 굿즈 컬렉션</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: linear-gradient(135deg, #f5f1eb 0%, #faf8f3 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #006633;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+
+        .goods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .goods-item {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .goods-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 102, 51, 0.2);
+        }
+
+        .goods-item h3 {
+            color: #006633;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .goods-preview {
+            background: #f5f1eb;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 250px;
+        }
+
+        .goods-preview svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #006633;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .download-btn:hover {
+            background: #055229;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 102, 51, 0.3);
+        }
+
+        .color-info {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .color-info h2 {
+            color: #006633;
+            margin-bottom: 20px;
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .color-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: #f5f1eb;
+            border-radius: 8px;
+        }
+
+        .color-swatch {
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .bg-cream { background: #f5f1eb; }
+        .bg-green { background: #006633; }
+        .bg-gold { background: #d4af37; }
+        .bg-red { background: #ff6b6b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>웹페이지 기반 목업 굿즈 컬렉션</h1>
+        <p class="subtitle">카페 웹사이트 디자인을 반영한 굿즈 디자인</p>
+
+        <div class="goods-grid">
+            <!-- 텀블러 -->
+            <div class="goods-item">
+                <h3>텀블러</h3>
+                <div class="goods-preview">
+                    <object data="tumbler_design.svg" type="image/svg+xml" style="width: 200px; height: 400px;">
+                        <img src="tumbler_design.svg" alt="텀블러 디자인" />
+                    </object>
+                </div>
+                <a href="tumbler_design.svg" download class="download-btn">SVG 다운로드</a>
+            </div>
+
+            <!-- 에코백 -->
+            <div class="goods-item">
+                <h3>에코백/토트백</h3>
+                <div class="goods-preview">
+                    <object data="ecobag_design.svg" type="image/svg+xml" style="width: 300px; height: 400px;">
+                        <img src="ecobag_design.svg" alt="에코백 디자인" />
+                    </object>
+                </div>
+                <a href="ecobag_design.svg" download class="download-btn">SVG 다운로드</a>
+            </div>
+
+            <!-- 스티커 세트 -->
+            <div class="goods-item">
+                <h3>스티커 세트</h3>
+                <div class="goods-preview">
+                    <div style="display: flex; flex-direction: column; gap: 20px; align-items: center;">
+                        <object data="sticker_logo.svg" type="image/svg+xml" style="width: 150px; height: 150px;"></object>
+                        <object data="sticker_badge_new.svg" type="image/svg+xml" style="width: 150px; height: 60px;"></object>
+                        <object data="sticker_star.svg" type="image/svg+xml" style="width: 100px; height: 100px;"></object>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                    <a href="sticker_logo.svg" download class="download-btn" style="font-size: 0.9rem; padding: 8px 16px;">로고</a>
+                    <a href="sticker_badge_new.svg" download class="download-btn" style="font-size: 0.9rem; padding: 8px 16px;">배지</a>
+                    <a href="sticker_star.svg" download class="download-btn" style="font-size: 0.9rem; padding: 8px 16px;">별</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="color-info">
+            <h2>사용된 색상 팔레트</h2>
+            <div class="color-grid">
+                <div class="color-item">
+                    <div class="color-swatch bg-cream"></div>
+                    <span>크림 #f5f1eb</span>
+                </div>
+                <div class="color-item">
+                    <div class="color-swatch bg-green"></div>
+                    <span>그린 #006633</span>
+                </div>
+                <div class="color-item">
+                    <div class="color-swatch bg-gold"></div>
+                    <span>골드 #d4af37</span>
+                </div>
+                <div class="color-item">
+                    <div class="color-swatch bg-red"></div>
+                    <span>레드 #ff6b6b</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,448 @@
+@charset "UTF-8";
+
+        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inconsolata:wght@200..900&display=swap');
+
+        .dm-serif-text-regular {
+            font-family: "DM Serif Text", serif;
+            font-weight: 400;
+            font-style: normal;
+        }
+        .dm-serif-text-regular-italic {
+            font-family: "DM Serif Text", serif;
+            font-weight: 400;
+            font-style: italic;
+        }
+        .song-myung-regular {
+            font-family: "Song Myung", serif;
+            font-weight: 400;
+            font-style: normal;
+        }
+        .changa-one-regular {
+            font-family: "Changa One", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+        }
+        .changa-one-regular-italic {
+            font-family: "Changa One", sans-serif;
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        .cantata-one-regular {
+            font-family: "Cantata One", serif;
+            font-weight: 400;
+            font-style: normal;
+        }
+        .merriweather-one {
+            font-family: "Merriweather", serif;
+            font-optical-sizing: auto;
+            font-weight: 300;
+            font-style: normal;
+            font-variation-settings:
+            "wdth" 100;
+        }
+
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            text-decoration: none;
+            list-style: none;
+            box-sizing: border-box;
+            color: white;
+        }
+        img {
+            display: block;
+        }
+        body .allwrap {
+            background: black;
+        }
+        h1,h2,h3,h4 {
+            font-family: "DM Serif Text", serif;
+            font-weight: 400;
+            font-style: normal;
+        }
+        h3 {
+            font-family: "DM Serif Display", serif;
+            font-style: italic;
+        }
+        p {
+            font-family: "Song Myung", serif;
+            font-weight: 400;
+            font-style: normal;
+        }
+        header a, section a {
+            text-decoration: none;
+            font-family: "Song Myung", serif;
+            font-weight: 400;
+            font-style: normal;
+        }
+
+
+        header {
+            width: 100%;
+            height: 700px;
+            position: relative;
+            background: url(../img/wcompanybanner01.png);
+            background-size: cover;
+        }
+
+        .wrap {
+            width: 100%;
+            height: 100px;
+            position: fixed;
+            z-index: 99999;
+        }
+        .wrap .logoout {
+            width: 120px;
+            height: 100px;
+            position: absolute;
+            left: 7%;
+            background: #000;
+        }
+        .wrap .logo {
+            width: 100px;
+            height: 100px;
+            position: absolute;
+            background: url(../img/Wcompanylogo.png);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            left: 10px;
+            
+        }
+        .wrap .bng {
+            width: 100%;
+            height: 100px;
+            background: rgba(255,255,255,0.5);
+            background: rgba(39, 140, 255, 0.308);
+        }
+        .wrap ul {
+            width: 100%;
+            height: 100px;
+            overflow: hidden;
+        }
+        .wrap li {
+            float: right;
+            width: 7%;
+            height: 100px;
+            line-height: 100px;
+            text-align: center;
+        }
+        .wrap li a {
+            display: block;
+            height: 100%;
+            width: 100%;
+            color: aliceblue;
+            
+            font-family: "Merriweather", serif;
+            font-optical-sizing: auto;
+            font-weight: 300;
+            font-style: normal;
+            font-variation-settings:
+            "wdth" 100;
+        }
+        .wrap li:last-child {
+            background: #000;
+        }
+        .wrap li a:hover {
+            background: #000;
+            color: white;
+        }
+
+        .intro {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .intro h1 {
+            font-size: 6em;
+            color: rgb(36, 120, 247);
+            font-family: "Cantata One", serif;
+            font-weight: 400;
+            font-style: italic;
+            -webkit-text-stroke: 1.5px rgb(25, 0, 255);
+;
+        }
+
+
+        section {
+            width: 100%;
+        }
+ 
+        
+        .bootwrap {
+            width: 70%;
+            margin: 50px auto;
+        }
+
+        .intro2 {
+            width: 70%;
+            margin: 80px auto;
+            text-align: center;
+        }
+
+        .smallmenu {
+            width: 80%;
+            height: 50px;
+            margin: 50px auto;
+            border-bottom: 1pt solid white;
+        }
+        .smallmenu ul {
+            width: 50%;
+            height: 50px;
+            margin: auto;
+            text-align: center;
+        }
+        .smallmenu ul li {
+            float: left;
+            width: 33.333333%;
+            height: 50px;
+            line-height: 50px;
+            border: 1px solid white;
+            border-right: 0;
+        }
+        .smallmenu ul li:last-child {
+            border-right: 1px solid white;
+        }
+        .smallmenu li a {
+            display: block;
+            width: 100%;
+            height: 100%;
+            color: #000;
+            background: darkcyan;
+            font-size: 1.3em;
+        }
+        .smallmenu li:first-child a {
+            color: #000;
+            background: cyan;
+        }
+        
+        .promenu01 {
+            width: 80%;
+            height: 400px;
+            margin: auto;
+            border-bottom: 1px solid white;
+        }
+        .promenu01 .proimg {
+            width: 50%;
+            height: 90%;
+            float: left;
+            margin-right: 5%;
+            background: url(../img/insidewarptrain.png);
+        }
+        .promenu01 .textbox h1{
+            font-size: 3.2em;
+        }
+
+        .pros {
+            width: 80%;
+            height: 650px;
+            margin: 50px auto 0;
+            text-align: center;
+            border-bottom: 1px solid white;
+            clear: both;
+        }
+        .pros p {
+            margin-bottom: 30px;
+        }
+        .pros li {
+            float: left;
+            width: 32%;
+            height: 200px;
+            margin: 0 2% 20px 0;
+            border: 3px solid rgb(0, 119, 255);
+            background: white;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, .5);
+        }
+        .pros li div {
+            float: left;
+        }
+        .pros li:nth-child(3n) {
+            margin-right: 0;
+        }
+        .proimage {
+            width: 70%;
+            height: 100%;
+        }
+        .procontent {
+            padding-top: 30px;
+            width: 30%;
+            height: 100%;
+            color: #000;
+        }
+        .procontent p {
+            color: #000;
+        }
+
+        .pros li:nth-child(1) .proimage {
+            background: url(../img/01.jpg) no-repeat center / cover;
+        }
+        .pros li:nth-child(2) .proimage {
+            background: url(../img/02-2.png);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .pros li:nth-child(3) .proimage {
+            background: url(../img/03.png);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .pros li:nth-child(4) .proimage {
+            background: url(../img/04.jpg);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .pros li:nth-child(5) .proimage {
+            background: url(../img/05.jpg);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .pros li:nth-child(6) .proimage {
+            background: url(../img/06.jpg);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .proabout {
+            width: 80%;
+            height: 500px;
+            margin: 50px auto 0;
+            text-align: center;
+            border-bottom: 1px solid white;
+        }
+        .proabout p {
+            margin-bottom: 20px;
+        }
+        .proabout li {
+            float: left;
+            width: 47.5%;
+            height: 150px;
+            margin: 0 5% 20px 0;
+        }
+        .proabout li:nth-child(2n) {
+            margin-right: 0;
+        }
+        .inner {
+            width: 300px;
+            height: 400px;
+        }
+        .inner div {
+            width: 200px;
+            height: 100%;
+            background: white;
+            margin: 0 5% 0 7%;
+            float: left;
+            background: gray;
+        }
+        .inner:first-child div {
+            background: url(../img/face_man.png);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: contain;
+        }
+        .inner:nth-child(2) div {
+            background: url(../img/face_woman1.png);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: contain;
+        }
+        .inner:nth-child(3) div {
+            background: url(../img/face_woman2.png);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: contain;
+        }
+        .inner:last-child div {
+            background: url(../img/face_man.png);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: contain;
+        }
+        .inner h2, .inner p {
+            margin-top: 3%;
+            text-align: left;
+        }
+
+        .con {
+            width: 100%;
+            height: 300px;
+            background: url(../img/WtrainGPT.png);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            position: relative;
+        }
+        .con p{
+            width: 150px;
+            height: 200px;
+            background: rgba(255,255,255,0.5);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .info {
+            width: 80%;
+            height: 400px;
+            margin: 50px auto 0;
+            text-align: center;
+        }
+        .info p {
+            margin-bottom: 50px;
+        }
+        .imginfo {
+            width: 60%; /*576px*/
+            height: 200px;
+            margin: auto;
+        }
+        .imginfo li {
+            float: left;
+            width: 33%; 
+            height: 130px;
+            background: gray;
+        }
+        .imginfo li:first-child {
+            background: url(../img/projectmoonlogo.png);
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        .imginfo li:nth-child(2) {
+            background: url(../img/libraryofluinaicon.png);
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        .imginfo li:nth-child(3) {
+            background: url(../img/limbuscompanyicon.png);
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        
+
+
+        footer {
+            width: 100%;
+            height: 200px;
+            background: rgb(13, 34, 92);
+            text-align: center;
+        }
+        footer h3 {
+            margin-top: 30px;
+            color: white;
+            font-style: italic;
+        }
+        footer .textb {
+            padding: 50px 0;
+        }
+        

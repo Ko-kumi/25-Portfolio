@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>포트폴리오</title>
+    <link rel="icon" type="image/jpg" href="images/j-1.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> 
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">Portfolio</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>PortProlio</h1>
+            <div class="hero-tags">
+                <span class="tag">UI/UX Design</span>
+                <span class="tag">Figma</span>
+                <span class="tag">HTML/CSS</span>
+                <span class="tag">jQuery</span>
+            </div>
+            <a href="#projects" class="cta-button">프로젝트 보기</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content fade-in">
+                <div class="about-text">
+                    <h3>웹 디자인과 개발을 공부하는 주원형입니다</h3>
+                    <p>안녕하세요 웹 디자인과 프론트엔드 개발에 관심이 많은 학생입니다.</p>
+                    <p>Figma를 활용한 UI/UX 디자인부터 HTML, CSS, jQuery를 이용한 웹 개발까지 다양한 프로젝트를 진행하며 실력을 키워가고 있습니다.</p>
+                    <p>사용자 경험을 고려한 직관적인 인터페이스 설계와 인터랙티브한 웹 페이지를 구현는 것을 목표로 노력하고 있습니다.</p>
+                </div>
+                <div class="skills">
+                    <div class="skill-item">
+                        <h4>UI/UX Design</h4>
+                        <p>Figma를 활용한 인터페이스 디자인</p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Front-end</h4>
+                        <p>HTML, CSS, JavaScript</p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>jQuery</h4>
+                        <p>인터랙티브 웹 구현</p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Photoshop, Illustrator</h4>
+                        <p>이미지 편집 기술</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card fade-in" data-category="design">
+                    <div class="project-image"><img src="images/figma.png" alt="figmalogo"></div>
+                    <div class="project-content">
+                        <h3>Figma 디자인 프로젝트</h3>
+                        <p>사용자 중심의 UI/UX를 고려한 웹 인터페이스 디자인 작업입니다.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Figma</span>
+                            <span class="project-tag">UI Design</span>
+                            <span class="project-tag">UX</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in" data-category="web">
+                    <div class="project-image"><img src="images/code.png" alt="codelogo"></div>
+                    <div class="project-content">
+                        <h3>인터랙티브 웹페이지</h3>
+                        <p>HTML, CSS, jQuery를 활용하여 제작한 반응형 웹페이지입니다.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">HTML</span>
+                            <span class="project-tag">CSS</span>
+                            <span class="project-tag">jQuery</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in" data-category="upcoming">
+                    <div class="project-image"><img src="images/unity.png" alt="unity"></div>
+                    <div class="project-content">
+                        <h3>게임제작</h3>
+                        <p>유니티를 이용해 만든 게임.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">unity</span>
+                            <span class="project-tag">c++</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">  
+        <div class="container">
+            <h2 class="section-title">감사합니다.</h2>
+            <div class="contact-content fade-in">
+                <p>궁금한 점이 있으시면<br>언제든지 연락 주세요</p>
+                <div class="contact-links">
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=juwonhyeong@gmail.com" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="contact-link">
+                        <i class="fas fa-envelope"></i> Gmail로 보내기
+                    </a>
+                    <button onclick="copyEmail()" class="contact-link copy-btn">
+                        <i class="fas fa-copy"></i> 이메일 복사
+                    </button>
+                </div>
+                <p class="email-display">juwonhyeong@gmail.com</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>본 페이지는 상업적 목적이 아닌 개인 포트폴리오용으로 제작되었습니다.</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="projectModal" class="modal">
+        <div class="modal-wrapper">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <div class="project-counter" id="projectCounter">1 / 3</div>
+            
+            <button class="nav-arrow left" id="prevBtn" onclick="prevProject()">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <div class="devices-container" id="devicesContainer">
+                <!-- 디바이스가 여기에 동적으로 삽입됩니다 -->
+            </div>
+
+            <button class="nav-arrow right" id="nextBtn" onclick="nextProject()">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <div class="project-info" id="projectInfo">
+                <h3 id="projectName">프로젝트 이름</h3>
+                <p id="projectDesc">프로젝트 설명</p>
+            </div>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>

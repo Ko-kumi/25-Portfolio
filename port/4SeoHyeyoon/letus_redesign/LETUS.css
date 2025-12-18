@@ -1,0 +1,548 @@
+/* 폰트 및 기본 설정 */
+:root {
+    --primary-color: #ff4532; /* 원본에 더 가까운 주황/레드 */
+    --secondary-bg: #fff8f5; /* Hero 섹션 배경색 */
+    --dark-color: #333;
+    --text-color: #666; /* 일반 텍스트 색상 */
+    --white-color: #ffffff;
+    --border-color: #f0f0f0;
+    --box-shadow-card: 0 0 10px rgba(0, 0, 0, 0.05); /* 서비스 카드 그림자 약하게 */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Pretendard', sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+    background-color: var(--white-color);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.3s;
+}
+
+/* --- 1. Header & Navigation --- */
+header {
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 0;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 30px;
+}
+
+.main-nav ul {
+    display: flex;
+    gap: 30px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--dark-color);
+}
+
+.contact-btn {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* --- 2. Main Hero Section (가장 크게 변경) --- */
+.hero-section {
+    position: relative;
+    /* 배경 그라데이션 적용 및 색상 조정 */
+    background: linear-gradient(to right, #ffffff 0%, var(--secondary-bg) 100%);
+    padding: 80px 0 100px;
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    padding-left: 5%; /* 좌측 여백 추가 */
+}
+
+.slogan-eng {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 5px;
+    color: var(--primary-color);
+}
+
+.slogan-main {
+    font-size: 55px; /* 폰트 크기 키움 */
+    font-weight: 800; /* 원본 이미지의 굵은 폰트 */
+    line-height: 1.2;
+    color: var(--dark-color);
+    margin-bottom: 15px;
+    width: 60%; /* 텍스트가 왼쪽 영역에 머물도록 */
+}
+
+.slogan-sub {
+    font-size: 17px;
+    color: var(--dark-color);
+    margin-bottom: 30px;
+}
+
+.action-btn {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    padding: 12px 35px; /* 버튼 사이즈 키움 */
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgba(255, 69, 50, 0.3); /* 버튼에 그림자 추가 */
+}
+
+/* Hero 이미지 영역 (가구 박스 비주얼) */
+.hero-image-box {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 600px;
+    height: 100%;
+    /* 이미지 대신 배경 색상 및 형태를 재현 */
+    background: url('imgs/main.jpg') no-repeat right center/80%;
+   
+    z-index: 5;
+    /* Hero 비주얼 자체의 그림자 (이미지 외곽의 주황색 그림자) */
+    box-shadow: -10px 0 20px rgba(255, 69, 50, 0.1); 
+}
+
+.letus-tag {
+    position: absolute;
+    bottom: 25%;
+    right: 15%;
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--white-color);
+    background-color: var(--primary-color);
+    padding: 5px 15px;
+    border-radius: 5px;
+    transform: rotate(-5deg); /* 살짝 기울임 */
+}
+
+/* --- 2. Main Hero Section (style.css) 중 .quick-icons 수정/추가 --- */
+
+.quick-icons {
+    position: fixed; /* 페이지 스크롤과 무관하게 고정 */
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 100;
+}
+
+/* 🌟 아이콘 공통 스타일 */
+.icon-chat, .icon-phone {
+    display: block; /* a 태그를 블록 요소로 변경 */
+    width: 50px;
+    height: 50px;
+    background-color: var(--primary-color); /* 주황색 배경 */
+    border-radius: 50%;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    /* 내부 이미지 정렬 */
+    background-size: 60%; 
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 0.2s; /* 호버 효과 추가 */
+}
+
+.icon-chat:hover, .icon-phone:hover {
+    transform: scale(1.05); /* 마우스 오버 시 살짝 커짐 */
+}
+
+/* 🌟 전화 아이콘 (배경 이미지 경로 가정) */
+.icon-phone {
+    /* 원본 이미지에 맞게 채팅 아이콘을 위에 둡니다. */
+    background-image: url('imgs/btn.png'); 
+}
+/* 🌟 채팅 아이콘 (배경 이미지 경로 가정) */
+
+/* --- 3. Introduction Section --- */
+.intro-section {
+    padding: 50px 0;
+    text-align: center;
+}
+
+.intro-section h2 {
+    font-size: 30px;
+    color: var(--dark-color);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.intro-section p {
+    font-size: 16px;
+    color: var(--text-color);
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+/* --- 4. Service Section --- */
+.service-section {
+    padding-bottom: 80px;
+}
+
+.service-grid {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+}
+
+.service-card {
+    flex: 1;
+    max-width: 350px;
+    background-color: var(--white-color);
+    border-radius: 5px; /* 원본은 각진 형태 */
+    border: 1px solid var(--border-color);
+    box-shadow: var(--box-shadow-card);
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow 0.3s;
+}
+
+.service-card:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card-image-placeholder {
+    height: 200px;
+    background-color: #f1f1f1;
+    background-size: cover;
+    background-position: center;
+}
+/* 이미지 배경 URL 설정 */
+.service-card:nth-child(1) .card-image-placeholder { background-image: url('imgs/service1.png');}
+.service-card:nth-child(2) .card-image-placeholder { background-image: url('imgs/service2.png'); }
+.service-card:nth-child(3) .card-image-placeholder {background-image: url('imgs/service3.png'); }
+
+
+.service-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark-color);
+    padding: 15px 20px 5px;
+}
+
+.service-card p {
+    font-size: 14px;
+    color: var(--text-color);
+    padding: 0 20px 10px;
+    min-height: 50px;
+    line-height: 1.4;
+}
+
+/* 더보기 링크 스타일 (CSS로 오른쪽 화살표 재현) */
+.more-link {
+    display: flex;
+    justify-content: flex-end; /* 오른쪽 정렬 */
+    align-items: center;
+    padding: 5px 20px 15px;
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* 오른쪽 화살표 아이콘 (CSS Pseudo-element 사용) */
+.more-link::after {
+    content: '\2192'; /* 오른쪽 화살표 유니코드 */
+    margin-left: 5px;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--primary-color);
+}
+
+/* --- 5. Banner Section (물류 조회) --- */
+.banner-section {
+    /* 원본 이미지의 배경 색상과 텍스트를 살리기 위해 배경 이미지 사용 가정 */
+    background: url('imgs/baa2.png') no-repeat center center/cover;
+    height: 250px; /* 높이 키움 */
+    display: flex;
+    align-items: center;
+    margin-top: 50px;
+}
+
+banner-content {
+    display: flex;
+    
+    /* 🌟 버튼만 있으므로, 버튼을 컨테이너의 오른쪽 끝으로 보냅니다. */
+    justify-content: flex-end; 
+    
+    /* 세로 중앙 정렬은 유지 */
+    align-items: center;
+
+    /* 컨테이너 전체 너비를 사용하도록 설정 */
+    width: 100%; 
+}
+
+
+
+
+
+.delivery-btn {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    padding: 15px 35px; /* 버튼 사이즈 키움 */
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 700;
+    float: right;
+   
+    
+}
+
+/* --- 6. Partner Section --- */
+.partner-section {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.partner-section h3 {
+    font-size: 20px;
+    color: var(--dark-color);
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.partner-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px; /* 간격 줄임 */
+}
+
+.logo-item {
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--white-color);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    flex: 1;
+    max-width: 250px;
+    height: 80px; /* 높이 고정 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-item img {
+    width: 100%;
+    height: auto;
+    max-height: 40px;
+    object-fit: contain;
+}
+
+/* --- 7. Footer (가장 많이 변경) --- */
+footer {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    padding: 40px 0 20px; /* 상하 패딩 조정 */
+    margin-top: 50px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-areas:
+        "links links sns"
+        "info info info";
+    gap: 15px;
+    align-items: start;
+}
+
+.footer-links {
+    grid-area: links;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.footer-info {
+    grid-area: info;
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.footer-sns {
+    grid-area: sns;
+    display: flex;
+    justify-content: flex-end; /* 오른쪽으로 배치 */
+    gap: 10px;
+    align-items: center;
+}
+
+.sns-icon {
+    width: 25px;
+    height: 25px;
+    background: url('imgs/icon2.png')
+    border-radius: 50%;
+    opacity: 0.8;
+    /* 실제 SNS 아이콘 대신 임시 배경 */
+}
+/* --- 5. Banner Section (물류 조회) 수정 --- */
+.banner-section {
+    background: url('imgs/baa2.png') no-repeat center center/cover;
+    height: 250px;
+    display: flex;
+    align-items: center;
+    margin-top: 50px;
+
+    /* 🌟 패럴랙스 효과를 위한 핵심 코드 */
+    **background-attachment: fixed;**
+}
+
+/* --- 6. Partner Section 수정/추가 --- */
+
+.partner-logos-wrapper {
+    overflow: hidden; /* 영역 밖으로 나가는 로고 숨김 */
+    white-space: nowrap; /* 내부 요소들을 한 줄에 배치 */
+    margin-top: 30px;
+    **display: flex;** /* 내부 로고 그룹들을 가로로 배치 */
+}
+
+.partner-logos.marquee {
+    display: flex;
+    gap: 30px; /* 로고 간 간격 */
+    animation: scroll-left 40s linear infinite; /* 애니메이션 적용 */
+    padding-right: 30px; /* 로고 복제 시 끊김 방지를 위한 오른쪽 간격 */
+}
+
+.logo-item {
+    /* 기존 스타일 유지 (flex-shrink: 0 추가) */
+    flex-shrink: 0; /* 로고가 찌그러지지 않도록 설정 */
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--white-color);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    width: 200px; /* 로고 아이템 너비 고정 */
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 🌟 무한 스크롤을 위한 Keyframe 애니메이션 정의 */
+@keyframes scroll-left {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-100%); /* 로고 그룹 너비만큼 왼쪽으로 이동 */
+    }
+}
+
+/* 마우스 오버 시 애니메이션 일시 정지 (선택 사항) */
+.partner-logos-wrapper:hover .partner-logos.marquee {
+    animation-play-state: paused;
+}
+
+/* 🌟 기존 .partner-logos 스타일은 주석 처리 또는 제거 */
+/* .partner-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px; 
+} */
+
+/* --- 반응형 기본 설정 --- */
+@media (max-width: 992px) {
+    .header-container {
+        flex-direction: column;
+    }
+    .main-nav ul {
+        gap: 15px;
+        margin: 10px 0;
+    }
+
+    .slogan-main {
+        font-size: 40px;
+        width: 100%;
+        text-align: center;
+    }
+    .slogan-sub {
+        text-align: center;
+    }
+    .hero-content {
+        padding-left: 0;
+        text-align: center;
+    }
+    .hero-image-box {
+        display: none;
+    }
+
+    .service-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .partner-logos {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    .logo-item {
+        max-width: 45%;
+    }
+
+    .footer-container {
+        grid-template-areas:
+            "links"
+            "sns"
+            "info";
+        text-align: center;
+    }
+    .footer-sns {
+        justify-content: center;
+    }
+}
+/* --- 1. Header & Navigation (style.css)에 추가 --- */
+
+.main-nav ul li a {
+    /* 기존 스타일 (마우스가 올라가 있지 않을 때) */
+    font-weight: 500; /* 기본 굵기 */
+    transition: font-weight 0.2s ease; /* 굵기가 변할 때 부드러운 효과 추가 */
+    color: var(--dark-color);
+}
+
+.main-nav ul li a:hover {
+    /* 🌟 마우스를 올렸을 때 적용되는 스타일 */
+    font-weight: 700; /* 더 두꺼운 굵기 (Bold)로 변경 */
+    color: var(--primary-color); /* 선택적으로 색상도 변경하여 강조 */
+}

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="wimg/popicon.png">
+    <title>왓챠</title>
+    <link rel="stylesheet" href="pops.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" >    
+</head>
+<body>
+    <header>
+        <div class="menu">
+            <div class="logo-menu">
+            <h2 class="logo">WATCHA</h2>
+                <ul>
+                    <li><a href="#" class="fff">구독</a></li>
+                    <li><a href="#">개별구매</a></li>
+                    <li><a href="#">키즈</a></li>
+                    <li><a href="#">왓챠파티</a></li>               
+                </ul>
+            </div>
+            <div class="login-menu">
+                <ul class="box-ul">
+                    <li><input type="search"  placeholder="오늘은 가족 어떠세요?" class="input01"   onclick="location.href='pop2.html'" ></li>
+                    <li></li>
+                    <li><a href="#"> <div class="menu3">로그인/회원가입</div></a></li>
+                </ul>        
+            </div>
+        </div>
+    </header>
+
+<section class="main-banner">
+    <!--큰 사진-->
+    <!-- <div class="mov-banner">
+        <video src="wimg/mov.mp4" autoplay muted></video>
+    </div>
+   <style>
+       .mov-banner {
+    width:600px;
+    height:350px;
+    border:3px solid rgba(255,255,255,0.5);
+    position:absolute;
+    top:400px;
+    left:200px;
+    z-index:999999;
+    overflow:hidden;
+    border-radius:12px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.4);
+    transition:all 0.4s ease;
+    background:rgba(0,0,0,0.2);
+    backdrop-filter:blur(6px);
+}
+
+/* 🎬 비디오 */
+.mov-banner video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform 0.5s ease, filter 0.4s ease;
+}
+
+/* 🪞 hover 시 확대, 밝기 강조 */
+.mov-banner:hover {
+    transform:scale(1.05);
+    box-shadow:0 8px 35px rgba(0,0,0,0.7);
+}
+
+.mov-banner:hover video {
+    transform:scale(1.1);
+    filter:brightness(1.08) contrast(1.1);
+}
+
+/* 💡 빛 반사 효과 */
+.mov-banner::after {
+    content:"";
+    position:absolute;
+    top:0;
+    left:-60%;
+    width:40%;
+    height:100%;
+    background:linear-gradient(120deg,rgba(255,255,255,0.15) 0%,rgba(255,255,255,0) 80%);
+    transform:skewX(-25deg);
+    transition:0.8s;
+    pointer-events:none;
+}
+.mov-banner:hover::after {
+    left:120%;
+    transition:0.8s;
+}
+
+/* 🩷 왓챠 컬러 그라데이션 라인 */
+.mov-banner::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    background:linear-gradient(135deg,rgba(255,30,124,0.5),rgba(255,255,255,0.1));
+    opacity:0;
+    transition:opacity 0.4s ease;
+    pointer-events:none;
+}
+.mov-banner:hover::before {
+    opacity:1;
+}
+
+/* ▶️ 재생버튼 효과 */
+.mov-banner::marker { display:none; } /* 혹시 브라우저 기본 제거 */
+.mov-banner::selection { background:none; } /* 텍스트 선택 막기 */
+
+.mov-banner::content { display:none; } /* Safari 대비 */
+
+.mov-banner::part(button) { display:none; } /* 브라우저 기본 버튼 제거 */
+
+.mov-banner::after,
+.mov-banner::before {
+    pointer-events:none;
+}
+
+.mov-banner .play-icon {
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%) scale(0.8);
+    width:80px;
+    height:80px;
+    background:rgba(0,0,0,0.4);
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:all 0.3s ease;
+    opacity:0;
+}
+    </style>-->
+</section>
+<div class="slider">
+  <button class="arrow left" id="prevBtn">&#10094;</button>
+  <img id="slide" src="" alt="슬라이드 이미지">
+  <button class="arrow right" id="nextBtn">&#10095;</button>
+  
+</div>
+
+<section class="sh-con">
+    <div class="main-banner2"></div><!--가로긴 사진-->
+    <h3>박성철님이 시청중인 콘텐츠</h3>
+    <ul>
+        <li><img src="wimg/my1.svg" alt="">
+            <hr>
+        <div class="box">
+            <a href="#none" class="i">i</a>
+            <a href="#none">|</a>
+           <a href="#none"><i class="fa-solid fa-ellipsis-vertical"></i></a>
+        </div></li>
+    
+        <li><img src="wimg/my4.svg" alt="">
+            <hr>
+       <div class="box">
+            <a href="#none" class="i">i</a>
+            <a href="#none">|</a>
+           <a href="#none"><i class="fa-solid fa-ellipsis-vertical"></i></a>
+        </div></li>    
+        <li><img src="wimg/my 3.svg" alt="">
+            <hr>
+       <div class="box">
+            <a href="#none" class="i">i</a>
+            <a href="#none">|</a>
+           <a href="#none"><i class="fa-solid fa-ellipsis-vertical"></i></a>
+        </div></li>
+    </ul>
+</section>
+
+<section class="main">
+    <div class="main-con">
+        <ul>
+    <li><h3>겨울에 무조건 봐야하는 콘텐츠</h3>
+        <p>빨리 들어와서 보고싶은 콘텐츠를 골라보세요!</p>
+        <img src="wimg/main 1.png" alt="">
+    </li>
+      <li><h3>왓챠 최고의 인기작</h3>
+        <p>어떤걸 고를지 모르겠다면 여기서 골라보세요!</p>
+         <img src="wimg/main2.svg" alt="">
+    </li>
+      <li><h3>범죄도시</h3>
+        <p>여기서 범죄도시 시리즈 몰아보세요!</p>
+        <img src="wimg/main3.svg" alt="">
+    </li>
+        </ul>
+        </div>
+        <div class="mov">
+            <ul>
+            <li><a href="#">전체</a></li>
+            <li><a href="#">영화</a></li>
+            <li><a href="#">시리즈</a></li>
+            <li><a href="#">베리어프리</a></li>
+            </ul>
+        </div>
+        <div class="list list1">
+             <h3>다시보기 추천 콘텐츠</h3>
+            <ul>
+                <li><a href="#none"><img src="wimg/list.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/list2.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/list3.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/list4.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/list5.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/list6.svg" alt=""></a></li>
+            </ul>
+        </div><!--list list1-->
+        <div class="list list1">
+             <h3>매주 기다리는 요즘 예능</h3>
+            <ul>
+                <li><a href="#none"><img src="wimg/y.png" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/y2.png" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/y3.png" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/y4.png" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/y5.png" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/y6.png" alt=""></a></li>
+                
+        </div><!--list list1-->
+        <div class="list list2">
+             <h3>회원님을 위한</h3>
+            <ul>
+                <li><a href="#none"><img src="wimg/화면 캡처 2025-10-29 164436.png" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/화면 캡처 2025-10-29 164559.png" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/화면 캡처 2025-10-29 164707.png" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/화면 캡처 2025-10-29 164922.png" alt=""></a></li>
+                
+            </ul>
+    <div class="con-infor">
+        <div class="text">
+          <!-- <h3>폭군의 셰프</h3>
+            <p>조선으로 떨어진 천재 셰프, 왕의 식탁을 바꾸다.  
+요리로 운명을 바꾼 한 남자의 특별한 레시피가 시작된다.</p>-->
+        </div>
+    </div>
+        </div><!--list list1-->
+                <div class="list list3">
+             <h3>코미디</h3>
+            <ul>
+                <li><a href="#none"><img src="wimg/comd.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/comd2.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/comd3.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/comd4.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/comd5.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/list5.svg" alt=""></a></li>
+            
+            </ul>
+        </div><!--list list1-->
+        <div class="list list4">
+             <h3>가장 많이 본</h3>
+             <ul>
+                <li><a href="#none"><img src="wimg/last.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/last2.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/last3.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/last4.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/last5.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/last6.svg" alt=""></a></li>
+            </ul>
+        </div><!--list list1-->   
+</section>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-text">
+      <p>
+        <a href="#">왓챠피디아 서비스 이용 약관</a> |
+        <a href="#">개인정보 처리 방침</a> |
+        <a href="#">왓챠 서비스 이용 약관</a> |
+        <a href="#">청소년 보호정책</a> |
+        <a href="#">고객센터</a> |
+        <a href="#">채용정보</a>
+      </p>
+      <p>고객센터(이용 및 결제 문의): cs@watcha.co.kr / 02-515-9985 (유료)</p>
+      <p>광고 문의: ad-sales@watcha.com / 최신 광고 소개서</p>
+      <p>제휴 및 대외 협력: https://watcha.team/contact</p>
+      <p>B2B 구독권 구매 문의: b2b-sales@watcha.com</p>
+      <p>주식회사 왓챠 | 대표 박태훈 | 서울특별시 서초구 강남대로 343 신덕빌딩 3층</p>
+      <p>사업자등록번호 211-88-66013 | 통신판매업 신고번호 제2019-서울서초-0965호</p>
+      <p>호스팅 서비스 제공자: 아마존웹서비스코리아 유한회사</p>
+      <p style="margin-top:10px; color:#666;">WATCHA Copyright © 2025 by Watcha, Inc. All rights reserved.</p>
+    </div>
+    <div class="footer-icon">
+      <img src="wimg/icon.svg" alt="">      
+      <img src="wimg/icon2.svg" alt="">      
+      <img src="wimg/icon3.svg" alt="">      
+     
+    </div>
+  </div>
+</footer>
+<script>
+    const images = [
+  "wimg/WATCHA-1-1.jpg",
+  "wimg/WATCHA-2 (1).jpg",
+  "wimg/WATCHA-3 (1).jpg"
+];
+
+let current = 0;
+const slide = document.getElementById("slide");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+let slideInterval; // 자동 슬라이드 제어용 변수
+
+// 이미지 미리 로드 (깜빡임 방지)
+images.forEach(src => {
+  const img = new Image();
+  img.src = src;
+});
+
+// 슬라이드 변경 함수
+function showSlide(index) {
+  slide.style.opacity = 0;
+  setTimeout(() => {
+    slide.src = images[index];
+    slide.style.opacity = 1;
+  }, 250);
+}
+
+// 다음 슬라이드
+function nextSlide() {
+  current = (current + 1) % images.length;
+  showSlide(current);
+}
+
+// 이전 슬라이드
+function prevSlide() {
+  current = (current - 1 + images.length) % images.length;
+  showSlide(current);
+}
+
+// 자동 슬라이드 시작
+function startSlide() {
+  slideInterval = setInterval(nextSlide, 4000);
+}
+
+// 자동 슬라이드 멈춤
+function stopSlide() {
+  clearInterval(slideInterval);
+}
+
+// 초기 설정
+slide.src = images[current];
+startSlide();
+
+// 버튼 이벤트
+nextBtn.addEventListener("click", () => {
+  stopSlide();
+  nextSlide();
+  startSlide();
+});
+
+prevBtn.addEventListener("click", () => {
+  stopSlide();
+  prevSlide();
+  startSlide();
+});</script>
+</body>
+</html>

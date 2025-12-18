@@ -1,0 +1,816 @@
+/*!
+ * fullPage 4.0.29
+ * https://github.com/alvarotrigo/fullPage.js
+ *
+ * @license GPLv3 for open source use only
+ * or Fullpage Commercial License for commercial use
+ * http://alvarotrigo.com/fullPage/pricing/
+ *
+ * Copyright (C) 2021 http://alvarotrigo.com/fullPage - A project by Alvaro Trigo
+ */
+html.fp-enabled,
+.fp-enabled body {
+    margin: 0;
+    padding: 0;
+    overflow:hidden;
+
+    /*Avoid flicker on slides transitions for mobile phones #336 */
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+}
+.fp-section {
+    position: relative;
+    -webkit-box-sizing: border-box; /* Safari<=5 Android<=3 */
+    -moz-box-sizing: border-box; /* <=28 */
+    box-sizing: border-box;
+    height: 100%;
+    display: block;
+}
+.fp-slide {
+    float: left;
+}
+.fp-slide, .fp-slidesContainer {
+    height: 100%;
+    display: block;
+}
+.fp-slides {
+    z-index:1;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    -webkit-transition: all 0.3s ease-out; /* Safari<=6 Android<=4.3 */
+    transition: all 0.3s ease-out;
+}
+.fp-table{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+}
+.fp-slidesContainer {
+    float: left;
+    position: relative;
+}
+.fp-controlArrow {
+    -webkit-user-select: none; /* webkit (safari, chrome) browsers */
+    -moz-user-select: none; /* mozilla browsers */
+    -khtml-user-select: none; /* webkit (konqueror) browsers */
+    -ms-user-select: none; /* IE10+ */
+    position: absolute;
+    z-index: 4;
+    top: 50%;
+    cursor: pointer;
+    margin-top: -38px;
+    -webkit-transform: translate3d(0,0,0);
+    -ms-transform: translate3d(0,0,0);
+    transform: translate3d(0,0,0);
+}
+.fp-prev{
+    left: 15px;
+}
+.fp-next{
+    right: 15px;
+}
+.fp-arrow{
+    width: 0;
+    height: 0;
+    border-style: solid;
+}
+.fp-arrow.fp-prev {
+    border-width: 38.5px 34px 38.5px 0;
+    border-color: transparent #fff transparent transparent;
+}
+.fp-arrow.fp-next {
+    border-width: 38.5px 0 38.5px 34px;
+    border-color: transparent transparent transparent #fff;
+}
+.fp-notransition {
+    -webkit-transition: none !important;
+    transition: none !important;
+}
+#fp-nav {
+    position: fixed;
+    z-index: 100;
+    top: 50%;
+    opacity: 1;
+    transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    -webkit-transform: translate3d(0,-50%,0);
+    pointer-events: none; 
+}
+#fp-nav.fp-right {
+    right: 17px;
+}
+#fp-nav.fp-left {
+    left: 17px;
+}
+.fp-slidesNav{
+    position: absolute;
+    z-index: 4;
+    opacity: 1;
+    -webkit-transform: translate3d(0,0,0);
+    -ms-transform: translate3d(0,0,0);
+    transform: translate3d(0,0,0);
+    left: 0 !important;
+    right: 0;
+    margin: 0 auto !important;
+    pointer-events: none;
+}
+.fp-slidesNav.fp-bottom {
+    bottom: 17px;
+}
+.fp-slidesNav.fp-top {
+    top: 17px;
+}
+#fp-nav ul,
+.fp-slidesNav ul {
+  margin: 0;
+  padding: 0;
+}
+#fp-nav ul li,
+.fp-slidesNav ul li {
+    display: block;
+    width: 14px;
+    height: 13px;
+    margin: 7px;
+    position:relative;
+}
+.fp-slidesNav ul li {
+    display: inline-block;
+}
+#fp-nav ul li a,
+.fp-slidesNav ul li a {
+    display: block;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    text-decoration: none;
+    pointer-events: all;
+}
+#fp-nav ul li a.active span,
+.fp-slidesNav ul li a.active span,
+#fp-nav ul li:hover a.active span,
+.fp-slidesNav ul li:hover a.active span{
+    height: 12px;
+    width: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 100%;
+ }
+#fp-nav ul li a span,
+.fp-slidesNav ul li a span {
+    border-radius: 50%;
+    position: absolute;
+    z-index: 1;
+    height: 4px;
+    width: 4px;
+    border: 0;
+    background: #333;
+    left: 50%;
+    top: 50%;
+    margin: -2px 0 0 -2px;
+    -webkit-transition: all 0.1s ease-in-out;
+    -moz-transition: all 0.1s ease-in-out;
+    -o-transition: all 0.1s ease-in-out;
+    transition: all 0.1s ease-in-out;
+}
+#fp-nav ul li:hover a span,
+.fp-slidesNav ul li:hover a span{
+    width: 10px;
+    height: 10px;
+    margin: -5px 0px 0px -5px;
+}
+#fp-nav ul li .fp-tooltip {
+    position: absolute;
+    top: -2px;
+    color: #fff;
+    font-size: 14px;
+    font-family: arial, helvetica, sans-serif;
+    white-space: nowrap;
+    max-width: 220px;
+    overflow: hidden;
+    display: block;
+    opacity: 0;
+    width: 0;
+    cursor: pointer;
+}
+#fp-nav ul li:hover .fp-tooltip,
+#fp-nav.fp-show-active a.active + .fp-tooltip {
+    -webkit-transition: opacity 0.2s ease-in;
+    transition: opacity 0.2s ease-in;
+    width: auto;
+    opacity: 1;
+}
+#fp-nav ul li .fp-tooltip.fp-right {
+    right: 20px;
+}
+#fp-nav ul li .fp-tooltip.fp-left {
+    left: 20px;
+}
+.fp-auto-height.fp-section,
+.fp-auto-height .fp-slide{
+    height: auto !important;
+}
+
+.fp-responsive .fp-is-overflow.fp-section{
+    height: auto !important;
+}
+
+/* Used with autoScrolling: false */ 
+.fp-scrollable.fp-responsive .fp-is-overflow.fp-section,
+.fp-scrollable .fp-section,
+.fp-scrollable .fp-slide
+{
+   /* Fallback for browsers that do not support Custom Properties */
+   height: 100vh;
+   height: calc(var(--vh, 1vh) * 100);
+}
+
+.fp-scrollable.fp-responsive .fp-is-overflow.fp-section:not(.fp-auto-height):not([data-percentage]),
+.fp-scrollable .fp-section:not(.fp-auto-height):not([data-percentage]),
+.fp-scrollable .fp-slide:not(.fp-auto-height):not([data-percentage])
+
+
+{
+    /* Fallback for browsers that do not support Custom Properties */
+    min-height: 100vh;
+    min-height: calc(var(--vh, 1vh) * 100);
+}
+
+/* Disabling vertical centering on scrollable elements */
+.fp-overflow{
+    justify-content: flex-start;
+    max-height: 100vh;
+}
+
+/* No scrollable when using auto-height */
+.fp-scrollable .fp-auto-height .fp-overflow{
+    max-height: none;
+}
+
+.fp-is-overflow .fp-overflow.fp-auto-height-responsive,
+.fp-is-overflow .fp-overflow.fp-auto-height,
+.fp-is-overflow > .fp-overflow{
+    overflow-y: auto;
+}
+.fp-overflow{
+    outline:none;
+}
+
+.fp-overflow.fp-table{
+    display: block;
+}
+
+.fp-responsive .fp-auto-height-responsive.fp-section,
+.fp-responsive .fp-auto-height-responsive .fp-slide,
+.fp-responsive .fp-auto-height-responsive .fp-overflow{
+    height: auto !important;
+    min-height: auto !important;
+}
+
+/*Only display content to screen readers*/
+.fp-sr-only{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Customize website's scrollbar like Mac OS
+Not supports in Firefox and IE */
+.fp-scroll-mac .fp-overflow::-webkit-scrollbar {
+    background-color: transparent;
+    width: 9px;
+}
+.fp-scroll-mac .fp-overflow::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+.fp-scroll-mac .fp-overflow::-webkit-scrollbar-thumb {
+    background-color: rgba(0,0,0,.4);
+    border-radius: 16px;
+    border: 4px solid transparent;
+}
+.fp-warning,
+.fp-watermark{
+    z-index: 9999999;
+    position: absolute;
+    bottom: 0;
+}
+.fp-warning,
+.fp-watermark a{
+    text-decoration: none;
+    color: #000;
+    /* background: rgba(255,255,255,0.6); */
+    padding: 5px 8px;
+    font-size: 14px;
+    font-family: arial;
+    color: black;
+    display: inline-block;
+    border-radius: 3px;
+    margin: 12px;
+}
+.fp-noscroll .fp-overflow{
+    overflow: hidden;
+}
+/* 슬라이드 화살표 기본 스타일 */
+.fp-controlArrow {
+  width: auto;
+  height: auto;
+  border: none !important;
+  background: none !important;
+  color: white;
+  font-size: 48px;  /* ← 화살표 크기 */
+  line-height: 1;
+  opacity: 0.6;
+  transition: opacity 0.25s, transform 0.25s;
+  cursor: pointer;
+}
+/* fullPage.js 기본 화살표 디자인 재설정 */
+.fp-controlArrow {
+    position: absolute;
+    top: 50%;
+    width: 40px;         /* 화살표 크기 조절 */
+    height:40px;
+    border: none !important;
+    background: none !important;
+    transform: translateY(-50%);
+    cursor: pointer;
+    z-index: 100;
+    opacity: 0.8;
+}
+
+/* 왼쪽 화살표 위치 */
+.fp-controlArrow.fp-prev {
+    left: 80px;   /* ← 여기 숫자 줄이면 더 안쪽으로 들어와 */
+}
+
+/* 오른쪽 화살표 위치 */
+.fp-controlArrow.fp-next {
+    right: 80px;  /* → 여기 숫자 줄이면 더 안쪽으로 들어와 */
+}
+
+/* 화살표 모양 직접 다시 만들기 */
+.fp-controlArrow::before {
+    content: '';
+    display: block;
+    width: 18px;
+    height: 18px;
+    border-top: 3px solid#999;   /* 화살표 색 */
+    border-right: 3px solid #999;
+    transform: rotate(225deg);    /* ← 이게 “활짝 펴진" 각도 */
+    margin: auto;
+}
+
+/* 오른쪽 방향만 반대로 */
+.fp-controlArrow.fp-next::before {
+    transform: rotate(45deg);
+}
+
+/* hover 시 부드럽게 진해지는 효과 */
+.fp-controlArrow:hover::before {
+    border-color: #000;;
+    transition: 0.2s ease;
+}
+.fp-controlArrow.fp-next {
+  right:80px !important;
+}
+.fp-controlArrow.fp-prev {
+    left: 80px !important;
+}
+nav {
+  width: 100%;
+  padding: 20px 0;
+}
+
+.nav-container {
+  width: 90%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between; /* 핵심 */
+  align-items: center;            /* 수직 정렬 */
+}
+
+.logo a {
+  font-size: 1.4rem;
+  font-weight: 600; 
+  text-decoration: none;
+  color: #000;
+}
+
+/* 오른쪽 메뉴 */
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 35px;       /* 메뉴 간 간격 */
+}
+
+.nav-menu a {
+  text-decoration: none;
+  font-size: 1rem;
+  color: #000;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+/* 밑줄 hover 효과 */
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #000;
+  transition: width 0.25s ease;
+}
+
+.nav-menu a:hover::after {
+  width: 100%;
+}
+section, .section, .fp-section {
+  padding-top: 80px;
+    text-align: center;
+
+}
+.slide img{
+    top: 20px;
+    margin-right:20px;
+    margin-bottom: -30px;
+  
+   
+    
+}
+.slide h2{ font-size: 2.5rem;
+        margin-top: 0.5em;
+        margin-bottom: -20px;
+        text-align: left;
+                 
+    }
+.slide p{ font-size: 1rem;
+        text-align: left;
+        margin-bottom: 20px;
+      
+
+        
+}
+.icon img{width: 30px;
+        float: left;
+        margin: 5px;
+        padding-bottom: ;
+    
+        
+}
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #333;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 13px;
+   float: right;
+   margin: 5px;
+   margin-bottom: 500px;
+   
+}
+.btn:hover {
+    background: #555;
+}
+  .section {
+        width: 100%; /* 데스크탑 전용 고정폭 */
+        max-width: 1400px; /* 원하는 최대 너비 */
+        margin: 0 auto;
+        display: flex;
+        gap: 30px;
+        padding-top: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    /* HTML <style> 태그 또는 CSS 파일에 아래 코드를 수정/추가합니다. */
+
+/* 1. .card-slide-layout: 카드가 있는 슬라이드 자체를 중앙에 배치 */
+.card-slide-layout {
+    display: flex;
+    justify-content: center; /* 수평 중앙 */
+    align-items: center; /* 수직 중앙 */
+    width: 100%; 
+    height: 100%;
+}
+.project-info {
+  max-width: 1200px; /* 상단 nav 정렬 기준과 동일하게 설정 */
+  margin: 0 auto; /* 가운데 정렬 */
+  padding: 0 40px; /* 좌우 여백 (반응형 안정감) */
+  padding-top: 30px;
+ 
+}
+.project-info img{ 
+
+}
+
+.project-info h2, 여기서 부터
+.project-info p,
+.project-info .tools,
+.project-info .btns {
+  text-align: left; /* 텍스트는 왼쪽 정렬 유지 */
+  
+}
+
+
+.project-info2 {
+    /* 전체 project-info2 컨테이너를 Flexbox로 설정하여 내부 요소를 가로로 정렬 */
+    display: flex; 
+    
+    /* 앱 이미지와 설명 그룹을 가로로 정렬하고 가운데로 모음 */
+    justify-content: center;
+    
+    /* 컨테이너의 높이를 화면 중앙 정렬을 위해 설정 (필요 시 조정) */
+    align-items: center;
+    min-height: 80vh; /* 화면의 80% 정도를 차지하도록 설정 */
+    
+    /* 텍스트 설명 그룹이 버튼을 감싸는 앱 이미지 오른쪽으로 오도록 여백 조정 */
+    gap: 100px; /* 앱 이미지와 텍스트 그룹 사이의 간격 */
+    
+    /* 배경색이 있다면 추가 */
+    /* background-color: white; */ 
+    
+}
+
+/* 1. 앱 목업 이미지 스타일 */
+.app-mockup {
+    /* 앱 이미지가 왼쪽을 차지하도록 */
+    /* position: relative; /* 웹페이지 버튼을 absolute로 배치할 경우 대비 */
+}
+
+/* 2. 설명/버튼 그룹 스타일 */
+.description-group {
+
+    display: flex;
+    flex-direction: column; /* 내부 요소들을 세로(column)로 정렬 */
+    justify-content: center; /* 세로 중앙 정렬 (HAON 텍스트를 가운데로) */
+    text-align: left;
+    margin-top: -200px;
+      /* *핵심*: 자식 요소(버튼)의 absolute 기준점 설정 */
+    position: relative; 
+    
+    /* description-group의 너비 설정 (이게 없으면 버튼을 오른쪽 끝으로 보내기 어려움) */
+    width: 400px; 
+    
+    /* 텍스트 그룹이 시작되는 수직 위치 조정이 필요하다면 margin-top을 사용합니다. */
+    /* margin-top: -50px; */ 
+}
+
+/* 3. 웹페이지 버튼 위치 조정 */
+/* 3. 웹페이지 버튼 위치 조정 */
+.webpage-btn {
+    /* *핵심*: 버튼을 문서 흐름에서 제거하고 부모(description-group) 기준으로 위치 지정 */
+    position: absolute; 
+    
+    /* 오른쪽 끝에서 0px 떨어진 위치 */
+    right: 20px; 
+    
+    /* 아래쪽 끝에서 0px 떨어진 위치 */
+    bottom: 20px; 
+    z-index: 100;
+    /* 기존 스타일 유지 */
+    display: inline-block; 
+    padding: 10px 20px;
+    background-color: #000;
+    color: #fff;
+    text-decoration: none;
+    border-radius:10px;
+    font-weight: bold;
+
+    /* 기존에 충돌을 일으켰던 속성들은 제거하거나 덮어씁니다. */
+    /* margin-top: 10px; 등의 상대적인 margin은 absolute 사용 시 불필요 */
+}
+
+/* 아이콘 정렬 */
+.icon img {
+    float: left; /* 아이콘을 가로로 나열 */
+    margin-right: 10px;
+}
+.icon {
+    /* float 해제 (필요하다면) */
+    clear: both;
+    overflow: hidden; 
+    margin-bottom: 20px;
+}
+
+/* 텍스트 간격 조정 */
+.description-group p,
+.description-group span {
+    margin: 30px 0;
+}
+
+.description-group {
+    /* 기존 속성 유지 및 추가 */
+    display: flex;
+    flex-direction: column; 
+    text-align: left;
+    
+    /* *핵심*: 자식 요소(버튼)의 absolute 기준점 설정 */
+    position: relative; 
+    
+    /* description-group의 너비 설정 (이게 없으면 버튼을 오른쪽 끝으로 보내기 어려움) */
+    width: 400px; /* 임의의 적절한 너비로 설정해보세요. (앱 이미지 너비에 맞춰 조정) */
+}
+
+
+
+/* 둥둥 떠다니는 애니메이션 정의 */
+@keyframes float {
+    0% {
+        transform: translateY(0px); /* 시작 위치 */
+    }
+    50% {
+        transform: translateY(-10px); /* 10px 위로 이동 */
+    }
+    100% {
+        transform: translateY(0px); /* 원래 위치로 복귀 */
+    }
+}
+
+.hero-section {
+    display: flex;
+  
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh; /* 화면 높이 설정 */
+    position: relative;
+}
+
+.floating-container {
+    position: relative;
+    /* 둥둥 애니메이션 적용 */
+    animation: float 4s ease-in-out infinite; 
+    /* 4초 동안 부드럽게(ease-in-out) 무한 반복(infinite) */
+}
+
+.cake-image {
+    display: block;
+    width: 820px; /* 케이크 크기 조정 */
+    /* 둥둥 떠다니는 느낌을 강조하기 위해 그림자 추가 */
+    filter: drop-shadow(0 15px 15px rgba(0, 0, 0, 0.2));
+    margin-left: 300px;
+    
+}
+
+/* 기본 버튼 스타일 */
+.profile-button, .skills-button {
+    position: absolute;
+    width: 120px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+    cursor: pointer;
+    overflow: hidden; /* 확장 전에는 정보가 보이지 않도록 숨김 */
+    transition: all 0.5s ease; /* 모든 변화에 0.5초의 애니메이션 적용 */
+    padding: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    text-align: center;
+    line-height: 40px;
+}
+
+/* 위치 지정 (케이크 주변 원하는 위치로 조정) */
+.profile-button {
+    top: 200px;
+    right: -100px; 
+}
+.skills-button {
+    bottom: 200px;
+    left: 300px;
+}
+
+/* 마우스 호버 시 확장 */
+.profile-button:hover {
+    width:100%;
+    height: 500px;
+    background-color: #fff;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    
+}
+.skills-button:hover {
+    width:400px;
+    height: 300px;
+    background-color: #fff;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* 확장 전 표시 텍스트 */
+.initial-text {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* 확장 시 표시할 정보 스타일 */
+.profile-info, .skills-info {
+    opacity: 0;
+    transition: opacity 0.3s ease 0.2s; /* 확장 후 0.2초 뒤에 정보가 나타나게 설정 */
+    padding-top: 5px;
+    font-size: 14px;
+    color: #333;
+}
+
+/* 호버 시 정보 표시 */
+.profile-button:hover .profile-info, 
+.skills-button:hover .skills-info {
+    opacity: 1;
+}
+
+
+
+/* --- 기본 그리드 컨테이너 설정 --- */
+.gallery-container {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr); /* 12단 그리드 */
+  grid-template-rows: auto auto; /* 2줄 로우 */
+  gap: 20px; /* 아이템 간 간격 */
+  width: 90%;
+  max-width: 1200px;
+  margin: 50px auto;
+  position: relative;
+}
+
+/* --- 각 디자인 아이템의 그리드 위치 및 기본 스타일 --- */
+.design-item {
+  position: relative;
+  z-index: 1; /* 기본 z-index. 호버 시 JS로 변경 */
+  transition: z-index 0s ease-in-out 0.4s; /* z-index 변경 시점 조절 */
+}
+
+.design-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+  
+  /* (중요) 이미지 자체에 확대 효과와 애니메이션 적용 */
+  transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out; 
+  transform-origin: center center; /* 기본 확대 중심은 이미지 중앙 */
+}
+
+/* 그리드 위치 설정 (이전과 동일) */
+.item-1 { grid-column: 1 / span 4; grid-row: 1; }
+.item-2 { grid-column: 6 / span 4; grid-row: 1; }
+.item-3 { grid-column: 4 / span 4; grid-row: 2; }
+.item-4 { grid-column: 9 / span 4; grid-row: 2; }
+
+
+
+
+/* --- 호버 시 이미지 확대 스타일 --- */
+.design-item.is-enlarged {
+  z-index: 10; /* 호버된 이미지가 가장 앞에 보이도록 z-index를 높임 */
+  transition: z-index 0s; /* z-index를 즉시 변경 */
+}
+
+.design-item.is-enlarged img {
+  transform: scale(1.3); /* 확대 비율을 1.3배 (30% 증가)로 조정 */
+  
+  /* 그림자 효과를 더 은은하게 변경 */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); /* X, Y, blur, spread, color */
+  /* 만약 그림자가 여전히 방해된다면, 아래처럼 그림자 효과를 아예 제거하세요. */
+  /* box-shadow: none; */
+}
+
+/* --- 추가 조정: 아래 작업물을 덜 가리도록 transform-origin 조정 --- */
+/* 아래쪽에 있는 아이템 (예: item-3, item-4)은 확대 시 위쪽으로 더 많이 커지도록 중심점 변경 */
+.item-3.is-enlarged img,
+.item-4.is-enlarged img {
+    transform-origin: center bottom; /* 확대 중심을 하단 중앙으로 변경 */
+    transform: scale(1.3) translateY(-10%); /* 위로 살짝 이동하여 하단 여유 공간 확보 (조절 가능) */
+}
+
+/* --- 슬라이드 버튼 (선택 사항) --- */
+.next-slide-btn {
+  position: absolute;
+  top: 50%;
+  right: -60px;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #ccc;
+  color: #333;
+  font-size: 2rem;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 20;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.next-slide-btn:hover {
+  background: #eee;
+  border-color: #999;
+  transform: translateY(-50%) scale(1.1);
+}
+.end{ margin-bottom: 30px;}
+
+

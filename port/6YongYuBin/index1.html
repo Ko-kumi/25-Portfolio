@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="KO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KickZone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="css/owl.carousel.css">
+    <link rel="stylesheet" href="css/owl.theme.default.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bxslider@4.2.17/dist/jquery.bxslider.min.css">
+    <link rel="shortcut icon" href="images/Group 3.png" type="image/x-icon">
+    
+
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:ital,wght@0,200..900;1,200..900&display=swap');
+        *{margin: 0; padding: 0; box-sizing: border-box;font-family: "font-family:"Noto Sans KR", sans-serif;", serif;}
+        ul{list-style: none;}
+        a{text-decoration: none;
+            color: #222;
+            font-size: 0.9rem;}
+        header, section, footer{width: 100%;}
+        .wrap{width: 90%;
+            /* background: gray; */
+            margin: auto;}
+        header .header-con{
+            width: 100%;
+            margin: auto;
+            overflow: hidden;
+            /* background: red; */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        header .header-con div{
+            width: calc(100% /3);
+         /* background: red;    */
+        }
+
+        header .header-con div:nth-child(2){
+            /* background: orange; */
+            text-align: center; 
+            font-size: 2.5rem;}
+        header .header-con div:nth-child(3){    
+            /* background: skyblue; */
+            /* padding-right: 50px;  */
+            text-align: right;
+            }
+        header .header-con div:nth-child(3) a{    
+            display: block;
+            padding-left: 50px;
+            float: right;
+        }
+        .top-list{
+            width: 90%;
+            text-align: center;
+        }
+        .top-list img{
+            margin: auto;
+        }
+/*-----------------------------------------------------*/        
+
+ .sub-menu{
+    width: 20%;
+    margin: left;  
+}
+.sub-menu ul{overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+}
+.sub-menu ul li{display: inline;}
+.sub-menu ul li a{
+    display: block;
+    font-weight: bold;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.sub-menu ul li a:hover{
+    color: #111;   
+}
+section{width: 100%;}
+.hover img:hover, .best-con img:hover{
+    opacity: 0.7;
+}
+.top-list{
+    width: 100%;
+    border-top: 2px solid #999;
+    border-bottom: 2px solid #999;
+    padding-bottom: 10px;
+}
+.item{
+    /* width:250px; */
+    background: rgb(255, 255, 255);
+    /* margin-right: 0; */
+}
+ .contents{width: 100%;
+    overflow: hidden;
+}
+.best{
+    width:100%;
+    overflow: hidden;
+    position: relative;
+}
+.best h2{
+    width: 100%;
+    padding: 100px 0 20px;
+    border-bottom: 1px solid #999;
+    margin-bottom: 10px;
+}
+.best ul{overflow: hidden;
+    width: inherit;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+.best ul li{
+    width: calc(100% - 300px)/3;
+    height: 400px;}
+
+.best img{
+    width: 100%;
+    height: 100%;
+}
+.best-list1{ width: 100%;
+    /* background: red; */
+    /* margin-top: 30px; */
+}
+.best-con ul{width: inherit;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+.best-con ul li{
+    width: calc(100% - 160px) / 5;
+    /* background: yellow; */
+}
+
+.con-infor{
+    margin-top: 150px;
+    width: 100%;
+    height: 600px;
+    background: url(images/1111.JPG) no-repeat center / cover;
+    background-attachment: fixed;
+}
+   footer{
+        margin-top: 100PX;
+        width: 100%;
+        background: #222;
+        color: #ccc;
+        padding: 100px 0 100px;
+    }
+    .footer-nav{
+    }
+    .footer-nav ul{
+        width: 50%;
+        padding-left: 90px;
+        line-height: 2;
+    }
+    .footer-nav ul li{
+        width: calc(100% / 4);
+    }
+    .footer-nav a{
+        display: block;
+        color: #ccc;
+    }
+    .footer-nav a:hover{
+        color: yellowgreen;
+    }
+    address{
+        padding: 30px 0 0 90PX;
+    }
+    .banner{
+        position: absolute;
+        top: 0;
+        left:400px;
+        width: 900px;
+        height: 130px;
+        background: red;
+        margin: auto;
+    }
+    .banner img{width: 900px;
+        height: 130px;}
+    </style>
+</head>
+<body>
+     <header>
+        <div class="wrap">
+            <div class="header-con">
+                <div class="logo">
+                    <h1>KickZone</h1>
+                </div>
+                <div class="shop">
+                    <h1 class="shop-title">SHOP</h1>
+                </div>
+                <div class="login">
+                    <ul>           
+                        <li><a href="#"><i class="fa-solid fa-bars"></i></a> </li>
+                        <li><a href="#"><i class="fa-solid fa-basket-shopping"></i></a></li>
+                            <li><a href="#"><i class="fa-solid fa-magnifying-glass"></i></a></li>
+                            <li><a href="#">회원가입</a></li>
+                            <li><a href="#">로그인</a></li>
+            
+                    </ul>
+                </div>
+            </div>
+            <div class="sub-menu">
+                <ul>
+                        <li><a href="#">전체</a></li>
+                        <li><a href="Men.html">남성</a></li>
+                        <li><a href="#">여성</a></li>
+                        <li><a href="#">랭킹</a></li>
+                    </ul>
+            </div>
+        </div>
+     </header>
+     <section>
+        <div class="wrap">
+        <div class="top-list">
+            <div class="owl-carousel owl-theme">
+                <div class="item"><img src="images/Rectangle 1.png" alt=""><p>나이키</p></div>
+                <div class="item"><img src="images/Rectangle 3.png" alt=""><p>아디다스</p></div>
+                <div class="item"><img src="images/Rectangle 4.png" alt=""><p>아식스</p></div>
+                <div class="item"><img src="images/Rectangle 5.png" alt=""><p>오니츠카</p></div>
+                <div class="item"><img src="images/Rectangle 6.png" alt=""><p>살로몬</p></div>
+                <div class="item"><img src="images/Rectangle 7.png" alt=""><p>푸마</p></div>
+                <div class="item"><img src="images/Rectangle 8.png" alt=""><p>뉴발란스</p></div>
+                <div class="item"><img src="images/Rectangle 9.png" alt=""><p>조던</p></div>
+                <div class="item"><img src="images/Rectangle 10.png" alt=""><p>반스</p></div>
+            </div>
+        </div>
+        <div class="contents">
+            <div class="best">
+                <h2>베스트 브랜드</h2>
+ <!--banner-->      <div class="banner">
+                    <div class="bxslider">
+                    <div><img src="images/banner01.jpg" /></div>
+                    <div><img src="images/banner02.jpg" /></div>
+                    </div>
+                </div>
+                    <ul class="hover">
+                    <li><a href="#">
+                        <img src="images/image 34.jpg" alt="베스트브랜드1">
+                    </a></li>
+                    <li><a href="#">
+                        <img src="images/Group 68 (1).jpg" alt="베스트브랜드2">
+                    </a></li>
+                    <li><a href="#">
+                        <img src="images/image 33.jpg" alt="베스트브랜드3">
+                    </a></li>
+                </ul>
+                
+            </div>
+            <div class="best-list1 best-con">
+                <ul>
+                    <li><a href="#">
+                        <img src="images/Rectangle 11.jpg" alt="best-list1">
+                        <div class="best-txt">
+                            <div class="click"> </div>
+                            <h4>New Balance 204L Suede Mushroom Arid Stone</h4>
+                            <p class="best-txt-p">뉴발란스 204L 스웨이드 머쉬룸 애리드 스톤</p>
+                            <span class="price">180,000원</span>
+                        </div>
+                    </a></li>
+                    <li><a href="#">
+                        <img src="images/Rectangle 14.jpg" alt="best-list1">
+                        <div class="best-txt">
+                            <div class="click"> </div>
+                            <h4>Nike Air Force 1 '07 Low White</h4>
+                            <p class="best-txt-p">나이키 에어포스 1 '07 로우 화이트</p>
+                            <span class="price">102,000원</span>
+                        </div>
+                    </a></li>
+                    <li><a href="#">
+                        <img src="images/Rectangle 13.jpg" alt="best-list1">
+                        <div class="best-txt">
+                            <div class="click"> </div>
+                            <h4>Adidas Adizero EVO SL Cloud White Core Black</h4>
+                            <p class="best-txt-p">아디다스 아디제로 EVO SL 클라우드 화이트 코어</p>
+                            <span class="price">173,000원</span>
+                        </div>
+                    </a></li>
+                    <li><a href="#">
+                        <img src="images/Rectangle 12.jpg" alt="best-list1">
+                        <div class="best-txt">
+                            <div class="click"> </div>
+                            <h4>Nike Air Force 1 '07 WB Flax</h4>
+                            <p class="best-txt-p">나이키 에어포스 1 '07 WB 플랙스</p>
+                            <span class="price">127,000원 </span>
+                        </div>
+                    </a></li>
+                    <li><a href="#">
+                        <img src="images/Rectangle 15.jpg" alt="best-list1">
+                        <div class="best-txt">
+                            <div class="click"> </div>
+                            <h4>Nike Zoom Fly 6 White Smoke Grey</h4>
+                            <p class="best-txt-p">나이키 줌 플라이 6 화이트 스모크 그레이</p>
+                            <span class="price">123,000원 </span>
+                        </div>
+                    </a></li>
+                </ul>
+            </div>
+            <div class="best-list2 best-con">
+                <ul>
+                    <li><a href="#">
+                        <img src="images/Rectangle 16.jpg" alt="best-list1">
+                        <div class="best-txt">
+                            <div class="click"> </div>
+                            <h4>Nike x Tom Sachs Mars Yard Shoe 3.0 Space Camp</h4>
+                            <p class="best-txt-p">나이키 x 톰 삭스 마스야드 슈 3.0 스페이스 캠프</p>
+                            <span class="price">2,500,000원 </span>
+                        </div>
+                    </a></li>
+                    <li><a href="#">
+                        <img src="images/Rectangle 20.jpg" alt="best-list1">
+                        <div class="best-txt">
+                            <div class="click"> </div>
+                            <h4>Adidas Adizero EVO SL Core Black Cloud White</h4>
+                            <p class="best-txt-p">아디다스 아디제로 EVO SL 코어 블랙 클라우드 화이트</p>
+                            <span class="price">190,000원</span>
+                        </div>
+                    </a></li>
+                    <li><a href="#">
+                        <img src="images/Rectangle 19.jpg" alt="best-list1">
+                        <div class="best-txt">
+                            <div class="click"> </div>
+                            <h4>Adidas Samba OG Cloud White</h4>
+                            <p class="best-txt-p">아디다스 삼바 OG 클라우드 화이트</p>
+                            <span class="price"> 80,000원</span>
+                        </div>
+                    </a></li>
+                    <li><a href="#">
+                        <img src="images/Rectangle 17.jpg" alt="best-list1">
+                        <div class="best-txt">
+                            <div class="click"> </div>
+                            <h4>Mizuno LG 60S 2K Brown</h4>
+                            <p class="best-txt-p">미즈노 LG 60S 2K 브라운</p>
+                            <span class="price">103,000원 </span>
+                        </div>
+                    </a></li>
+                    <li><a href="#">
+                        <img src="images/Rectangle 18.jpg" alt="best-list1">
+                        <div class="best-txt">
+                            <div class="click"> </div>
+                            <h4>Asics Superblast 2 Black White</h4>
+                            <p class="best-txt-p">아식스 슈퍼블라스트 2 블랙 화이트 </p>
+                            <span class="price">235,000원 </span>
+                        </div>
+                    </a></li>
+                </ul>
+            </div>
+            <div class="best">
+                <h2>베스트 브랜드</h2>
+                <ul data-aos="fade-up" class="hover">
+                    <li><a href="#">
+                        <img src="images/image 4.jpg" alt="베스트브랜드1">
+                    </a></li>
+                    <li><a href="#">
+                        <img src="images/image 5.jpg" alt="베스트브랜드2">
+                    </a></li>
+                    <li><a href="#">
+                        <img src="images/image 6.jpg" alt="베스트브랜드3">
+                    </a></li>
+                </ul>
+            </div>
+            <div class="best-list1 best-con">
+                <ul>
+                    <li><a href="#">
+                        <img src="images/Rectangle 21.jpg" alt="best-list1">
+                        <div class="best-txt">
+                            <div class="click"> </div>
+                            <h4>Nike Air Force 1 '07 Low Triple Black</h4>
+                            <p class="best-txt-p">나이키 에어포스 1 '07 로우 트리플 블랙 </p>
+                            <span class="price">112,000원</span>
+                        </div>
+                    </a></li>
+                    <li><a href="#">
+                        <img src="images/Rectangle 25.jpg" alt="best-list1">
+                        <div class="best-txt">
+                            <div class="click"> </div>
+                            <h4>Asics Novablast 5 Oatmeal Black - D Standard</h4>
+                            <p class="best-txt-p">아식스 노바블라스트 5 오트밀 블랙 - D 스탠다드</p>
+                            <span class="price">182,000원 </span>
+                        </div>
+                    </a></li>
+                    <li><a href="#">
+                        <img src="images/Rectangle 24.jpg" alt="best-list1">
+                        <div class="best-txt">
+                            <div class="click"> </div>
+                            <h4>Puma Speedcat OG Black White</h4>
+                            <p class="best-txt-p">푸마 스피드캣 OG 블랙 화이트</p>
+                            <span class="price">75,000원 </span>
+                        </div>
+                    </a></li>
+                    <li><a href="#">
+                        <img src="images/Rectangle 22.jpg" alt="best-list1">
+                        <div class="best-txt">
+                            <div class="click"> </div>
+                            <h4>Asics Novablast 5 Black Carrier Grey</h4>
+                            <p class="best-txt-p">아식스 노바블라스트 5 블랙 캐리어 그레이</p>
+                            <span class="price">167,000원 </span>
+                        </div>
+                    </a></li>
+                    <li><a href="#">
+                        <img src="images/Rectangle 23.jpg" alt="best-list1">
+                        <div class="best-txt">
+                            <div class="click"> </div>
+                            <h4>New Balance 509 Black Gray</h4>
+                            <p class="best-txt-p">뉴발란스 509 블랙 그레이</p>
+                            <span class="price">126,000원 </span>
+                        </div>
+                    </a></li>
+                </ul>
+            </div>
+            <div class="best-list1 best-con">
+                <ul>
+                    <li><a href="#">
+                        <img src="images/Rectangle 26.jpg" alt="best-list1">
+                        <div class="best-txt">
+                            <div class="click"> </div>
+                            <h4>Adidas Samba OG Black White Gum</h4>
+                            <p class="best-txt-p">아디다스 삼바 OG 블랙 화이트 검</p>
+                            <span class="price">80,000원 </span>
+                        </div>
+                    </a></li>
+                    <li><a href="#">
+                        <img src="images/Rectangle 30.jpg" alt="best-list1">
+                        <div class="best-txt">
+                            <div class="click"> </div>
+                            <h4>(W) Nike Air Force 1 '07 WB Flax Wheat </h4>
+                            <p class="best-txt-p">(W) 나이키 에어포스 1 '07 WB 플랙스 위트</p>
+                            <span class="price">101,000원</span>
+                        </div>
+                    </a></li>
+                    <li><a href="#">
+                        <img src="images/Rectangle 29.jpg" alt="best-list1">
+                        <div class="best-txt">
+                            <div class="click"> </div>
+                            <h4>Puma Speedcat OG Haute Coffee Frosted Ivorye</h4>
+                            <p class="best-txt-p">푸마 스피드캣 OG 오뜨 커피 프로스티드 아이보리</p>
+                            <span class="price">105,000원</span>
+                        </div>
+                    </a></li>
+                    <li><a href="#">
+                        <img src="images/Rectangle 27.jpg" alt="best-list1">
+                        <div class="best-txt">
+                            <div class="click"> </div>
+                            <h4>(W) Puma x Rosé Speedcat PRM Black Warm White</h4>
+                            <p class="best-txt-p">(W) 푸마 x 로제 스피드캣 PRM 블랙 웜 화이트</p>
+                            <span class="price">172,000원 </span>
+                        </div>
+                    </a></li>
+                    <li><a href="#">
+                        <img src="images/Rectangle 28.jpg" alt="best-list1">
+                        <div class="best-txt">
+                            <div class="click"> </div>
+                            <h4>(W) Asics Novablast 5 Black Carrier Grey</h4>
+                            <p class="best-txt-p">(W) 아식스 노바블라스트 5 블랙 캐리어 그레이</p>
+                            <span class="price">171,000원</span>
+                        </div>
+                    </a></li>
+                </ul>
+            </div>            
+        </div>
+    
+    </div>
+</section>
+<div class="con-infor" >
+</div>
+     <footer>
+        <div class="footer-nav">
+            <ul>
+                <li><a href="#">KickZone 이용약관</a></li>
+                <li><a href="#">개인정보 처리방침</a></li>
+                <li><a href="#">고객센터</a></li>
+                <li><a href="#">채용정보</a></li>
+                <li><a href="#">대표: 용길동</a></li>
+                <li><a href="#">사업자등록번호: 123-45-67890</a></li>
+                <li><a href="#">주소: 서울특별시 강남구 테헤란로 123</a></li>
+                <li><a href="mailto:contact@ybfashion.co.kr">이메일: contact@ybfashion.co.kr</a></li>
+            </ul>
+        </div>
+        <address>
+            &COPY;cpoyright Yongyubin. <br>
+            본 웹 사이트는 개인 웹 포트폴리오 리디자인용 입니다
+        </address>
+     </footer>
+
+<script src="script/jquery-3.7.1.min.js"></script>
+<script src="script/owl.carousel.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bxslider@4.2.17/dist/jquery.bxslider.min.js"></script>
+<script>
+    $('.owl-carousel').owlCarousel({
+        loop:true,
+        margin:0,
+        dots:true,
+       // nav:true,
+        responsive:{
+            0:{
+                items:1
+            },
+            600:{
+                items:3
+            },
+            1000:{
+                items:5
+            }
+        }
+    })
+
+  AOS.init();
+
+
+  $('.bxslider').bxSlider({
+    auto: true,
+   // autoControls: true,
+    stopAutoOnClick: true,
+    //pager: true,
+    slideWidth: 900,
+    pager:false,
+    controls:false
+      });
+
+</script>
+</body>
+</html>

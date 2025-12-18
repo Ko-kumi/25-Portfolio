@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>날씨 음악 앱</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+</head>
+
+<style>
+    @font-face {
+        font-family: 'NanumSquareRound';
+        src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_two@1.0/NanumSquareRound.woff') format('woff');
+        font-weight: normal;
+        font-display: swap;
+    }
+    @font-face {
+        font-family: 'Paperozi';
+        src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-1Thin.woff2') format('woff2');
+        font-weight: 100;
+        font-display: swap;
+    }
+    
+    /* --- ★ 수정: 기본 설정 (동적 테마를 위한 CSS 변수) --- */
+    :root {
+        /* Default: Day Sunny */
+        --main-bg-color: #A4DCFF;
+        --main-text-color: #333333;
+        --card-bg-color: #ffffff;
+        --sub-text-color: #555;
+        --sun-color: #FFEC91;
+        --border-color: #eee;
+        --app-bg-image: none; /* For night */
+    }
+
+    [data-theme="day-sunny"] {
+        --main-bg-color: #A4DCFF;
+        --main-text-color: #333333;
+        --card-bg-color: #ffffff;
+        --sub-text-color: #555;
+        --sun-color: #FFEC91;
+    }
+    [data-theme="day-rain"] { 
+        --main-bg-color: #778DA9;
+        --main-text-color: #FFFFFF;
+        --card-bg-color: #E0E1DD;
+        --sub-text-color: #F0F0F0;
+        --sun-color: #A4DCFF;
+    }
+    [data-theme="evening"] {
+        --main-bg-color: #FFAA7B; /* Sunset color */
+        --main-text-color: #333;
+        --card-bg-color: #FFF2E8;
+        --sub-text-color: #5C4033;
+        --sun-color: #FFC9B5;
+    }
+    [data-theme="night"] {
+        --main-bg-color: #0D1B2A; /* Dark blue */
+        --main-text-color: #E0E1DD;
+        --card-bg-color: #1B263B;
+        --sub-text-color: #A9B4C2;
+        --sun-color: #778DA9;
+    }
+
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'NanumSquareRound';
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        background-color: #f0f2f5; /* 페이지 배경 */
+        color: var(--main-text-color);
+        padding: 20px 0; /* 위아래 여백 추가 */
+    }
+
+    a {
+        text-decoration: none;
+        color: #333333;
+    }
+
+    img {
+        width: auto;
+        height: 40px;
+    }
+
+    body::-webkit-scrollbar {
+        display: none; /* 스크롤바 자체 숨김 */
+    }
+
+    /* --- ★ 수정: 앱 컨테이너 (테마 적용) --- */
+    .app-container {
+        width: 100%;
+        max-width: 375px; /* 아이폰 SE/X 기준 너비 */
+        background-color: var(--main-bg-color); /* ★ 수정 */
+        border-radius: 20px;
+        padding: 25px 20px 15px 20px; /* ★ 수정: 하단 패딩 조정 */
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        position: relative;
+        overflow: hidden;
+        transition: background-color 0.5s ease; /* ★ 추가 */
+    }
+
+    /* --- ★ 수정: 헤더 (테마 적용) --- */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 1.25rem;
+        color: var(--main-text-color); /* ★ 추가 */
+    }
+
+    .location {
+        font-weight: 700;
+        color: var(--main-text-color); /* ★ 추가 */
+    }
+
+    .location-img{
+        width: 13px;
+        height: auto;
+        vertical-align: middle;
+    }
+
+    .menu-btn {
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+
+    /* ★ 1. 상단 음악 버튼 스타일 추가 */
+    .top-music-btn {
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+    .top-music-btn:hover {
+        transform: scale(1.1);
+    }
+
+    /* --- ★ 수정: 음악 추천 (테마 적용) --- */
+    .music-recommendation {
+        width: 63%;
+        height: auto; /* ★ 3. 높이 자동 조정 */
+        display: flex;
+        text-align: center;
+        justify-content: space-between;
+        align-items: center;
+        background-color: rgba(255, 255, 255, 0.5);
+        padding: 12px 18px 12px 18px; /* ★ 3. 패딩 조정 */
+        border-radius: 100px;
+        margin: 20px auto;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--main-text-color); /* ★ 수정 */
+        position: relative; /* ★ 3. 말풍선 모양을 위한 기준점 */
+    }
+
+    /* ★ 3. 말풍선 꼬리 추가 */
+    .music-recommendation::after {
+        content: '';
+        position: absolute;
+        bottom: -10px; /* 꼬리 위치 */
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-left: 10px solid transparent;
+        border-right: 10px solid transparent;
+        /* 말풍선 배경색과 동일하게 설정 */
+        border-top: 10px solid rgba(255, 255, 255, 0.5); 
+    }
+
+    /* ★ 2. 사용하지 않는 .play-btn 관련 CSS 삭제 */
+    
+
+    /* 3. 메인 날씨 & 마스코트 */
+    .main-weather {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 30px;
+        position: relative; /* 구름 배치를 위한 기준점 */
+        width: 100%; /* 너비 설정 (마스코트 및 온도계 중앙 정렬 유지) */
+        height: 300px; /* 구름 배치를 위한 높이 설정 (조절 가능) */
+    }
+
+    .mascot-sunflower {
+        width: 150px;
+        height: 200px;
+        object-fit: cover; 
+        position: relative; /* z-index 적용 */
+        z-index: 2; /* 구름 위에 표시 */
+    }
+
+    /* 배경 구름 이미지 배치 */
+    .temp-cloud-left, .temp-cloud-right {
+        position: absolute;
+        width: 120px; /* 구름 이미지 너비 조절 */
+        height: auto;
+        z-index: 1; /* 마스코트/온도계보다 뒤에 표시 */
+        opacity: 0.7; /* 약간 투명하게 */
+    }
+
+    .temp-cloud-left {
+        top: 100px; /* 위에서부터 위치 조절 */
+        left: 5px; /* 왼쪽에서부터 위치 조절 */
+        animation: drift 8s ease-in-out infinite; /* ★ 6초 주기 애니메이션 */
+    }
+
+    .temp-cloud-right {
+        right: 5px; /* 오른쪽에서부터 위치 조절 */
+        animation: drift 8s ease-in-out infinite reverse; /* ★ 8초 주기 + 반대방향 */
+    }
+
+    @keyframes drift {
+        0% { transform: translateX(0); }
+        50% { transform: translateX(30px); }
+        100% { transform: translateX(0); }
+    }
+
+    .current-temp {
+        display: flex;
+        align-items: center;
+        position: relative; /* z-index 적용 */
+        z-index: 2; /* 구름 위에 표시 */
+        margin-top: 0; /* 마스코트 아래로 자연스럽게 붙도록 조정 */
+    }
+
+    .current-temp img {
+        width: 60px;
+        height: auto;
+        margin-right: 10px;
+        padding-top: 0; /* 이미지 패딩 제거 */
+    }
+
+    .temp-value {
+        font-size: 4.5rem;
+        font-family: 'Noto Sans KR', sans-serif;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--main-text-color); /* ★ 수정 */
+    }
+
+    .sun-icon {
+        color: var(--sun-color); /* ★ 수정 */
+    }
+
+    /* --- ★ 수정: 상세 날씨 (테마 적용) --- */
+    .weather-details {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    .detail-card {
+        background: var(--card-bg-color); /* ★ 수정 */
+        border-radius: 15px;
+        padding: 15px 10px;
+        text-align: center;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .card-title {
+        font-size: 0.8rem;
+        color: var(--sub-text-color); /* ★ 수정 */
+        margin-bottom: 8px;
+    }
+
+    .card-icon {
+        font-size: 2.2rem;
+        line-height: 1;
+    }
+
+    .card-value {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-top: 8px;
+        color: var(--main-text-color); /* ★ 수정 */
+    }
+
+    /* --- ★ 수정: 공용 스타일 (테마 적용) --- */
+    .card-style {
+        background: var(--card-bg-color); /* ★ 수정 */
+        border-radius: 15px;
+        margin-top: 20px;
+        padding: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .section-title {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--sub-text-color); /* ★ 수정 */
+        margin-bottom: 12px;
+    }
+
+    /* 2열 그리드 컨테이너 (미세먼지, 습도/자외선) */
+    .grid-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .hourly-scroll-container {
+        display: flex;
+        overflow-x: auto;
+        gap: 20px;
+        padding-bottom: 10px; /* 스크롤바 공간 */
+    }
+
+    .hourly-scroll-container::-webkit-scrollbar { height: 5px; }
+    .hourly-scroll-container::-webkit-scrollbar-thumb { background: #dcdcdc; border-radius: 10px; }
+    .hourly-scroll-container::-webkit-scrollbar-track { background: transparent; }
+
+    .hour-item {
+        flex: 0 0 50px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.8rem;
+        color: var(--main-text-color); /* ★ 수정 */
+    }
+    .hour-item .icon { font-size: 1.8rem; }
+    .hour-item .temp { font-weight: 700; }
+    .hour-item .precip { font-size: 0.75rem; color: #A4DCFF; font-weight: 700; } /* ★ 수정: 강수 색상 고정 */
+
+
+    /* --- ★ 수정: 주간 예보 (테마 적용) --- */
+    .week-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.9rem;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border-color);
+        color: var(--main-text-color); /* ★ 수정 */
+    }
+    .week-item:last-of-type {
+        border-bottom: none;
+    }
+
+    .week-item .day { font-weight: 700; flex-basis: 20%; }
+    .week-item .day span { font-weight: 400; color: var(--sub-text-color); font-size: 0.8rem; } /* ★ 수정 */
+    .week-item .temps { flex-basis: 30%; font-size: 0.9rem; }
+    
+    .icon-text-group {
+        flex-basis: 25%;
+        display: flex;
+        align-items: center;
+        font-size: 0.8rem;
+    }
+    .icon-text-group .weather-icon {
+        width: 30px;
+        height: auto;
+        margin-right: 12px;
+    }
+
+    .see-more-link {
+        font-size: 0.8rem;
+        color: var(--sub-text-color); /* ★ 수정 */
+        text-decoration: none;
+        font-weight: 700;
+    }
+    .see-more-link:hover {
+        text-decoration: underline;
+    }
+    
+    .weekly-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px; /* 기존 .section-title의 margin-bottom 대체 */
+    }
+
+    .weekly-header .section-title {
+        margin-bottom: 0; /* 부모(weekly-header)가 margin을 관리 */
+    }
+
+    /* --- ★ 수정: 미세먼지 (테마 적용) --- */
+    .air-quality-card {
+        padding: 15px;
+    }
+    .air-quality-card .status-badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 10px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        background-color: #A4DCFF; /* ★ 수정: 상태 색상 고정 */
+        color: #333; /* ★ 추가 */
+    }
+    .air-quality-card .value {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 10px 0;
+        color: var(--main-text-color); /* ★ 수정 */
+    }
+    .progress-bar {
+        width: 100%;
+        height: 8px;
+        background: #eee;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+    .progress {
+        height: 100%;
+        background: #A4DCFF; /* ★ 수정: 진행률 색상 고정 */
+    }
+
+    /* --- ★ 수정: 습도 & 자외선 (테마 적용) --- */
+    .info-card {
+        text-align: center;
+        padding: 15px;
+    }
+    .info-card .main-icon {
+        width: auto;
+        height: 60px;
+        margin: 10px 0;
+    }
+    .info-card .value {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--main-text-color); /* ★ 수정 */
+    }
+
+    /* 6-4. 일출/일몰 */
+    .sun-times-card {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+    }
+    .sun-item {
+        text-align: center;
+        color: var(--main-text-color); /* ★ 수정 */
+    }
+
+    .sun-item .main-icon {
+        width: 50px;
+        height: auto;
+    }
+
+    /* --- ★ 수정: 하단 푸터 (테마 적용) --- */
+    .site-footer {
+        text-align: center;
+        margin-top: 30px;
+        padding-bottom: 70px; /* ★ 수정: 재생 바를 위한 공간 확보 */
+        font-size: 0.75rem;
+        color: var(--sub-text-color); /* ★ 수정 */
+    }
+    .footer-links {
+        margin-bottom: 15px;
+    }
+    .footer-links a {
+        color: var(--sub-text-color); /* ★ 수정 */
+        text-decoration: none;
+        margin: 0 5px;
+        font-size: 0.7rem;
+    }
+    .footer-logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: 700;
+        color: var(--main-text-color); /* ★ 수정 */
+    }
+    .footer-logo img {
+        width: auto;
+        height: 20px;
+        margin-right: 5px;
+        border-radius: 50%;
+    }
+
+    /* ★ 신규: 음악 재생 바 스타일 */
+    .music-player-bar-container {
+        position: sticky;
+        bottom: 15px; /* 하단 여백 */
+        width: 100%;
+        z-index: 10;
+        margin-top: 20px; /* 위 카드와의 간격 */
+    }
+    .music-player-bar {
+        display: flex;
+        align-items: center;
+        /* ★ 수정: 테마에 맞는 배경색 */
+        background: var(--card-bg-color, rgba(255, 255, 255, 0.85));
+        opacity: 0.95;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    }
+    .player-album-art {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        margin-right: 12px;
+        object-fit: cover;
+    }
+    .player-song-info {
+        flex-grow: 1;
+        overflow: hidden;
+    }
+    .player-title {
+        font-size: 0.9rem;
+        font-weight: 700;
+        white-space: nowrap;
+        color: var(--main-text-color); /* ★ 수정 */
+    }
+    .player-artist {
+        font-size: 0.75rem;
+        white-space: nowrap;
+        color: var(--sub-text-color); /* ★ 수정 */
+    }
+    .player-controls .player-btn {
+        /* ★ 수정: 테마 적용 */
+        background: var(--main-text-color);
+        color: var(--card-bg-color);
+        border: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .player-controls .player-btn svg {
+        width: 20px;
+        height: 20px;
+        fill: var(--card-bg-color); /* ★ 수정 */
+        margin-left: 2px; /* Play icon optical center */
+    }
+    .player-controls .player-btn.playing svg {
+        margin-left: 0; /* Pause icon optical center */
+    }
+</style>
+
+<body>
+
+    <div class="app-container">
+        <header class="header">
+            <span class="location">
+                <img src="images/ping.png" alt="" class="location-img"> 인사동
+            </span>
+        </header>
+
+        <div class="music-player-bar-container">
+            <div class="music-player-bar" id="music-player">
+                <img src="images/album-cover.png" alt="앨범 아트" class="player-album-art" id="player-album-art">
+                <div class="player-song-info">
+                    <div class="player-title" id="player-title">Day day</div>
+                    <div class="player-artist" id="player-artist">siro__AA</div>
+                </div>
+                <div class="player-controls">
+                    <button class="player-btn" id="player-play-pause-btn">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5.14v14l11-7-11-7z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <section class="music-recommendation">
+            <span class="music-text">맑은 날엔 이런 음악 어때요?</span>
+        </section>
+
+    <main class="main-weather">
+        <img src="images/cloud.png" alt="왼쪽 구름" class="temp-cloud-left"> 
+        <img src="images/sunflower.png" alt="해바라기 마스코트" class="mascot-sunflower">
+        
+        <div class="current-temp">
+            <span class="current-temp-icon sun-icon">
+                <img src="images/sunny.png" alt="" class="sun">
+            </span>
+            <span class="temp-value">37.5°</span>
+        </div>
+
+        <img src="images/cloud.png" alt="오른쪽 구름" class="temp-cloud-right">
+    </main>
+
+        <section class="weather-details">
+            <div class="detail-card">
+                <div class="card-title">체감온도</div>
+                <div class="card-icon sun-icon">
+                    <img src="images/sunny.png" alt="" class="sun">
+                </div>
+                <div class="card-value">37.5°</div>
+            </div>
+            <div class="detail-card">
+                <div class="card-title">강수량</div>
+                <div class="card-icon">
+                    <img src="images/water.png" alt="" style="height: 40px; width: auto;">
+                </div>
+                <div class="card-value">10%</div>
+            </div>
+            <div class="detail-card">
+                <div class="card-title">대기질</div>
+                <div class="card-icon air-icon">
+                    <img src="images/good.png" alt="">
+                </div>
+                <div class="card-value good-status">좋음</div>
+            </div>
+        </section>
+
+        <section class="hourly-forecast card-style">
+            <div class="hourly-scroll-container">
+                        <div class="hour-item">
+                <div class="time">01:00</div>
+                <div class="icon"><img src="images/moon-cludy.png" alt="흐린 밤"></div>
+                <div class="temp">27°</div>
+                <div class="precip">10%</div>
+            </div>
+            <div class="hour-item">
+                <div class="time">02:00</div>
+                <div class="icon"><img src="images/moon-cludy.png" alt="흐린 밤"></div>
+                <div class="temp">27°</div>
+                <div class="precip">10%</div>
+            </div>
+            <div class="hour-item">
+                <div class="time">03:00</div>
+                <div class="icon"><img src="images/cludy.png" alt="흐림"></div>
+                <div class="temp">26°</div>
+                <div class="precip">20%</div>
+            </div>
+            <div class="hour-item">
+                <div class="time">04:00</div>
+                <div class="icon"><img src="images/cludy.png" alt="흐림"></div>
+                <div class="temp">26°</div>
+                <div class="precip">20%</div>
+            </div>
+            <div class="hour-item">
+                <div class="time">05:00</div>
+                <div class="icon"><img src="images/cludy.png" alt="흐림"></div>
+                <div class="temp">26°</div>
+                <div class="precip">20%</div>
+            </div>
+            <div class="hour-item">
+                <div class="time">06:00</div>
+                <div class="icon sun-icon"><img src="images/sunny.png" alt="맑음"></div>
+                <div class="temp">27°</div>
+                <div class="precip">10%</div>
+            </div>
+            <div class="hour-item">
+                <div class="time">07:00</div>
+                <div class="icon sun-icon"><img src="images/sunny.png" alt="맑음"></div>
+                <div class="temp">28°</div>
+                <div class="precip">0%</div>
+            </div>
+            <div class="hour-item">
+                <div class="time">08:00</div>
+                <div class="icon sun-icon"><img src="images/sunny.png" alt="맑음"></div>
+                <div class="temp">30°</div>
+                <div class="precip">0%</div>
+            </div>
+                        </div>
+        </section>
+
+        <section class="weekly-forecast card-style">
+            <div class="weekly-header">
+                <h3 class="section-title">주간</h3>
+                <a href="monthly.html" class="see-more-link">더보기 &gt;</a>
+            </div>
+                        <div class="week-item">
+                <span class="day"><strong>월</strong> <span>8.29</span></span>
+                <span class="temps">35°C 45°C</span>
+                <span class="icon-text-group">
+                    <img src="images/rain.png" alt="낮" class="weather-icon">
+                    <span>오전 비</span>
+                </span>
+                <span class="icon-text-group">
+                    <img src="images/sunder.png" alt="밤" class="weather-icon">
+                    <span>오후 뇌우</span>
+                </span>
+            </div>
+            <div class="week-item">
+                <span class="day"><strong>화</strong> <span>8.30</span></span>
+                <span class="temps">23°C 34°C</span>
+                <span class="icon-text-group">
+                    <img src="images/cludy.png" alt="낮" class="weather-icon">
+                    <span>오전 흐림</span>
+                </span>
+                <span class="icon-text-group">
+                    <img src="images/moon-cludy.png" alt="밤" class="weather-icon">
+                    <span>오후 흐림</span>
+                </span>
+            </div>
+            <div class="week-item">
+                <span class="day"><strong>수</strong> <span>8.31</span></span>
+                <span class="temps">24°C 31°C</span>
+                <span class="icon-text-group">
+                    <img src="images/sunny.png" alt="낮" class="weather-icon">
+                    <span>오전 맑음</span>
+                </span>
+                <span class="icon-text-group">
+                    <img src="images/snow.png" alt="밤" class="weather-icon">
+                    <span>오후 눈</span>
+                </span>
+            </div>
+            <div class="week-item">
+                <span class="day"><strong>목</strong> <span>9.01</span></span>
+                <span class="temps">24°C 31°C</span>
+                <span class="icon-text-group">
+                    <img src="images/sunny.png" alt="낮" class="weather-icon">
+                    <span>오전 맑음</span>
+                </span>
+                <span class="icon-text-group">
+                    <img src="images/rain.png" alt="밤" class="weather-icon">
+                    <span>오후 비</span>
+                </span>
+            </div>
+            <div class="week-item">
+                <span class="day"><strong>금</strong> <span>9.02</span></span>
+                <span class="temps">24°C 31°C</span>
+                <span class="icon-text-group">
+                    <img src="images/sunny.png" alt="낮" class="weather-icon">
+                    <span>오전 맑음</span>
+                </span>
+                <span class="icon-text-group">
+                    <img src="images/rain.png" alt="밤" class="weather-icon">
+                    <span>오후 비</span>
+                </span>
+            </div>
+            <div class="week-item">
+                <span class="day"><strong>토</strong> <span>9.03</span></span>
+                <span class="temps">26°C 30°C</span>
+                <span class="icon-text-group">
+                    <img src="images/sunny.png" alt="낮" class="weather-icon">
+                    <span>오전 맑음</span>
+                </span>
+                <span class="icon-text-group">
+                    <img src="images/sunny.png" alt="밤" class="weather-icon">
+                    <span>오후 맑음</span>
+                </span>
+            </div>
+            <div class="week-item">
+                <span class="day"><strong>일</strong> <span>9.04</span></span>
+                <span class="temps">25°C 29°C</span>
+                <span class="icon-text-group">
+                    <img src="images/sunny.png" alt="낮" class="weather-icon">
+                    <span>오전 맑음</span>
+                </span>
+                <span class="icon-text-group">
+                    <img src="images/cludy.png" alt="밤" class="weather-icon">
+                    <span>오후 흐림</span>
+                </span>
+            </div>
+        </section>
+
+        <section class="grid-container">
+                        <div class="air-quality-card card-style">
+                <h3 class="section-title">미세먼지</h3>
+                <div class="status-badge good">좋음</div>
+                <div class="value">27&mu;g/m&sup3;</div>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 27%;"></div>
+                </div>
+            </div>
+            <div class="air-quality-card card-style">
+                <h3 class="section-title">초미세먼지</h3>
+                <div class="status-badge good">좋음</div>
+                <div class="value">12&mu;g/m&sup3;</div>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 12%;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid-container">
+                        <div class="info-card card-style">
+                <h3 class="section-title">습도</h3>
+                <img src="images/water.png" alt="습도 아이콘" class="main-icon">
+                <div class="value">83%</div>
+            </div>
+            <div class="info-card card-style">
+                <h3 class="section-title">자외선 지수</h3>
+                <img src="images/good.png" alt="자외선 아이콘" class="main-icon">
+                <div class="value">높음</div>
+            </div>
+        </section>
+
+        <section class="sun-times-card card-style">
+                        <div class="sun-item">
+                <h3 class="section-title">일출</h3>
+                <img src="images/uupp.png" alt="일출 아이콘" class="main-icon" style="width: 80px;">
+                <div class="value">오전 6:00</div>
+            </div>
+            <div class="sun-item">
+                <h3 class="section-title">일몰</h3>
+                <img src="images/downn.png" alt="일몰 아이콘" class="main-icon" style="width: 80px;">
+                <div class="value">오후 8:00</div>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <div class="footer-links">
+                <a href="#">날씨 제공: 기상청</a>
+                <a href="#">개인정보처리방침</a>
+                <a href="#">로그아웃</a>
+            </div>
+            <div class="footer-logo">
+                <img src="images/sunflower.png" alt="햇살날씨 로고">
+                <span>햇살날씨</span>
+            </div>
+        </footer>
+
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+    // --- 1. 음악 재생/일시정지 버튼 기능 ---
+        function setupMusicPlayer() {
+            const playPauseBtn = document.getElementById('player-play-pause-btn');
+            if (!playPauseBtn) return;
+
+            const playPauseIcon = playPauseBtn.querySelector('svg path');
+            const playIconPath = "M8 5.14v14l11-7-11-7z";
+            const pauseIconPath = "M6 19h4V5H6v14zm8-14v14h4V5h-4z";
+
+            // Tone.js를 사용한 간단한 소리 재생 설정
+            const synth = new Tone.Synth().toDestination();
+            const loop = new Tone.Loop(time => {
+                synth.triggerAttackRelease("C4", "8n", time);
+            }, "4n");
+
+            playPauseBtn.addEventListener('click', async () => {
+                // 브라우저 정책상 사용자 상호작용이 있어야 오디오 시작 가능
+                if (Tone.context.state !== 'running') {
+                    await Tone.start();
+                    Tone.Transport.start(); // Tone.js의 메인 시계 시작
+                }
+
+                const isPlaying = playPauseBtn.classList.contains('playing');
+
+                if (isPlaying) {
+                    // 일시정지
+                    loop.stop();
+                    playPauseIcon.setAttribute('d', playIconPath);
+                    playPauseBtn.classList.remove('playing');
+                } else {
+                    // 재생
+                    loop.start(0);
+                    playPauseIcon.setAttribute('d', pauseIconPath);
+                    playPauseBtn.classList.add('playing');
+                }
+            });
+        }
+
+        // --- 2. 시간별 날씨 동적 생성 (24시간) ---
+        function populateHourlyForecast() {
+            const hourlyContainer = document.querySelector('.hourly-scroll-container');
+            if (!hourlyContainer) return;
+
+            hourlyContainer.innerHTML = ''; // 기존 정적 데이터 삭제
+
+            // 24시간 동안의 예시 데이터 (아이콘, 온도, 강수확률)
+            const hourlyData = [
+                { icon: 'moon-cludy', temp: 27, precip: 10, alt: '흐린 밤' },
+                { icon: 'moon-cludy', temp: 27, precip: 10, alt: '흐린 밤' },
+                { icon: 'moon-cludy', temp: 26, precip: 20, alt: '흐린 밤' },
+                { icon: 'cludy', temp: 26, precip: 20, alt: '흐림' },
+                { icon: 'cludy', temp: 26, precip: 20, alt: '흐림' },
+                { icon: 'cludy', temp: 27, precip: 10, alt: '흐림' }, // 05:00
+                { icon: 'sunny', temp: 28, precip: 0, alt: '맑음' },
+                { icon: 'sunny', temp: 30, precip: 0, alt: '맑음' },
+                { icon: 'sunny', temp: 32, precip: 0, alt: '맑음' },
+                { icon: 'sunny', temp: 34, precip: 0, alt: '맑음' },
+                { icon: 'sunny', temp: 35, precip: 0, alt: '맑음' }, // 10:00
+                { icon: 'sunny', temp: 36, precip: 0, alt: '맑음' },
+                { icon: 'sunny', temp: 37, precip: 0, alt: '맑음' },
+                { icon: 'sunny', temp: 37, precip: 10, alt: '맑음' },
+                { icon: 'cludy', temp: 36, precip: 20, alt: '흐림' },
+                { icon: 'rain', temp: 34, precip: 40, alt: '비' }, // 15:00
+                { icon: 'rain', temp: 33, precip: 30, alt: '비' },
+                { icon: 'cludy', temp: 32, precip: 10, alt: '흐림' },
+                { icon: 'cludy', temp: 31, precip: 0, alt: '흐림' },
+                { icon: 'moon-cludy', temp: 30, precip: 0, alt: '흐린 밤' },
+                { icon: 'moon-cludy', temp: 29, precip: 10, alt: '흐린 밤' }, // 20:00
+                { icon: 'moon-cludy', temp: 29, precip: 10, alt: '흐린 밤' },
+                { icon: 'moon-cludy', temp: 28, precip: 10, alt: '흐린 밤' },
+                { icon: 'moon-cludy', temp: 28, precip: 10, alt: '흐린 밤' }
+            ];
+
+            for (let i = 0; i < 24; i++) {
+                const data = hourlyData[i];
+                const time = String(i).padStart(2, '0') + ':00'; // HH:MM 형식
+
+                const hourItemHTML = `
+                    <div class="hour-item">
+                        <div class="time">${time}</div>
+                        <div class="icon"><img src="images/${data.icon}.png" alt="${data.alt}"></div>
+                        <div class="temp">${data.temp}°</div>
+                        <div class="precip">${data.precip}%</div>
+                    </div>
+                `;
+                hourlyContainer.insertAdjacentHTML('beforeend', hourItemHTML);
+            }
+        }
+    });
+    </script>
+</body>
+</html>

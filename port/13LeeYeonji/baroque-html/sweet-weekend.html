@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스윗위캔</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Noto+Serif+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ================== 1. FONTS ================== */
+        @import url('https://fonts.googleapis.com/css2?family=Gloock&display=swap');
+        @font-face {
+            font-family: 'BookkMyungjo';
+            src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/BookkMyungjo-Lt.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'BookkMyungjo';
+            src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/BookkMyungjo-Bd.woff2') format('woff2');
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        body {
+            background-color: #F2F2F2; 
+            font-family: 'Gloock', 'BookkMyungjo', 'Noto Serif KR', serif; 
+            color: #4a5568;
+            overflow-x: hidden; 
+        }
+        h1, h2, .nav-title {
+            font-family: 'Gloock', 'BookkMyungjo', 'Cormorant Garamond', serif; 
+        }
+
+        h3, .product-title{
+            font-family: 'BookkMyungjo';
+        }
+
+        .price-number {
+            font-family: "Gloock", serif;
+            font-weight: 400;
+            white-space: nowrap;
+        }
+
+        .price-unit {
+            font-family: 'BookkMyungjo', 'Noto Serif KR', serif; 
+            white-space: nowrap;
+        }
+
+
+        /* ================== 2. HEADER (PC) ================== */
+        /* 메인 콘텐츠가 헤더에 가려지지 않게 패딩 추가 */
+        .content-wrap {
+            padding-top: 200px; /* Desktop default padding */
+        }
+
+        /* Header styling for the dynamic effect */
+        #main-header {
+            height: 200px; /* Initial header height */
+            transition: height 0.3s ease, background-color 0.3s ease;
+            position: fixed; /* Use fixed for sticky effect */
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 50;
+            background: #F2F2F2;
+        }
+        #main-header.scrolled {
+            height: 64px; /* Shrunk header height */
+            background-color: rgba(255, 255, 255, 0.7); /* White with 70% opacity */
+            backdrop-filter: blur(8px); /* Blur effect */
+        }
+        /* Logo styling */
+        #logo-large-img {
+            position: absolute;
+            bottom: 80px; /* Adjusting the logo's position to be above the nav bar */
+            left: 50%;
+            transform: translateX(-50%) scale(1);
+            transition: all 0.3s ease;
+            transform-origin: center;
+            max-height: 100px; /* Adjust max height as needed */
+            max-width: 200px; /* Adjust max width as needed */
+        }
+        #logo-small-img {
+            position: absolute;
+            left: 16px; /* Align to the left of the small logo */
+            top: 50%;
+            transform: translateY(-50%) scale(0.5);
+            transition: all 0.3s ease, opacity 0.5s ease;
+            transform-origin: center left;
+            max-height: 40px; /* Adjust max height as needed */
+            max-width: 100px; /* Adjust max width as needed */
+            opacity: 0; /* Initially hidden */
+        }
+        #main-header.scrolled #logo-large-img {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.5);
+        }
+        #main-header.scrolled #logo-small-img {
+            opacity: 1;
+            transform: translateY(-50%) scale(1);
+        }
+        /* Menu bar styling */
+        #menu-bar {
+            transition: all 0.3s ease;
+            position: absolute;
+            bottom: 16px; /* Adjust based on logoLarge position */
+            width: 100%;
+            left: 0;
+            justify-content: center; /* Initially centered */
+        }
+        #main-header.scrolled #menu-bar {
+            justify-content: flex-end; /* Move to right on scroll */
+            margin: auto;
+        }
+
+        #main-header .menu-txt:hover {
+            color: #CDAE60;
+            transition: 0.2s;
+        }
+
+        /* Icon hover effect */
+        .icon-hover-gold:hover {
+            color: #CDAE60;
+        }
+
+        /* Product card styling */
+        .product-card {
+            overflow: hidden; 
+            position: relative;
+        }
+        .product-card img {
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover img {
+            transform: scale(1.1); 
+        }
+        .product-card:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1); 
+        }
+        
+        /* Grid layout for new sections */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }        
+
+        /* ================== 3. HEADER & LAYOUT (MOBILE) ================== */
+        @media (max-width: 1024px) {
+            /* --- Mobile Header Overrides --- */
+            #main-header {
+                height: 64px !important; 
+                background: #F2F2F2 !important; 
+                backdrop-filter: none !important;
+            }
+            #main-header.scrolled {
+                height: 64px !important; 
+                background-color: rgba(255, 255, 255, 0.7) !important;
+                backdrop-filter: blur(8px) !important;
+            }
+
+            #logo-large-img {
+                display: none !important; 
+            }
+            
+            /* Center the small logo */
+            #logo-small-img {
+                display: block !important;
+                opacity: 1 !important;
+                position: absolute !important;
+                left: 50% !important;
+                top: 50% !important;
+                transform: translate(-50%, -50%) scale(0.8) !important;
+                transform-origin: center center;
+            }
+            
+            /* Hide desktop menu bar */
+            #menu-bar {
+                display: none !important;
+            }
+
+            /* Adjust main content padding */
+            .content-wrap {
+                padding-top: 64px !important; 
+            }
+
+            #balance-section {
+                margin-top: 5vh;
+            }
+
+            /* Cart/Menu Overlay on mobile */
+            #cart-overlay {
+                width: 100%; /* 모바일에서 너비 조정 */
+            }
+
+            /* --- Product List (Grid) Mobile Changes --- */
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr); /* 3열 -> 2열 */
+                gap: 0.75rem; /* 1.5rem -> 0.75rem (12px) */
+            }
+
+            .product-card .h-80 {
+                height: 200px; /* 이미지 높이 조정 */
+            }
+            .product-card .p-4 {
+                padding: 0.75rem; /* 패딩 조정 */
+            }
+            .product-card .product-title {
+                font-size: 0.9rem;
+                line-height: 1.3;
+                margin-bottom: 0.25rem;
+                height: 2.6em; 
+                overflow: hidden;
+                text-overflow: ellipsis;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+            }
+             .product-card .price-num,
+            .product-card .price-currency {
+                font-size: 1rem;
+            }
+
+            /* Typography */
+            h2.text-4xl {
+                font-size: 2rem; /* 제목 크기 조정 */
+            }
+            section.py-16 {
+                padding-top: 3rem;
+                padding-bottom: 3rem;
+            }
+        }
+        /* ================== 4. CART & MOBILE MENU OVERLAYS ================== */
+
+        /* Cart overlay styling */
+        #cart-overlay {
+            position: fixed;
+            top: 0;
+            right: 0;
+            /* width: 25%; */
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            transform: translateX(100%); /* Initially off-screen to the right */
+            transition: transform 0.3s ease-in-out;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        }
+        #cart-overlay.open {
+            transform: translateX(0); /* Slide in */
+        }
+        #cart-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+        #cart-backdrop.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* --- [NEW] Mobile Menu --- */
+        #mobile-menu-overlay.open {
+            transform: translateX(0);
+        }
+        #mobile-menu-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 99; /* Below mobile menu, above cart */
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+        #mobile-menu-backdrop.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* --- Mobile Menu --- */
+        #mobile-menu-overlay.open {
+            transform: translateX(0);
+        }
+        #mobile-menu-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+        #mobile-menu-backdrop.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        /* Pagination */
+        .active-page {
+            font-weight: bold;
+            color: #CDAE60;
+        }
+</style>
+</head>
+<body>
+
+    <header id="main-header" class="flex flex-col items-center justify-end">
+        <div class="container mx-auto px-4 py-4 w-full flex flex-col items-center justify-center relative">
+            
+            <a href="index.html">
+                <img id="m-logo" src="images/small-logo.png" alt="Small Shop Logo" class="w-20 right-10 block lg:hidden">
+            </a>
+            
+            <button id="mobile-menu-open-btn" class="lg:hidden absolute bottom-3.5 right-4 text-2xl text-gray-700 z-50">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <img id="logo-large-img" src="images/big-logo.png" alt="Large Shop Logo" class="h-auto">
+            
+            <div id="menu-bar" class="hidden lg:flex space-x-8 text-lg font-medium text-gray-700 w-full px-4 items-center">
+                <img id="logo-small-img" src="images/small-logo.png" alt="Small Shop Logo" class="h-auto">
+                
+                <div class="flex-grow flex justify-center space-x-8">
+                    <a href="baroque.html" class="menu-txt">BAROQUE</a>
+                    <a href="sweet-weekend.html" class="menu-txt">SWEET WEEKEND</a>
+                    <a href="reservation.html" class="menu-txt">RESERVATION</a>
+                    <a href="balance.html" class="menu-txt">BALANCE</a>
+                    <a href="catalogue.html" class="menu-txt">CATALOGUE</a>
+                </div>
+                <div class="flex items-center space-x-4 ml-8">
+                    <a href="#" class="text-gray-700 hover:text-[#CDAE60] transition-colors"><i class="fas fa-search"></i></a>
+                    <a href="#" class="text-gray-700 hover:text-[#CDAE60] transition-colors"><i class="fas fa-user"></i></a>
+                    <a href="#" id="cart-button" class="text-gray-700 hover:text-[#CDAE60] transition-colors"><i class="fas fa-shopping-bag"></i></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="mobile-menu-backdrop"></div>
+    <div id="mobile-menu-overlay" class="fixed top-0 right-0 w-4/5 max-w-sm h-full bg-white z-[100] shadow-xl p-6
+                        transform translate-x-full transition-transform duration-300 ease-in-out
+                        flex flex-col justify-between">
+        <div>
+            <div class="flex justify-end items-center space-x-4 mb-8">
+                <a href="#" class="text-gray-700 text-xl icon-hover-gold"><i class="fas fa-search"></i></a>
+                <a href="#" id="mobile-cart-button" class="text-gray-700 text-xl icon-hover-gold"><i class="fas fa-shopping-bag"></i></a>
+                <a href="#" class="text-gray-700 text-xl icon-hover-gold"><i class="fas fa-user"></i></a>
+                <button id="mobile-menu-close-btn" class="text-gray-700 text-2xl">&times;</button>
+            </div>
+
+            <div class="text-right mb-10">
+                <h3 class="text-xl font-bold nav-title">홍길동 님</h3>
+                <p class="text-sm text-gray-500">qazwsx123123</p>
+            </div>
+
+            <nav class="flex flex-col items-end space-y-6 text-lg nav-title">
+                <a href="baroque.html" class="menu-txt">BAROQUE</a>
+                <a href="sweet-weekend.html" class="menu-txt">SWEET WEEKEND</a>
+                <a href="reservation.html" class="menu-txt">RESERVATION</a>
+                <a href="balance.html" class="menu-txt">BALANCE</a>
+                <a href="catalogue.html" class="menu-txt">CATALOGUE</a>
+            </nav>
+        </div>
+
+        <div class="text-right pb-4">
+            <button class="bg-gray-800 text-white py-3 px-10 rounded-full font-bold transition-colors hover:bg-gray-600">LOG OUT</button>
+        </div>
+    </div>
+
+        
+        <section id="balance-section" class="container mx-auto px-4 py-16">
+            <h2 class="text-4xl font-bold text-center mb-4 text-[#191919] nav-title">SWEET WEEKEND</h2>
+            <p class="text-center text-gray-700 mb-8">오프라인 편집샵 '스윗위캔'의 온라인 구매 페이지 입니다.</p>
+            
+            <div class="product-grid gap-6 py-4 page-content" data-page-content="1">
+                <!-- Product 1 -->
+                <div class="bg-white shadow-xl overflow-hidden product-card">
+                    <div class="relative w-full h-80 overflow-hidden">
+                        <img src="https://contents.sixshop.com/thumbnails/uploadedFiles/166978/product/image_1731316535793_1000.png" alt="스윗 상품 1" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="text-xl font-medium mb-1 product-title">Royal icing Cookie - 2024 Coat</h3>
+                        <span class="text-lg font-bold mt-1 block text-[#191919]">
+                            <span class="price-num">120,000</span><span class="price-currency">원</span>
+                        </span>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="bg-white shadow-xl overflow-hidden product-card">
+                    <div class="relative w-full h-80 overflow-hidden">
+                        <img src="https://contents.sixshop.com/thumbnails/uploadedFiles/166978/product/image_1751454244609_1000.jpg" alt="스윗 상품 2" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="text-xl font-medium mb-1 product-title">Mary Rose 썸머 볼레로[반팔]</h3>
+                        <span class="text-lg font-bold mt-1 block text-[#191919]">
+                            <span class="price-num">98,000</span><span class="price-currency">원</span>
+                        </span>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="bg-white shadow-xl overflow-hidden product-card">
+                    <div class="relative w-full h-80 overflow-hidden">
+                        <img src="https://contents.sixshop.com/thumbnails/uploadedFiles/166978/product/image_1746524576670_1000.png" alt="스윗 상품 3" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="text-xl font-medium mb-1 product-title">쓰개치마 케이프</h3>
+                        <span class="text-lg font-bold mt-1 block text-[#191919]">
+                            <span class="price-num">155,000</span><span class="price-currency">원</span>
+                        </span>
+                    </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="bg-white shadow-xl overflow-hidden product-card">
+                    <div class="relative w-full h-80 overflow-hidden">
+                        <img src="https://contents.sixshop.com/thumbnails/uploadedFiles/166978/product/image_1744030731948_1000.png" alt="스윗 상품 4" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="text-xl font-medium mb-1 product-title">Mary Rose 볼레로</h3>
+                        <span class="text-lg font-bold mt-1 block text-[#191919]">
+                            <span class="price-num">250,000</span><span class="price-currency">원</span>
+                        </span>
+                    </div>
+                </div>
+                <!-- Product 5 -->
+                <div class="bg-white shadow-xl overflow-hidden product-card">
+                    <div class="relative w-full h-80 overflow-hidden">
+                        <img src="https://contents.sixshop.com/thumbnails/uploadedFiles/166978/product/image_1742220941851_1000.jpg" alt="스윗 상품 5" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="text-xl font-medium mb-1 product-title">【Citanul】-A Mad Tea Party- JSK type 1</h3>
+                        <span class="text-lg font-bold mt-1 block text-[#191919]">
+                            <span class="price-num">250,000</span><span class="price-currency">원</span>
+                        </span>
+                    </div>
+                </div>
+                <!-- Product 6 -->
+                <div class="bg-white shadow-xl overflow-hidden product-card">
+                    <div class="relative w-full h-80 overflow-hidden">
+                        <img src="https://contents.sixshop.com/thumbnails/uploadedFiles/166978/product/image_1729165715762_1000.png" alt="스윗 상품 6" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="text-xl font-medium mb-1 product-title">Vintage Angel OP</h3>
+                        <span class="text-lg font-bold mt-1 block text-[#191919]">
+                            <span class="price-num">280,000</span><span class="price-currency">원</span>
+                        </span>
+                    </div>
+                </div>
+                <!-- Product 7 -->
+                <div class="bg-white shadow-xl overflow-hidden product-card">
+                    <div class="relative w-full h-80 overflow-hidden">
+                        <img src="https://contents.sixshop.com/thumbnails/uploadedFiles/166978/product/image_1717677228936_1000.png" alt="스윗 상품 6" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="text-xl font-medium mb-1 product-title">Aurore Sailor 2024</h3>
+                        <span class="text-lg font-bold mt-1 block text-[#191919]">
+                            <span class="price-num">280,000</span><span class="price-currency">원</span>
+                        </span>
+                    </div>
+                </div>
+                <!-- Product 8 -->
+                <div class="bg-white shadow-xl overflow-hidden product-card">
+                    <div class="relative w-full h-80 overflow-hidden">
+                        <img src="https://contents.sixshop.com/thumbnails/uploadedFiles/166978/product/image_1724672828444_1000.png" alt="스윗 상품 6" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="text-xl font-medium mb-1 product-title">Juliet Rose OP</h3>
+                        <span class="text-lg font-bold mt-1 block text-[#191919]">
+                            <span class="price-num">280,000</span><span class="price-currency">원</span>
+                        </span>
+                    </div>
+                </div>
+                <!-- Product 9 -->
+                <div class="bg-white shadow-xl overflow-hidden product-card">
+                    <div class="relative w-full h-80 overflow-hidden">
+                        <img src="https://contents.sixshop.com/thumbnails/uploadedFiles/166978/product/image_1716792260112_1000.jpg" alt="스윗 상품 6" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="text-xl font-medium mb-1 product-title">Porcelaine Doll Vail</h3>
+                        <span class="text-lg font-bold mt-1 block text-[#191919]">
+                            <span class="price-num">100,000</span><span class="price-currency">원</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-grid gap-6 py-4 page-content" data-page-content="2" style="display: none;">
+                <div class="bg-white shadow-xl overflow-hidden product-card">
+                    <div class="relative w-full h-80 overflow-hidden">
+                        <img src="https://contents.sixshop.com/thumbnails/uploadedFiles/166978/product/image_1734002522967_1000.png" alt="잔금 상품 4" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="text-xl font-medium mb-1 product-title">Sleeping Lily Blouse</h3>
+                        <span class="text-lg font-bold mt-1 block text-[#191919]">
+                            <span class="price-num">150,000</span><span class="price-currency">원</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="bg-white shadow-xl overflow-hidden product-card">
+                    <div class="relative w-full h-80 overflow-hidden">
+                        <img src="https://contents.sixshop.com/thumbnails/uploadedFiles/166978/product/image_1739363817973_1000.jpg" alt="잔금 상품 5" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="text-xl font-medium mb-1 product-title">【Chocó Mélty】Heart Dolly 스커트</h3>
+                        <span class="text-lg font-bold mt-1 block text-[#191919]">
+                            <span class="price-num">100,000</span><span class="price-currency">원</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="bg-white shadow-xl overflow-hidden product-card">
+                    <div class="relative w-full h-80 overflow-hidden">
+                        <img src="https://contents.sixshop.com/thumbnails/uploadedFiles/166978/product/image_1717677228936_1000.png" alt="잔금 상품 6" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="text-xl font-medium mb-1 product-title">Aurore Sailor 2024</h3>
+                        <span class="text-lg font-bold mt-1 block text-[#191919]">
+                            <span class="price-num">280,000</span><span class="price-currency">원</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pagination-controls" class="flex justify-center items-center space-x-2 mt-8">
+                <button class="page-btn active-page" data-page="1">1</button>
+                <button class="page-btn" data-page="2">2</button>
+            </div>
+        </section>
+
+    <footer class="bg-white text-gray-700 py-12 mt-16 shadow-inner">
+        <div class="container mx-auto px-4 text-center">
+
+            <div class="social-icon-box">
+                <a href="#" class="social-icon" aria-label="DM"><i class="fas fa-paper-plane"></i></a>
+                <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+
+            <div class="mb-6 text-sm">
+                <a href="#" class="text-gray-600 hover:text-pink-700 font-medium mx-2 md:mx-4">이용약관</a> 
+                <span class="text-gray-400">|</span>
+                <a href="#" class="text-gray-600 hover:text-pink-700 font-medium mx-2 md:mx-4">개인정보처리방침</a> 
+                <span class="text-gray-400">|</span>
+                <a href="#" class="text-gray-600 hover:text-pink-700 font-medium mx-2 md:mx-4">사업자정보확인</a>
+            </div>
+
+            <div class="text-xs text-gray-500 space-y-2 mb-6 leading-relaxed">
+                <p>
+                    상호: 바로크 | 대표: 김주현 | 개인정보관리책임자: 김주현 | 전화: <span class="text-gray-600">010-2835-0508</span> | 이메일: <span class="text-gray-600">baroquelolita@naver.com</span>
+                </p>
+                <p>
+                    주소: 서울 마포구 동교로 44-1 1층 | 사업자등록번호: 138-11-40341 | 통신판매: 2013-경기의왕-00068 | 호스팅제공자: (주)식스샵
+                </p>
+            </div>
+
+            <div class="text-sm text-gray-400 pt-4">
+                <p class="mb-1">안전구매(에스크로) 서비스 가맹점</p>
+                <p>Copyright &copy; 2003 Baroque. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cart-backdrop"></div>
+    <div id="cart-overlay" class="p-6 flex flex-col justify-between w-4/5 max-w-sm md:w-1/4">
+        <div>
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold nav-title text-pink-700"><i class="fas fa-shopping-bag mr-2"></i>장바구니</h3>
+                <button id="close-cart-button" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+            <div class="flex items-center space-x-4 border-b border-gray-200 py-4">
+                <img src="https://contents.sixshop.com/thumbnails/uploadedFiles/166978/product/image_1731316535793_1000.png" alt="장바구니 상품" class="w-20 h-20 object-cover">
+                <div class="flex-grow">
+                    <p class="font-medium product-title">Royal icing Cookie - 2024 Coat</p>
+                    <p class="text-gray-500 text-sm">옵션: 핑크</p>
+                    <p class="font-bold text-pink-600 mt-1">120,000원</p>
+                </div>
+                <div class="flex items-center border border-gray-300 rounded-md">
+                    <button class="px-2 py-1 hover:bg-gray-100">-</button>
+                    <span class="px-2">1</span>
+                    <button class="px-2 py-1 hover:bg-gray-100">+</button>
+                </div>
+            </div>
+            </div>
+        <div class="border-t border-gray-200 pt-6">
+            <div class="flex justify-between items-center text-xl font-bold mb-4">
+                <span>총 금액:</span>
+                <span class="text-pink-700">160,000원</span>
+            </div>
+            <button class="w-full bg-gray-800 text-white py-3 rounded-md hover:bg-gray-700 transition-colors font-bold">
+                결제
+            </button>
+        </div>
+    </div>
+
+
+    <script>
+        // ================== 1. HEADER SCROLL EFFECT ==================
+        window.addEventListener('scroll', () => {
+            const mainHeader = document.getElementById('main-header');
+            const menuBar = document.getElementById('menu-bar');
+            const logoLarge = document.getElementById('logo-large-img');
+            const logoSmall = document.getElementById('logo-small-img');
+            const scrollThreshold = 100;
+
+            if (window.scrollY > scrollThreshold) {
+                mainHeader.classList.add('scrolled');
+                menuBar.classList.remove('justify-center');
+                menuBar.classList.add('justify-between');
+                
+                logoLarge.style.opacity = '0';
+                logoLarge.style.transform = 'translateX(-50%) scale(0.5)';
+                logoSmall.style.opacity = '1';
+                logoSmall.style.transform = 'translateY(-50%) scale(1)';
+                logoSmall.style.display = 'block'; 
+            } else {
+                mainHeader.classList.remove('scrolled');
+                menuBar.classList.remove('justify-between');
+                menuBar.classList.add('justify-center');
+                
+                logoLarge.style.opacity = '1';
+                logoLarge.style.transform = 'translateX(-50%) scale(1)';
+                logoSmall.style.opacity = '0';
+                logoSmall.style.transform = 'translateY(-50%) scale(0.5)';
+                setTimeout(() => { 
+                    if (window.scrollY <= scrollThreshold) {
+                        logoSmall.style.display = 'none';
+                    }
+                }, 300);
+            }
+        });
+
+        // ================== 2. MOBILE MENU LOGIC ==================
+        const mobileMenuOpenBtn = document.getElementById('mobile-menu-open-btn');
+        const mobileMenuCloseBtn = document.getElementById('mobile-menu-close-btn');
+        const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+        const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
+        const mobileCartButton = document.getElementById('mobile-cart-button');
+
+        function openMobileMenu() {
+            mobileMenuOverlay.classList.add('open');
+            mobileMenuBackdrop.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            mobileMenuOverlay.classList.remove('open');
+            mobileMenuBackdrop.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        if (mobileMenuOpenBtn) {
+            mobileMenuOpenBtn.addEventListener('click', openMobileMenu);
+        }
+        if (mobileMenuCloseBtn) {
+            mobileMenuCloseBtn.addEventListener('click', closeMobileMenu);
+        }
+        if (mobileMenuBackdrop) {
+            mobileMenuBackdrop.addEventListener('click', closeMobileMenu);
+        }
+
+        // ================== 3. CART OVERLAY LOGIC ==================
+        const cartButton = document.getElementById('cart-button');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartBackdrop = document.getElementById('cart-backdrop');
+        const closeCartButton = document.getElementById('close-cart-button');
+
+        function openCart() {
+            cartOverlay.classList.add('open');
+            cartBackdrop.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            cartOverlay.classList.remove('open');
+            cartBackdrop.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        if(cartButton) {
+            cartButton.addEventListener('click', (event) => {
+                event.preventDefault();
+                openCart();
+            });
+        }
+
+        // 모바일 메뉴의 카트 버튼 연동
+        if (mobileCartButton) {
+            mobileCartButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeMobileMenu();
+                setTimeout(openCart, 300); 
+            });
+        }
+
+        if(closeCartButton) {
+            closeCartButton.addEventListener('click', closeCart);
+        }
+        if(cartBackdrop) {
+            cartBackdrop.addEventListener('click', closeCart); 
+        }
+
+        // --- [기존] Pagination Logic (유지) --
+        document.addEventListener('DOMContentLoaded', () => {
+            const pageButtons = document.querySelectorAll('.page-btn');
+            const pageContents = document.querySelectorAll('.page-content');
+
+            function showPage(targetPage) {
+                // 버튼 상태 업데이트
+                pageButtons.forEach(btn => {
+                    btn.classList.remove('active-page');
+                    if (btn.dataset.page === targetPage) {
+                        btn.classList.add('active-page');
+                    }
+                });
+
+                // 콘텐츠 표시/숨김
+                pageContents.forEach(content => {
+                    if (content.dataset.pageContent === targetPage) {
+                        content.style.display = 'grid'; // product-grid의 기본 display
+                    } else {
+                        content.style.display = 'none'; // 나머지 숨김
+                    }
+                });
+            }
+
+            // 초기 페이지 로드
+            showPage('1');
+
+            // 버튼 이벤트 리스너 등록
+            pageButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetPage = button.dataset.page;
+                    showPage(targetPage);
+                });
+            });
+        });
+        // --- [기존] Pagination Logic 끝 --
+    </script>
+</body>
+</html>

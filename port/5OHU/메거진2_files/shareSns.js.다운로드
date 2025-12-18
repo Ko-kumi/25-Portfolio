@@ -1,0 +1,77 @@
+Kakao.init('6c941f08d514e1f2d6210e154ef96ed0');
+
+//SNS 공유 (facebook, naver 블로그, kakao)
+function shareSns(sns, txt, title = null, desc = null, imgUrl = null) {
+
+    var o;
+    var _url = $(location).attr('href');
+    var _txt = encodeURIComponent(txt);
+    var _br  = encodeURIComponent('\r\n');
+
+    switch(sns) {
+        case 'facebook':
+            window.open('http://www.facebook.com/sharer/sharer.php?u='+_url);
+            break;
+
+		case 'kakaotalk':
+			Kakao.Share.sendDefault({
+				objectType: 'feed',
+				content: {  // 실제 내용
+				title: title ? title : 'iloom', // 본문 제목
+				description: desc ? desc : '#iloom#일룸',  // 본문 바로 아래 들어가는 영역
+				imageUrl: imgUrl ? imgUrl : '', // 이미지
+				link: {
+					mobileWebUrl: _url,
+					webUrl: _url
+				}
+			} ,
+			buttons: [
+				{
+					title: '웹으로 보기',
+					link: {
+						mobileWebUrl: _url,
+						webUrl: _url
+					}
+				}
+			]
+		});
+		break;
+
+        case 'blog':
+        	 window.open('http://blog.naver.com/openapi/share?url='+_url);
+        	 break;
+
+		case 'kakaostory':
+			Kakao.Story.share({
+				url: _url,
+				text: txt,
+			});
+			break;
+
+        default:
+            alert('지원하지 않는 SNS입니다.');
+            return false;
+    }
+	$(".sns_share_box").removeClass("openPop");
+}
+
+// 링크 복사 클릭
+function copyURL() {
+	$('.copy_url_div').css('display', 'inline-block');
+	$('.copy_url_div').fadeOut(2000);
+
+	// url 복사
+	var tempElem = document.createElement('textarea');
+	tempElem.value = $(location).attr('href');
+	document.body.appendChild(tempElem);
+
+	tempElem.select();
+	document.execCommand("copy");
+	document.body.removeChild(tempElem);
+}
+
+// 공유하기 팝업이 뜨는 버튼에 onclick 넣기
+function openSnsSharePop(){
+	$('.snsSharePopup').addClass('openPop');
+	$("body").addClass("ovtFlwHddn");
+}

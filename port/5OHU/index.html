@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>디자인 포트폴리오</title>
+    <link rel="icon" type="html/png" href="/html/더미.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" >
+    <style>
+/* 폰트 임포트 */
+@import url('https://fonts.googleapis.com/css2?family=Caprasimo&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+/* 1. Body 및 전체 기본 설정 */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #ebe4e1; /* 배경색 */
+    color: #443a39; /* 기본 텍스트 색상 */
+}
+
+/* 스크롤 감지용 CSS 클래스 정의 */
+.header-hidden {
+    opacity: 0;
+    transform: translateY(-100%);
+    pointer-events: none;
+}
+.header-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* 2. 고정 헤더 (#main-header) 스타일 */
+#main-header {
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    background-color: rgba(82, 77, 71, 0.8); /* 헤더 배경: 진한 남색 */
+}
+
+/* 헤더 내부 텍스트 색상 및 호버 */
+#main-header h1, 
+#main-header nav a {
+    color: #b8c1c9; 
+}
+
+#main-header nav a:hover {
+    color: #FFD662; /* 호버 시 노란색 */
+}
+
+/* 3. Hero Section 스타일 (#hero-section) */
+#hero-section {
+    background-color: #ffffff; /* Hero 배경색 */
+    color: #3d2a2a; 
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); 
+}
+
+#hero-section p:first-of-type { /* Welcome to My Design 텍스트 */
+    color: #7a6a62; 
+}
+
+#hero-section .animate-bounce { /* 화살표 아이콘 */
+    color:#ff6262; 
+}
+
+/* Hero 섹션의 H2 (PORTFOLIO)에 Caprasimo 폰트 적용 */
+#hero-section h2 { 
+    font-family: 'Caprasimo', serif;
+}
+
+
+/* 4. About Section 스타일 */
+#about .about-content {
+    border: 1px solid #c8c0bb;
+    background-color: #fcfaf8;
+    padding: 2rem; 
+    border-radius: 0.75rem; 
+
+    display: flex; 
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+}
+
+/* 이미지 컨테이너 (첫 번째 div)*/
+#about .about-content > div:nth-child(1) {
+    max-width: 100%; 
+    margin: 0 auto 1.5rem; 
+    flex-shrink: 0;
+}
+
+/* 텍스트 컨테이너 (두 번째 div)의 스타일 */
+#about .about-content > div:nth-child(2) {
+    flex-grow: 1; 
+    text-align: left;
+    width: 100%;
+}
+
+#about .about-content img {
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    object-fit: cover;
+}
+
+
+/* 데스크톱 반응형 스타일 (md:flex-row) */
+@media (min-width: 768px) {
+    #about .about-content {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 2.5rem;
+    }
+    #about .about-content > div:nth-child(1) {
+        width: 30%;
+        max-width: none;
+        margin: 0;
+    }
+    #about .about-content > div:nth-child(2) {
+        width: 70%;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: left;
+    }
+}
+
+/* 5. 사이드 네비게이션 스타일 (#side-nav) */
+#side-nav {
+    position: sticky; 
+    top: 6rem; 
+    align-self: flex-start; 
+}
+
+#side-nav .side-box {
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background-color: #ffffff; 
+    border: 1px solid #c8c0bb;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+#side-nav .nav-link {
+    display: block;
+    padding: 0.5rem 0;
+    color: #524d47; 
+    font-weight: 500;
+    transition: color 0.2s;
+}
+#side-nav .nav-link:hover {
+    color: #FFD662; /* 호버 시 강조색 */
+}
+
+/* 6. Contact Section 스타일 */
+.contact-card {
+    background-color: #ffffff;
+    border: 3px solid #4d403c; 
+    padding: 2rem;
+    border-radius: 0.75rem;
+    text-align: center;
+    transition: background-color 0.3s, box-shadow 0.3s, color 0.3s; 
+}
+
+/* 공통 호버 스타일 */
+.contact-card:hover h4,
+.contact-card:hover p,
+.contact-card:hover a {
+    color: #ffffff !important; 
+}
+
+/* 카드별 호버 스타일 정의 */
+.card-sns:hover {
+    background-color: #5d7e63; /* 새로운 색상 (짙은 녹색 계열) */
+    box-shadow: 0 10px 15px -3px rgba(93, 126, 99, 0.4);
+}
+.card-email:hover {
+    background-color: #645049; 
+    box-shadow: 0 10px 15px -3px rgba(77, 64, 59, 0.4);
+}
+
+.card-design:hover {
+    background-color: #b48f79;
+    box-shadow: 0 10px 15px -3px rgba(53, 51, 44, 0.4);
+}
+
+.card-blog:hover {
+    background-color: #9b5f5f;
+    box-shadow: 0 10px 15px -3px rgba(82, 77, 71, 0.4);
+}
+
+/* 7. Footer 스타일 */
+footer {
+    background-color: #1f2937; /* bg-gray-800 */
+    color: #ffffff; /* text-white */
+    padding-top: 2rem; 
+    padding-bottom: 2rem; 
+    margin-top: 3rem; 
+}
+
+/* 8. 일반 디자인 섹션 카드 스타일 */
+.design-section-wrapper {
+    background-color: #ffffff; /* 기본 배경색 */
+    border-radius: 1.5rem; 
+    padding: 2.5rem;
+    box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1); 
+    border: 1px solid #e0e0e0; 
+}
+
+/* 강조선 스타일 */
+.design-section-wrapper .description-line {
+    width: 60px; 
+    height: 4px;
+    background-color: #7a6a62; 
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 2px;
+}
+
+
+.portfolio-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    background-color: #fcfaf8; 
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+    min-height: 180px; 
+}
+
+.portfolio-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* 아이콘과 제목 색상 */
+.card-icon {
+    color: #645049; 
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.card-title {
+    font-size: 1.125rem; 
+    font-weight: 700;
+    color: #443a39; 
+    margin-bottom: 0.25rem;
+}
+
+.card-subtitle {
+    font-size: 0.875rem; 
+    color: #6b7280;
+}/* Custom CSS 섹션에 추가 */
+
+/* 캐러셀 Prev/Next 아이콘의 기본 색상을 변경합니다. */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    /* 아이콘을 회색으로 변경 (본문색과 유사하게) */
+    filter: invert(24%) sepia(8%) saturate(1210%) hue-rotate(334deg) brightness(89%) contrast(89%); 
+    /* 참고: 이 필터 값은 흰색을 #443a39로 근사 변환하는 값입니다. */
+}
+
+/* 호버 시 색상을 강조색(FFD662)으로 변경 */
+.carousel-control-prev:hover .carousel-control-prev-icon,
+.carousel-control-next:hover .carousel-control-next-icon {
+    /* 아이콘을 노란색 계열로 변경 (FFD662와 유사하게) */
+    filter: invert(90%) sepia(35%) saturate(7500%) hue-rotate(339deg) brightness(101%) contrast(101%);
+}/* Custom CSS 섹션 (기존 스타일 태그 내부)에 추가 */
+
+/* 10. 영상 디자인 아코디언 스타일 */
+
+
+
+
+/* 탭 버튼 스타일 커스터마이징 */
+.portfolio-tab-button {
+    /* 기본 상태 (비활성화) */
+    background-color: white; /* bg-white */
+    color: rgb(141, 128, 128) !important; /* text-gray-700, 글씨색 */
+    border-color: #D1D5DB; /* border-gray-300 */
+}
+
+.portfolio-tab-button:hover {
+    /* 호버 상태 (비활성화 시) */
+    background-color: #776961; /* 밝은 베이지 (Tailwind amber-100) */
+    color: #ffffff!important; /* text-gray-700과 비슷한 짙은 회색을 유지 */
+    border-color: #776961 !important;
+}
+
+/* **강제 적용**을 위해 !important 사용 */
+.portfolio-tab-button.active {
+    /* 활성화 상태 */
+    background-color: #776961 !important; /* 진한 베이지 (Tailwind amber-500) */
+    color: white !important; /* 글씨색 (흰색) */
+    border-color: #776961 !important;
+}
+
+
+
+/* 아이콘 색상 관리 */
+/* UCC 아이콘: 기본 빨간색 유지 */
+.portfolio-tab-button i.fa-youtube {
+    color: #DC2626; /* text-red-600 */
+}
+/* UCC 아이콘: 활성화 시 흰색으로 변경 */
+.portfolio-tab-button.active i.fa-youtube {
+    color: white !important;
+}
+
+/* 틱톡 아이콘: 기본 검은색 유지 */
+.portfolio-tab-button i.fa-tiktok {
+    color: #000000; /* text-black */
+}
+/* 틱톡 아이콘: 활성화 시 흰색으로 변경 */
+.portfolio-tab-button.active i.fa-tiktok {
+    color: white !important;
+}
+
+/* 추가적인 활성화 시 스타일 (그림자, 두꺼운 테두리 등) */
+.portfolio-tab-button.active {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-lg */
+    border-width: 2px; /* border-2 */
+}.portfolio-card {
+    /* 기본 카드 스타일 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    border-radius: 0.75rem; /* rounded-xl */
+    text-align: center;
+    background-color: #f3f4f6; /* bg-gray-100 (기본 배경색) */
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); /* shadow-md */
+    transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+    min-height: 150px; /* 카드의 최소 높이 지정 */
+}
+
+.portfolio-card:hover {
+    color: white; /* 텍스트를 흰색으로 변경 */
+    transform: translateY(-4px); /* 살짝 위로 띄우는 효과 */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1); /* shadow-lg */
+}
+
+.card-title {
+    font-size: 1.25rem; /* text-xl */
+    font-weight: 700; /* font-bold */
+    margin-bottom: 0.5rem;
+}
+
+.card-subtitle {
+    font-size: 0.875rem; /* text-sm */
+    color: #6b7280; /* text-gray-500 */
+}
+
+/* 1. 그린 카드 호버 스타일 */
+.card-green:hover {
+    background-color: #c5ada7; /* hover:bg-green-500 */
+}
+
+/* 2. 블루 카드 호버 스타일 */
+.card-blue:hover {
+    background-color: #c5ada7; /* hover:bg-blue-500 */
+}
+
+/* 3. 레드 카드 호버 스타일 */
+.card-red:hover {
+    background-color: #c5ada7; /* hover:bg-red-500 */
+}
+</style>
+</head>
+<body>
+
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 py-4 px-8 md:px-12 header-hidden">
+        <div class="flex justify-between items-center max-w-7xl mx-auto">
+            <h1 class="text-2xl font-bold tracking-tight">
+                portfolio
+            </h1>
+            <nav>
+                <a href="#about" class="transition duration-150 mx-4 font-medium">소개</a>
+                <a href="#ui-ux-design" class="transition duration-150 mx-4 font-medium">UI/UX</a>
+                <a href="#website-coding" class="transition duration-150 mx-4 font-medium">코딩</a>
+                <a href="#graphic-design" class="transition duration-150 mx-4 font-medium">그래픽</a>
+                <a href="#video-design" class="transition duration-150 mx-4 font-medium">영상</a>
+                <a href="#contact" class="transition duration-150 mx-4 font-medium">연락처</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero-section" class="h-screen w-full flex items-center justify-center rounded-b-3xl">
+        <div class="text-center p-8">
+            <p class="text-lg md:text-xl font-medium mb-4">Welcome to My Design</p>
+          <h2 class="text-6xl sm:text-7xl md:text-9xl font-extrabold tracking-wide text-left">
+    PORTFOLIO
+</h2>
+            <svg class="w-8 h-8 mx-auto mt-12 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+        </div>
+    </section>
+
+    <main id="content-section" class="max-w-6xl mx-auto py-16 px-6 md:px-8">
+        <div class="flex flex-col md:flex-row gap-8">
+            
+            <div class="w-full md:w-4/5"> 
+                
+                <section id="about" class="mb-24 pt-16">
+                    <h3 class="text-4xl font-extrabold mb-6 section-title" id="about-top">
+                         About Me
+                    </h3>
+                    <div class="about-content items-center">
+                        
+                        <div>
+                            <img src="djfrnf.jpg" alt="프로필 이미지">
+                        </div>
+                        
+                        <div>
+                            <div class="mb-4">
+                                <h4 class="text-2xl font-bold mb-2"> 저는...</h4>
+                                
+                                <div id="intro-container">
+                                    <p class="leading-relaxed">
+                                         사용자 중심 디자인(UCD) 철학을 바탕으로 디지털 경험을 만들어나가는 오휘입니다. 
+                                        미니멀리즘과 기능성을 결합하여 심미적이면서도 효율적인 결과물을 도출하는 것을 목표로 합니다.
+                                        
+                                        <span id="more-intro" class="hidden">
+                                            저의 주된 강점은 초기 컨셉 단계부터 최종 릴리스까지 디자인 전 과정을 주도적으로 이끌어 가는 능력입니다. 
+                                            특히, 다양한 이해관계자와 협력하여 프로젝트의 목표를 명확히 하고, 이를 사용자 친화적인 결과물로 변환하는 데 능숙합니다. 
+                                            새로운 기술과 트렌드에 빠르게 적응하며 끊임없이 성장하는 디자이너가 되겠습니다.
+                                        </span>
+                                    </p>
+                                </div>
+                                <button id="toggle-intro" 
+                                    class="mt-3 text-sm font-semibold text-white bg-gray-600 hover:bg-gray-700 transition duration-200 py-1 px-3 rounded-full shadow-md">
+                                    더 보기
+                                </button>
+                            </div>
+<div class="mt-4">
+    <h4 class="text-2xl font-bold mb-4"> Skill Summary</h4>
+    <ul class="list-disc list-inside ml-4">
+        <!-- font-bold 적용 -->
+        <li class="font-bold">Figma</li>
+        <!-- font-bold 적용 -->
+        <li class="font-bold"> Photoshop, Illustrator, InDesign</li>
+        <!-- font-bold 적용 -->
+        <li class="font-bold"> HTML, CSS, JS</li>
+    </ul>
+</div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <div id="design-sections" class="pt-16">
+
+
+<section id="website-coding" class="mb-24">
+    <h3 class="text-4xl font-extrabold mb-2 section-title">
+        웹사이트 코딩
+    </h3>
+    <p class="text-lg text-gray-700 mb-2">
+        HTML, CSS, JavaScript를 활용한 웹 퍼블리싱 구현
+    </p>
+    <div class="description-line"></div> 
+    
+ <style>
+/* PDF 미리보기 모달의 최대 너비를 뷰포트의 95%로 설정하여 더 크게 보이게 합니다. */
+#pptPreviewModal .modal-dialog {
+    max-width: 95vw; /* 뷰포트 너비의 95%로 최대화 */
+    width: 95vw;
+}
+/* 모달 본체의 높이를 90vh로 늘려서 PDF가 더 잘 보이도록 합니다. */
+#pptPreviewModal .modal-body {
+    height: 90vh !important; /* 높이 90%로 설정 */
+}
+</style>
+
+<div class="design-section-wrapper">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- 항목 1: 웹사이트 코딩(바로가기) -->
+        <a href="illoom_warm_redesign.html" target="_blank" class="portfolio-card card-green">
+            <h4 class="card-title"> 웹사이트 코딩(바로가기)</h4>
+            <p class="card-subtitle">새 탭으로 이동합니다.</p>
+        </a>
+        
+        <!-- 항목 2: 미리보기 (스마트폰) - 모달 트리거 유지 -->
+        <button type="button" class="portfolio-card card-blue" 
+                data-bs-toggle="modal" data-bs-target="#websitePreviewModal">
+            <h4 class="card-title">스마트폰(미리보기)</h4>
+            <p class="card-subtitle">스마트폰 형태로 미리 볼 수 있습니다.</p>
+        </button>
+        
+        <!-- 항목 3: 기획서/PPT 미리보기 (모달 트리거로 복원) -->
+        <button type="button" class="portfolio-card card-red" 
+                data-bs-toggle="modal" data-bs-target="#pptPreviewModal">
+            <h4 class="card-title">기획서/PPT</h4>
+            <p class="card-subtitle">기획서(PDF)를 모달 창으로 볼 수 있습니다.</p>
+        </button>
+            
+    </div>
+</div>
+
+<!-- ============================================== -->
+<!-- 기획서/PPT 미리보기 모달 컴포넌트 -->
+<!-- 모달 다이얼로그는 modal-xl을 유지하고, 상단의 <style> 블록에서 크기를 확장합니다. -->
+<!-- ============================================== -->
+<div class="modal fade" id="pptPreviewModal" tabindex="-1" aria-labelledby="pptPreviewModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content rounded-xl shadow-2xl">
+            <div class="modal-header">
+                <h5 class="modal-title font-bold" id="pptPreviewModalLabel">기획서/PPT (PDF) 미리보기</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <!-- modal-body의 높이는 이제 상단 <style> 태그에서 90vh로 설정됩니다. -->
+            <div class="modal-body p-0"> 
+                <!-- PDF 파일을 표시할 iframe -->
+                <!-- NOTE: 'your_ppt_link.pdf' 부분을 실제 PDF 파일 링크로 변경해주세요. -->
+                <iframe src="일룸피피티.pdf" style="width: 100%; height: 100%; border: none;" title="Planning Document Preview"></iframe>
+            </div>
+        
+        </div>
+    </div>
+</div>
+
+    <div class="modal fade" id="websitePreviewModal" tabindex="-1" aria-labelledby="websitePreviewModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-transparent border-0 shadow-none">
+            
+            <div class="modal-header border-b-0 justify-end p-0 pb-4" data-bs-theme="dark">
+                <button type="button" class="btn-close opacity-100" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            
+            <div class="modal-body flex justify-center items-center p-0">
+                <div class="relative bg-black rounded-[2.5rem] shadow-2xl p-2 transform scale-90 md:scale-100" 
+                     style="width: 390px; height: 800px; border: 8px solid #333;">
+                    
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 bg-gray-800 rounded-b-xl" style="width: 100px; height: 1.25rem;"></div>
+                    
+                    <iframe src="illoom_warm_redesign.html" frameborder="0" 
+                            class="w-full h-full bg-white rounded-[2rem]"></iframe>
+                    
+                    <div class="absolute bottom-2 left-1/2 -translate-x-1/2 bg-gray-700 rounded-full" style="width: 80px; height: 5px;"></div>
+                </div>
+            </div>
+            
+            </div>
+    </div>
+</div>
+
+    <div class="modal fade" id="pptPreviewModal" tabindex="-1" aria-labelledby="pptPreviewModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered"> 
+            <div class="modal-content bg-white p-4 rounded-xl shadow-2xl">
+                
+                <div class="modal-header border-b pb-3 mb-3">
+                    <h5 class="modal-title font-bold text-xl" id="pptPreviewModalLabel">기획서/PPT 미리보기 (PDF Viewer)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                
+                <div class="modal-body p-0">
+                    <iframe src="illoom_warm_redesign_planning.pdf" frameborder="0" 
+                            class="w-full h-[80vh] bg-gray-100 rounded-lg" style="min-height: 500px;"></iframe>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+</section>
+                 <section id="ui-ux-design" class="mb-24 pt-16">
+    <h3 class="text-4xl font-extrabold mb-2 section-title">
+         UI/UX 디자인
+    </h3>
+    <p class="text-lg text-gray-700 mb-2">
+        사용자 경험 중심의 앱/웹 서비스 기획 및 디자인 작업물을 슬라이드로 확인하세요.
+    </p>
+    <div class="description-line mb-10"></div> 
+    
+    <div class="p-4 md:p-8"> 
+        
+        <div id="uiUxCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                
+                <div class="carousel-item active">
+                    <a href="https://www.figma.com/proto/vz6nbS1Ifb6afrReL5ObwV/Untitled?node-id=0-1182&t=xs2Yz2Xqb3PrRNVS-1" target="_blank">
+                        <img src="하온목업.png" class="d-block w-100 rounded-lg" alt="UI/UX 프로젝트 1">
+                    </a>
+                    <div class="carousel-caption d-none d-md-block bg-black bg-opacity-50 p-2 rounded-lg">
+                        <h5>팀 프로젝트:HAON</h5>
+                        <P>Figma(여행비,환율계산),Illustrator</P>
+                        <p>여행을 편리하게 즐길 수 있도록 디자인했습니다.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <a href="https://www.figma.com/proto/zXLQN4hWqmnibelRm2m0Vq/Untitled?node-id=0-1378&t=vlXxcCKUWU5SsD5f-1" target="_blank">
+                        <img src="오비텔 컴퓨터.png" class="d-block w-100 rounded-lg" alt="UI/UX 프로젝트 2">
+                    </a>
+                    <div class="carousel-caption d-none d-md-block bg-black bg-opacity-50 p-2 rounded-lg">
+                        <h5>팀 프로젝트:ORBITEL</h5>
+                        <P>Figma,Illustrator</P>
+                        <p>우주호텔이라는 색다른 주제로 UI/UX 디자인했습니다.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <a href="https://www.figma.com/proto/Heink5QuV8ozc2r1Z6DAWy/Untitled?node-id=18-829&t=vlXxcCKUWU5SsD5f-1" target="_blank">
+                        <img src="메가박스노트북목업.png" class="d-block w-100 rounded-lg" alt="UI/UX 프로젝트 3">
+                    </a>
+                    <div class="carousel-caption d-none d-md-block bg-black bg-opacity-50 p-2 rounded-lg">
+                        <h5>개인 작업:MEGABOX</h5>
+                        <p>기존 MEGABOX 웹의 단점을 보완하여 새롭게 리디자인했습니다.</p>
+                    </div>
+                </div>
+
+            </div>
+            
+            <button class="carousel-control-prev" type="button" data-bs-target="#uiUxCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#uiUxCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+        
+    </div>
+</section>   
+
+                    
+<section id="video-design" class="mb-24 pt-16">
+    <h3 class="text-4xl font-extrabold mb-2 section-title">
+         영상 디자인
+    </h3>
+    <p class="text-lg text-gray-700 mb-2">
+        기획, 촬영, 편집을 통한 영상 콘텐츠 제작 포트폴리오를 확인하세요.
+    </p>
+    <div class="description-line mb-10"></div> 
+    
+    
+    <div class="video-design-tabs">
+        
+        <ul class="nav nav-pills mb-6 flex gap-6" id="video-tab" role="tablist">
+            
+            <li class="nav-item flex-1" role="presentation">
+                <button class="nav-link portfolio-tab-button active w-full p-4 text-left font-bold border rounded-lg shadow-md transition duration-200" 
+                        id="ucc-tab" data-bs-toggle="tab" data-bs-target="#ucc" type="button" role="tab" aria-controls="ucc" aria-selected="true">
+                    <i class="fab fa-youtube mr-3"></i> 유튜브 영상 (UCC)
+                </button>
+            </li>
+            
+            <li class="nav-item flex-1" role="presentation">
+                <button class="nav-link portfolio-tab-button w-full p-4 text-left font-bold border rounded-lg shadow-md transition duration-200" 
+                        id="tiktok-tab" data-bs-toggle="tab" data-bs-target="#tiktok" type="button" role="tab" aria-controls="tiktok" aria-selected="false">
+                    <i class="fab fa-tiktok mr-3"></i> 틱톡 영상
+                </button>
+            </li>
+            
+        </ul>
+        
+        <div class="tab-content border border-gray-300 rounded-lg bg-white p-6 shadow-md" id="video-tab-content">
+            
+            <div class="tab-pane fade show active" id="ucc" role="tabpanel" aria-labelledby="ucc-tab">
+                
+                <h4 class="text-xl font-bold mb-3">작업 과정 사진:</h4>
+                <div id="youtubeImagesCarousel" class="carousel slide border border-gray-300 rounded-lg overflow-hidden" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="메인.jpg" class="d-block w-100" alt="유튜브 작업물 이미지 1">
+                            <div class="carousel-caption d-none d-md-block bg-black bg-opacity-50 p-2 rounded-lg">
+                                <p>하이라이트</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="하이라이트.jpg" class="d-block w-100" alt="유튜브 작업물 이미지 2">
+                            <div class="carousel-caption d-none d-md-block bg-black bg-opacity-50 p-2 rounded-lg">
+                                <p>장면1</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="헬기.jpg" class="d-block w-100" alt="유튜브 작업물 이미지 3">
+                            <div class="carousel-caption d-none d-md-block bg-black bg-opacity-50 p-2 rounded-lg">
+                                <p>장면2</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="carousel-control-prev" type="button" data-bs-target="#youtubeImagesCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#youtubeImagesCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+                <p class="text-sm text-gray-500 mt-2 mb-6">클릭하여 작업 과정 이미지를 넘겨보세요.</p>
+<h4 class="text-xl font-bold mb-1">작품 소개: [UCC:보물지옥]</h4>
+<p class="text-gray-700 mb-6 leading-tight">
+    [교회에서 제작한 UCC작품]<br>
+    이 영상은 직접 기획, 연출, 촬영, 편집을 진행한 기여도 100% 작품입니다.
+</p>
+<div class="mb-4">
+    <h4 class="text-xl font-bold mb-3">유튜브 영상 링크:</h4>
+                    
+                    <a href="https://youtu.be/2jzQ49jEvXk" target="_blank" 
+                       class="inline-flex items-center justify-center bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-8 rounded-full transition duration-300 shadow-lg">
+                        <i class="fab fa-youtube text-xl mr-3"></i>
+                        유튜브 영상 시청하기
+                    </a>
+                    <p class="text-sm text-gray-500 mt-3">클릭하면 새 탭에서 YouTube 영상으로 이동합니다.</p>
+                </div>
+                
+            </div>
+            
+           <div class="tab-pane fade" id="tiktok" role="tabpanel" aria-labelledby="tiktok-tab">
+    
+    <h4 class="text-xl font-bold mb-3">작업 과정 사진:</h4>
+    
+    <div id="tiktokImagesCarousel" class="carousel slide border border-gray-300 rounded-lg overflow-hidden" data-bs-ride="carousel">
+        
+        <div class="carousel-inner">
+            
+            <div class="carousel-item active">
+                <img src="주로1.jpg" class="d-block w-100 object-contain" alt="틱톡 작업물 이미지 1" style="max-height: 400px; width: 100%; margin: 0 auto;">
+                <div class="carousel-caption d-none d-md-block bg-black bg-opacity-50 p-2 rounded-lg">
+                    <p>기획 및 촬영 현장</p>
+                </div>
+            </div>
+            
+            <div class="carousel-item">
+                <img src="주로2.jpg" class="d-block w-100 object-contain" alt="틱톡 작업물 이미지 2" style="max-height: 400px; width: 100%; margin: 0 auto;">
+                <div class="carousel-caption d-none d-md-block bg-black bg-opacity-50 p-2 rounded-lg">
+                    <p>편집</p>
+                </div>
+            </div>
+            
+            <div class="carousel-item">
+                <img src="주로3.jpg" class="d-block w-100 object-contain" alt="틱톡 작업물 이미지 3" style="max-height: 400px; width: 100%; margin: 0 auto;">
+                <div class="carousel-caption d-none d-md-block bg-black bg-opacity-50 p-2 rounded-lg">
+                    <p>썸네일</p>
+                </div>
+            </div>
+            
+        </div>
+        
+        <button class="carousel-control-prev" type="button" data-bs-target="#tiktokImagesCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#tiktokImagesCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+        
+    </div>
+    <p class="text-sm text-gray-500 mt-2 mb-6">클릭하여 작업 과정 이미지를 넘겨보세요.</p>
+    
+    <h4 class="text-xl font-bold mb-1">작품 소개: [숏폼 콘텐츠 모음]</h4>
+    <p class="text-gray-700 mb-6 leading-tight">
+        최신 트렌드에 맞는 기획력과 빠른 편집 능력을 활용한 틱톡 숏폼 포트폴리오입니다.
+    </p>
+
+    <div class="video-card tiktok-link-card rounded-lg p-6 bg-gray-50 mt-6">
+        <a href="https://www.tiktok.com/@juronene" target="_blank" 
+            class="flex flex-col items-center justify-center h-full w-full">
+            
+            <h3 class="text-3xl font-extrabold mb-4 text-black">📱 숏폼 영상 보러가기</h3>
+            
+            <p class="text-lg text-gray-700 mb-6 text-center">저의 최신 숏폼(Short-form) 콘텐츠는 TikTok 채널에서 확인하실 수 있습니다.</p>
+            
+            <span class="inline-flex items-center justify-center bg-black hover:bg-gray-800 text-white font-semibold py-3 px-8 rounded-full transition duration-300 shadow-lg">
+                <i class="fab fa-tiktok text-xl mr-3"></i>
+                TikTok 채널 방문하기
+            </span>
+            <p class="text-xs text-gray-500 mt-4">클릭하시면 새 탭에서 TikTok 페이지가 열립니다.</p>
+        </a>
+    </div>
+    
+</div>
+        </div>
+    </div>
+</section>
+<section id="graphic-design" class="mb-24">
+    <h3 class="text-4xl font-extrabold mb-2 section-title">
+        그래픽 디자인
+    </h3>
+    <p class="text-lg text-gray-700 mb-2">
+        로고, 브랜딩, 포스터 등 시각적 요소 디자인
+    </p>
+    <div class="description-line"></div> 
+    <div class="design-section-wrapper">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <button type="button" class="portfolio-card" data-bs-toggle="modal" data-bs-target="#designModal">
+                <i class="fas fa-paint-brush card-icon"></i>
+                <h4 class="card-title">디자인</h4>
+                <p class="card-subtitle">포스터, 브랜딩, 로고</p>
+            </button>
+            
+            <button type="button" class="portfolio-card" data-bs-toggle="modal" data-bs-target="#mockupModal">
+                <i class="fas fa-magic card-icon"></i>
+                <h4 class="card-title">목업 (Mockup)</h4>
+                <p class="card-subtitle">제품 및 광고 합성</p>
+            </button>
+        </div>
+    </div>
+
+    <div class="modal fade" id="designModal" tabindex="-1" aria-labelledby="designModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="designModalLabel">디자인 포트폴리오</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="그림ㅁ.png" class="img-fluid mb-4 rounded shadow" alt="디자인 이미지 1">
+                    <img src="그림배너.png" class="img-fluid mb-4 rounded shadow" alt="디자인 이미지 2">
+                    <img src="봉봉.png" class="img-fluid mb-4 rounded shadow" alt="디자인 이미지 3">
+                    <!--<p class="text-gray-600 mt-4">여기에 각 디자인 작업물에 대한 설명을 추가할 수 있습니다.</p>-->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="mockupModal" tabindex="-1" aria-labelledby="mockupModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mockupModalLabel">목업 포트폴리오</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="영화관포스터 벽면.png" class="img-fluid mb-4 rounded shadow" alt="목업 이미지 1">
+                    <img src="영화관포스터목업.png" class="img-fluid mb-4 rounded shadow" alt="목업 이미지 2">
+                    <img src="타코 종이가방.png" class="img-fluid mb-4 rounded shadow" alt="목업 이미지 3">
+                    <img src="타코 옷10.jpg" class="img-fluid mb-4 rounded shadow" alt="목업 이미지 1">
+                    <img src="아디다스목업.jpg" class="img-fluid mb-4 rounded shadow" alt="목업 이미지 2">
+                    
+                   <!-- <p class="text-gray-600 mt-4">여기에 각 목업 작업물에 대한 설명을 추가할 수 있습니다.</p>-->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+                </div>
+
+    
+<section id="contact" class="mb-24 pt-16">
+    <!-- 섹션 타이틀 -->
+    <h3 class="text-4xl font-extrabold mb-12 section-title">
+        Contact & Links
+    </h3>
+    
+    <!-- grid-cols-4를 유지하여 가로 4개의 위치를 확보 (현재 3개 항목만 사용) -->
+    <!-- 항목 간격: gap-16 유지 -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-16 max-w-6xl mx-auto">
+        
+        <!-- 항목 1: 이메일 -->
+        <div class="p-0 text-left">
+            <!-- 간격 수정: mb-1 -> mb-3 -->
+            <h4 class="text-xl md:text-2xl font-bold mb-3 contact-title-style">이메일</h4>
+            <!-- 간격 수정: mb-2 -> mb-4 -->
+            <p class="text-sm text-gray-700 mb-4 contact-desc-style">가장 빠르게 회신 받으실 수 있습니다.</p>
+            <!-- 크기/색상/두께 조정 클래스: text-base, text-black, font-semibold -->
+            <a href="mailto:hwioii@naver.com" class="text-base text-black font-semibold contact-link-style">hwioii@naver.com</a>
+        </div>
+
+        <!-- 항목 2: SNS/링크 -->
+        <div class="p-0 text-left">
+            <!-- 간격 수정: mb-1 -> mb-3 -->
+            <h4 class="text-xl md:text-2xl font-bold mb-3 contact-title-style">SNS/링크</h4>
+            <!-- 간격 수정: mb-2 -> mb-4 -->
+            <p class="text-sm text-gray-700 mb-4 contact-desc-style">디자인이나 영상을 시청하실 수 있습니다.</p>
+            <a href="#" class="text-base text-black font-semibold contact-link-style">Insta / Blog 바로가기</a> 
+        </div>
+        
+        <!-- 항목 3: 연락처 -->
+        <div class="p-0 text-left">
+            <!-- 간격 수정: mb-1 -> mb-3 -->
+            <h4 class="text-xl md:text-2xl font-bold mb-3 contact-title-style">연락처</h4>
+            <!-- 간격 수정: mb-2 -> mb-4 -->
+            <p class="text-sm text-gray-700 mb-4 contact-desc-style">전화통화가 필요하실 경우 이 번호로 연락해주세요.</p>
+            <a href="#" class="text-base text-black font-semibold contact-link-style">010-5587-5865</a>
+        </div>
+    </div>
+</section>
+
+            </div>
+            
+<aside id="side-nav" class="w-full md:w-1/5 pt-16 hidden md:block">
+    <div class="side-box">
+        <p class="text-lg font-bold mb-4">목차</p>
+        <nav class="flex flex-col gap-2">
+            <a href="#about-top" class="nav-link">소개</a>
+            <a href="#ui-ux-design" class="nav-link"> UI/UX 디자인</a>
+            <a href="#website-coding" class="nav-link"> 웹사이트 코딩</a>
+            <a href="#graphic-design" class="nav-link"> 그래픽 디자인</a>
+            <a href="#video-design" class="nav-link"> 영상 디자인</a>
+            <a href="#contact" class="nav-link">연락처</a>
+        </nav>
+    </div>
+</aside>
+            
+        </div> 
+    </main>
+<footer class="py-8 mt-12">
+    <div class="max-w-7xl mx-auto text-center text-sm text-white">
+        
+        <p class="text-gray-400 mb-2">
+            <img 
+                src="/html/더미.png" 
+                alt="미니 로고" 
+                class="inline-block w-4 h-4 mr-1 align-text-bottom"
+            >
+            본 페이지는 상업적 목적이 아닌 개인 포트폴리오용으로 제작되었습니다.
+        </p>
+
+        <p class="text-gray-500">
+            &copy; 2025 [oh hwi]. All rights reserved. | Powered by Gemini
+        </p>
+
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    const header = document.getElementById('main-header');
+    const heroSection = document.getElementById('hero-section');
+    
+    // heroSection이 존재하지 않을 경우를 대비하여 방어 코드 추가
+    const scrollThreshold = heroSection ? heroSection.offsetHeight : 0; 
+
+    const handleHeaderScroll = () => {
+        const scrollY = window.scrollY || window.pageYOffset;
+
+        if (scrollY >= scrollThreshold) {
+            header.classList.add('header-visible');
+            header.classList.remove('header-hidden');
+        } else {
+            header.classList.remove('header-visible');
+            header.classList.add('header-hidden');
+        }
+    };
+
+    handleHeaderScroll();
+    window.addEventListener('scroll', handleHeaderScroll);
+    
+    // 더 보기/숨기기 기능
+    const toggleButton = document.getElementById('toggle-intro');
+    const moreText = document.getElementById('more-intro');
+    
+    if (toggleButton && moreText) {
+        toggleButton.addEventListener('click', () => {
+            moreText.classList.toggle('hidden');
+            
+            if (moreText.classList.contains('hidden')) {
+                toggleButton.textContent = '더 보기';
+            } else {
+                toggleButton.textContent = '간략히 보기';
+            }
+        });
+    }
+
+    // 기존의 UI/UX Sticky Scroll 애니메이션 JavaScript 코드가 제거되었습니다.
+});
+</script>
+</body>
+</html>

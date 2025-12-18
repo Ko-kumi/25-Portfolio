@@ -1,0 +1,91 @@
+
+/*
+파일 생성자,작업자 -eCommerce팀 심민아
+최초 생성일-2020.05.25
+최종 작업일 - 2020.05.25
+일룸 챗봇 및 최근본상품 css
+ */
+ @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700;900&display=swap');
+/*플로팅바 박스 - gnb.jsp 파일안, 플로팅바 박스안에 .recentPrdctBx(최근본상품)태그가 있고
+  챗봇은 historyWidget.jsp파일로 통합, 플로팅바 박스안에 인클루드.*/
+.asdFltingBox {position: fixed; right: 20px; bottom: 40px; width: 100%;max-width: 112px;z-index: 900;font-family: 'Noto Sans KR',sans-serif, dotum, '돋움' !important;}
+
+
+ /*최근본상품*/
+.recentPrdctBx{position: relative;display: inline-block;float: left;text-align: center; background-color: #fff; opacity: 0.8;}
+ .recentPrdctBx .frstHr{width: 110px;}
+ .recentPrdctBx .lstHr{width: 110px; margin-top: 15px;}
+ .recentPrdctBx .onoffBtn{margin-top: 7px; cursor: pointer;}
+  .recentPrdctBx .rcntHstrOpnBx{display: none;}
+  .recentPrdctBx .rcntHstrOpnLst{margin-top: 10px;}
+  .recentPrdctBx .rcntHstrAllBtn{font-size: 12px;}
+  .recentPrdctBx .rcntHstrImgLst{margin-top: 20px}
+  .recentPrdctBx .rcntHstrCntBx{margin-top: 10px;}
+  .recentPrdctBx .rcntHstrCnt{font-size: 12px;}
+
+/*챗본*/
+.chtbotBox{position: relative;width: 100%;display: inline-flex;align-items: center;justify-content: center;flex-direction: column;margin: 0 0 18px 0;}
+   .chtbotBtn{display: block;width:82px;height: 40px;border-radius: 20px;line-height: 40px;font-size: 13px;font-weight: 500;color: #fff;text-align: center;background-color: #222222;font-family: 'Noto Sans KR',sans-serif, dotum, '돋움' !important;}
+   a.chtbotBtn:hover {background-color: #aaaaaa;}
+   .chtbotLstOpn{display: none;}
+   .chtbotLstOpn + label{position: relative;margin: 8px;}
+      .chtbotLstOpn + label::before{content: '챗봇';position: absolute;top:0px;left: 0px;width: 100%;height: 100%;text-align: center;line-height: 40px;font-size: 13px;font-weight: 500;color: #fff;}
+      .chtbotLstOpn:checked + label::before{content: '';background:url('/img/newImg/icn_close_wht.svg') no-repeat center;background-size: 16px;}
+       .chtbotLstOpn + label ~ .chtbotLst{visibility: hidden;height: 0;opacity: 0;}
+       .chtbotLstOpn:checked + label ~ .chtbotLst{position: absolute;display: inline-flex;align-items: center;justify-content: center;flex-direction: column;bottom: 96px;opacity:1;height:auto;visibility: visible;transition: 0.4s;}
+
+.chtbotBtn.chtbtKakao{margin: 0 0 8px;padding: 0 0 0 18px;background-image: url('/img/front/historyWidget/icnKakaoWht.svg');background-repeat: no-repeat;background-position:left 16px top 11px; box-sizing: border-box;}
+
+.chatbot_banner_div.chtbtKakao{display: inline-block;float: left;width:82px;height: 40px;}
+.talk_banner_div.chtbtTokTok{display: inline-block;float: left;width:82px;height: 40px;margin: 0 0 8px;}
+.chatbot_banner_div div,
+.talk_banner_div div{width:100%;box-sizing: border-box;}
+   .chatbot_banner_div.chtbtKakao .talk_banner_preview,
+   .talk_banner_div.chtbtTokTok .talk_expose_white{position: relative;width:100% !important;height: 40px !important;padding: 0 0 0 16px;border: 0;border-radius:50px;box-sizing: border-box;transition: 0.4s;}
+      .chatbot_banner_div.chtbtKakao .talk_banner_preview{color: #222;background-color: #f5e14b;}
+      .talk_banner_div.chtbtTokTok .talk_expose_white{color: #fff;background-color:#23c545;}
+      .chatbot_banner_div.chtbtKakao .talk_banner_preview::before,
+      .talk_banner_div.chtbtTokTok .talk_expose_white::before{content: '';position: absolute;top:11px;left: 16px;width: 20px;height: 20px;background-repeat: no-repeat;}
+   .chatbot_banner_div.chtbtKakao .talk_banner_preview::before{background-image: url('/img/front/historyWidget/icnKakaoBlck.svg');}
+   .talk_banner_div.chtbtTokTok .talk_expose_white::before{background-image: url('/img/front/historyWidget/icnToktokWht.svg');}
+
+
+      .chatbot_banner_div.chtbtKakao .kakao_banner_desc,
+      .talk_banner_div.chtbtTokTok .talk_banner_desc{font-size: 0;line-height: 0;}
+   .chatbot_banner_div.chtbtKakao .kakao_banner_desc::before,
+   .talk_banner_div.chtbtTokTok .talk_banner_desc::before{font-size: 13px;font-weight: 500;line-height: 40px;font-family: 'Noto Sans KR',sans-serif, dotum, '돋움' !important;}
+
+   .chatbot_banner_div.chtbtKakao .kakao_banner_desc::before{content: '카톡';}
+   .talk_banner_div.chtbtTokTok .talk_banner_desc::before{content: '톡톡';color: #fff;}
+
+.talk_preview_area .ico_talk_banner{display: none !important;}
+.talk_preview_area .talk_banner_preview.on{padding: 0 0 0 18px !important;}
+
+.scrllTpBtn{display:none;font-size:0 !important;margin-bottom:16px;width:50px;height:50px;padding:10px;border:0;border-radius:100px;box-shadow:0px 3px 10px rgb(0 0 0 / 20%);background-color:#F0F0F0;background-image:url(/img/front/btn/arrow_t.svg);background-repeat:no-repeat;background-position:center;background-size:18px;}
+.scrllTpBtn.on{display:inline-block;}
+
+.chtbotBtn._evntbtn{font-size:12px;line-height: 15px;padding-top: 4px;box-sizing: border-box;}
+
+   @media screen and (min-width: 180px) and (max-width: 900px){
+    .asdFltingBox{max-width: 80px;}
+
+    .chatbot_banner_div.chtbtKakao .talk_banner_preview,
+    .talk_banner_div.chtbtTokTok .talk_expose_white{width: 44px !important;height: 44px !important;}
+    .chtbotBox{align-items: flex-end;}
+    .chtbotBtn {width: 80px;height: 40px;padding: 13px 0;border-radius: 60px;line-height: 14px;box-sizing: border-box;}
+      .chtbotLstOpn + label::before{line-height: 44px;}
+    .chtbotBtn.chtbtKakao{padding: 0 0 0 0;text-align: center;background-image: none;background-color: #222222;box-sizing: border-box;}
+
+      .chtbotBtn.chtbtKakao{padding: 0 0 0 0;text-align: center;background-image:
+           none;background-color: #222222;box-sizing: border-box;}
+
+
+   .chatbot_banner_div.chtbtKakao{width: 44px;height: 44px;margin: 0 0 16px 0;}
+   .talk_banner_div.chtbtTokTok{width: 44px;height: 44px;margin: 0 0 16px 0;}
+
+
+   .chatbot_banner_div.chtbtKakao .talk_banner_preview::before, .talk_banner_div.chtbtTokTok .talk_expose_white::before{top: 12px;left: 12px;}
+   .chatbot_banner_div.chtbtKakao .kakao_banner_desc::before, .talk_banner_div.chtbtTokTok .talk_banner_desc::before{font-size: 0;}
+
+   .scrllTpBtn{margin-bottom:12px;width:44px;height:44px;padding:9px;}
+   }

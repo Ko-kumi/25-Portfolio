@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>스타벅스 리워드 – 상세 소개</title>
+    <meta name="description" content="스타벅스 리워드 프로그램 혜택, 가입 방법, 프로모션을 소개하는 상세 페이지입니다." />
+    <meta name="keywords" content="스타벅스 리워드, 별 적립, 멤버십, 프로모션" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" />
+    <link rel="stylesheet" href="main.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  </head>
+  <body>
+    <a href="#mainContent" class="skip-link">본문으로 건너뛰기</a>
+
+    <div class="page-loader" id="pageLoader" role="status" aria-label="페이지 로딩 중">
+      <div class="loader-content">
+        <div class="loader-logo">
+          <div class="loader-icon"></div>
+        </div>
+        <div class="loader-text">로딩 중...</div>
+        <div class="loader-progress">
+          <div class="loader-progress-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-root" id="previewRoot">
+      <header class="gnb" role="banner">
+        <div class="container">
+          <div class="gnb-row">
+            <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="primaryNav" id="navToggle" type="button">
+              <span aria-hidden="true">≡</span>
+            </button>
+            <a href="main.html" class="brand" aria-label="스타벅스 메인으로 이동">
+              <span class="brand-mark" aria-hidden="true">S</span>
+              <span>STARBUCKS</span>
+            </a>
+            <form class="search" role="search" aria-label="리워드 검색">
+              <label for="rewards-search" class="sr-only">검색어 입력</label>
+              <input
+                type="search"
+                id="rewards-search"
+                name="q"
+                placeholder="리워드 혜택, 별 적립, 쿠폰"
+                aria-label="검색어 입력"
+                autocomplete="off"
+              />
+              <button type="submit" aria-label="검색 실행">검색</button>
+            </form>
+            <div class="gnb-actions">
+              <button class="btn" type="button" aria-label="포트폴리오 메인으로 이동" onclick="window.location.href='main.html';">메인으로</button>
+            </div>
+          </div>
+        </div>
+        <nav class="primary" id="primaryNav" aria-label="주요 메뉴">
+          <div class="container">
+            <div class="menu" role="menubar">
+              <a href="coffee.html" role="menuitem">COFFEE</a>
+              <a href="menu.html" role="menuitem">MENU</a>
+              <a href="store.html" role="menuitem">STORE</a>
+              <a href="esg.html" role="menuitem">ESG</a>
+              <a href="rewards.html" role="menuitem" aria-current="page" class="emph">REWARDS</a>
+              <a href="news.html" role="menuitem">WHAT'S NEW</a>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      <main id="mainContent">
+        <section class="hero" aria-label="스타벅스 리워드 프로그램">
+          <div class="slides" role="presentation">
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600&h=900&fit=crop&q=80');" aria-hidden="false">
+              <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600&h=900&fit=crop&q=80" alt="스타벅스 음료와 멤버십 카드" loading="lazy" style="display: none;" />
+            </div>
+          </div>
+          <div class="hero-overlay" aria-hidden="true"></div>
+          <div class="hero-content">
+            <div class="hero-text-wrapper">
+              <div class="hero-badge">Rewards</div>
+              <h1>스타벅스 리워드</h1>
+              <p class="hero-subtitle">별을 적립하고, 맞춤 혜택을 즐기는 스타벅스 멤버십 프로그램입니다.</p>
+              <div class="hero-cta-group">
+                <a href="#benefits" class="cta cta-primary">
+                  <span>혜택 살펴보기</span>
+                  <span class="cta-arrow">→</span>
+                </a>
+                <a href="#signup" class="cta cta-secondary">
+                  <span>지금 가입하기</span>
+                  <span class="cta-arrow">→</span>
+                </a>
+              </div>
+              <div class="hero-features">
+                <div class="hero-feature-item">
+                  <span class="feature-icon">★</span>
+                  <span>별 적립 &amp; 무료 음료</span>
+                </div>
+                <div class="hero-feature-item">
+                  <span class="feature-icon">🎁</span>
+                  <span>시즌 한정 리워드</span>
+                </div>
+                <div class="hero-feature-item">
+                  <span class="feature-icon">📱</span>
+                  <span>사이렌 오더 혜택</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fade" id="benefits" aria-label="리워드 혜택">
+          <div class="container">
+            <div class="section-header">
+              <h2 class="section-title">리워드 주요 혜택</h2>
+              <p class="section-subtitle">가입만 해도 다양한 별 적립 기회와 맞춤 쿠폰을 제공합니다.</p>
+            </div>
+            <div class="grid-3">
+              <article class="card">
+                <h3>별 적립 &amp; 무료 음료</h3>
+                <p>3,000원 결제 시 별 1개 적립, 별 12개로 원하는 음료 1잔을 무료로 교환하세요.</p>
+              </article>
+              <article class="card">
+                <h3>생일 무료 음료</h3>
+                <p>생일 축하 무료 음료 쿠폰과 함께 특별한 하루를 기념하세요.</p>
+              </article>
+              <article class="card">
+                <h3>맞춤형 혜택</h3>
+                <p>고객 취향에 맞춘 쿠폰과 시즌 한정 프로모션 정보를 가장 먼저 받아보세요.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="fade" id="signup" aria-label="가입 절차">
+          <div class="container">
+            <div class="section-header">
+              <h2 class="section-title">가입 방법</h2>
+              <p class="section-subtitle">간단한 3단계로 스타벅스 리워드에 참여하세요.</p>
+            </div>
+            <div class="grid-3">
+              <article class="card tile">
+                <div class="tile-cover">
+                  <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&h=400&fit=crop&q=80" alt="회원 계정 만들기" loading="lazy" decoding="async" width="600" height="400" />
+                </div>
+                <div class="tile-body">
+                  <h3>1. 회원 계정 만들기</h3>
+                  <p>스타벅스 웹 또는 앱에서 이메일 인증을 통해 계정을 생성합니다.</p>
+                </div>
+              </article>
+              <article class="card tile">
+                <div class="tile-cover">
+                  <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&h=400&fit=crop&q=80" alt="스타벅스 카드 등록" loading="lazy" decoding="async" width="600" height="400" />
+                </div>
+                <div class="tile-body">
+                  <h3>2. 스타벅스 카드 등록</h3>
+                  <p>실물 카드 또는 e-Gift 카드를 등록하면 별 적립이 시작됩니다.</p>
+                </div>
+              </article>
+              <article class="card tile">
+                <div class="tile-cover">
+                  <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&h=400&fit=crop&q=80" alt="별 적립 및 혜택 사용" loading="lazy" decoding="async" width="600" height="400" />
+                </div>
+                <div class="tile-body">
+                  <h3>3. 별 적립 &amp; 혜택 사용</h3>
+                  <p>주문 시 카드를 스캔하거나 사이렌 오더로 결제해 별을 모으고 혜택을 사용하세요.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="fade" id="tiers" aria-label="멤버십 등급">
+          <div class="container">
+            <div class="section-header">
+              <h2 class="section-title">멤버십 등급</h2>
+              <p class="section-subtitle">별을 모으면서 그린 → 골드 등급으로 승급하고 더 많은 혜택을 받아보세요.</p>
+            </div>
+            <div class="grid-2">
+              <article class="card">
+                <h3>Green Level</h3>
+                <p>회원 가입 즉시 제공되는 기본 혜택입니다.</p>
+                <ul class="feature-list">
+                  <li>별 적립 및 무료 음료 교환</li>
+                  <li>생일 무료 음료 쿠폰</li>
+                  <li>맞춤형 쿠폰 &amp; 이벤트 알림</li>
+                </ul>
+              </article>
+              <article class="card">
+                <h3>Gold Level</h3>
+                <p>연간 별 300개 이상 적립 시 골드 등급이 되어 추가 혜택을 받습니다.</p>
+                <ul class="feature-list">
+                  <li>골드 리워드 백</li>
+                  <li>프리퀀시 선행 참여</li>
+                  <li>시즌 한정 콜렉터블 굿즈 우선 구매</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="fade" id="promotions" aria-label="프로모션">
+          <div class="container">
+            <div class="section-header">
+              <h2 class="section-title">진행 중인 프로모션</h2>
+              <p class="section-subtitle">리워드 회원만을 위한 시즌 혜택을 놓치지 마세요.</p>
+            </div>
+            <div class="grid-3">
+              <article class="card">
+                <h3>라코스테 프리퀀시</h3>
+                <p>프리퀀시 스탬프 17개 적립 시 라코스테 콜라보 굿즈를 증정합니다.</p>
+              </article>
+              <article class="card">
+                <h3>새 학기 더블 스타</h3>
+                <p>평일 오전 8시~11시 사이 주문 시 별이 두 배로 적립됩니다.</p>
+              </article>
+              <article class="card">
+                <h3>친구 초대 이벤트</h3>
+                <p>친구를 초대하고 함께 가입하면 각각 무료 음료 쿠폰을 드립니다.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="fade" id="rewards-guide" aria-label="이용 약관 안내">
+          <div class="container">
+            <div class="section-header">
+              <h2 class="section-title">이용 약관 &amp; 가이드</h2>
+              <p class="section-subtitle">리워드 프로그램 이용 안내와 자주 묻는 질문을 확인하세요.</p>
+            </div>
+            <div class="grid-2">
+              <article class="card">
+                <h3>이용 약관 요약</h3>
+                <p>별 적립 기준, 유효기간, 쿠폰 사용 조건 등의 핵심 내용을 요약했습니다.</p>
+              </article>
+              <article class="card">
+                <h3>FAQ</h3>
+                <p>카드 등록, 별 소멸, 결제 오류 등 자주 묻는 질문의 답변을 제공합니다.</p>
+              </article>
+            </div>
+            <div class="cta-row">
+              <a class="btn btn-secondary" href="https://www.starbucks.co.kr/rewards/faq.do" target="_blank" rel="noopener noreferrer">공식 FAQ 바로가기</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer role="contentinfo">
+        <div class="container">
+          <div class="footer-content">
+            <div class="footer-section">
+              <h3>고객센터</h3>
+              <p class="footer-contact">
+                <strong>전화:</strong> <a href="tel:1522-3232">1522-3232</a><br />
+                <strong>운영시간:</strong> 월~일 09:00 - 18:00
+              </p>
+            </div>
+            <div class="footer-section">
+              <h3>빠른 링크</h3>
+              <nav aria-label="푸터 링크">
+                <ul class="footer-links">
+                  <li><a href="main.html#privacy">개인정보처리방침</a></li>
+                  <li><a href="main.html#terms">이용약관</a></li>
+                  <li><a href="main.html#contact">고객센터</a></li>
+                  <li><a href="main.html#faq">FAQ</a></li>
+                </ul>
+              </nav>
+            </div>
+            <div class="footer-section">
+              <h3>소셜 미디어</h3>
+              <div class="social-links">
+                <a href="https://www.facebook.com/starbuckskorea" target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a href="https://www.instagram.com/starbuckskorea" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://www.youtube.com/starbuckskorea" target="_blank" rel="noopener noreferrer">YouTube</a>
+              </div>
+            </div>
+            <div class="footer-section">
+              <h3>뉴스레터 구독</h3>
+              <form class="newsletter-form" aria-label="뉴스레터 구독">
+                <label for="rewards-newsletter" class="sr-only">이메일 주소</label>
+                <input type="email" id="rewards-newsletter" placeholder="이메일 주소 입력" aria-label="이메일 주소 입력" required />
+                <button type="submit" class="btn btn-primary" aria-label="구독하기">구독</button>
+              </form>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <p>© 2024 Starbucks Coffee Korea. 본 페이지는 리디자인 포트폴리오의 리워드 상세 페이지입니다.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="main.js" defer></script>
+
+    <style>
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
+      }
+      .cta-row {
+        margin-top: 2rem;
+        display: flex;
+        gap: 1rem;
+      }
+      .feature-list {
+        margin: 1.5rem 0 0;
+        padding-left: 0;
+        list-style: disc;
+        list-style-position: outside;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: center;
+      }
+      .feature-list li {
+        color: #444;
+        padding-left: 1.2rem;
+        margin-left: 0;
+        line-height: 1.6;
+        text-align: left;
+        width: auto;
+        min-width: 180px;
+        white-space: nowrap;
+      }
+    </style>
+  </body>
+</html>
+

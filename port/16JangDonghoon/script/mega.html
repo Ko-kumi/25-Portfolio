@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEGA M COFFEE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Malgun Gothic', '맑은 고딕', Arial, sans-serif;
+            background-color: #fff;
+            color: #000;
+            line-height: 1.6;
+        }
+
+        /* Header Styles - 제공된 코드 사용 */
+        header {
+            background-color: #ffde00;
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            position: relative;
+            gap: 20px;
+            z-index: 20;
+            overflow: visible;
+            /* 메뉴가 header 영역 밖으로 나가도 보이도록 */
+        }
+
+        .logo {
+            z-index: 30;
+            flex: 0 0 auto;
+        }
+
+        .logo a {
+            display: inline-block;
+            line-height: 1;
+            text-decoration: none;
+        }
+
+
+        .logo img {
+            height: 75px;
+            width: auto;
+            display: block;
+        }
+
+        .logo-text {
+            display: inline-block;
+            /* 이미지가 없을 때 텍스트 표시 */
+        }
+
+        .logo img+.logo-text {
+            display: none;
+            /* 이미지가 있으면 텍스트 숨김 */
+        }
+
+        nav {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 30;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 34px;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            justify-content: center;
+        }
+
+        nav li {
+            position: relative;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 8px 6px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .mega-menu {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            transform: translateY(100%);
+            background: #ffde00;
+            padding: 32px 40px 36px;
+            display: none;
+            box-shadow: 0 8px 0 rgba(0, 0, 0, 0.06);
+            z-index: 25;
+        }
+
+        header:hover .mega-menu,
+        .mega-menu:hover,
+        .mega-menu:focus-within {
+            display: block;
+        }
+
+        .mega-menu .columns {
+            max-width: 980px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(6, minmax(120px, 1fr));
+            gap: 32px;
+        }
+
+        .mega-menu .col {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .mega-menu .col h4 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 800;
+            color: #000;
+            border-bottom: 4px solid #000;
+            padding-bottom: 6px;
+            display: inline-block;
+        }
+
+        .mega-menu .col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mega-menu .col a {
+            color: #000;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Social Icons */
+        .social-icons {
+            position: absolute;
+            right: 20px;
+            display: flex;
+            gap: 8px;
+            z-index: 30;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #000;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 12px;
+            transition: opacity 0.3s;
+        }
+
+        .social-icon:hover {
+            opacity: 0.8;
+        }
+
+        /* Banner Slider */
+        .banner-slider {
+            margin-top: 30px;
+            position: relative;
+            width: 100%;
+            background-color: #fff;
+            overflow: hidden;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            max-width: 969px;
+            margin: 0 auto;
+        }
+
+        .slider-wrapper {
+            position: relative;
+            width: 100%;
+            height: 269px;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slide-content {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .banner-content {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 969px;
+            padding: 40px;
+            color: #000;
+            z-index: 2;
+        }
+
+        .banner-image-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .banner-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .banner-text {
+            flex: 1;
+        }
+
+        .banner-text h2 {
+            font-size: 32px;
+            font-weight: 900;
+            margin: 8px 0;
+            color: #000;
+        }
+
+        .banner-illustration {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .character {
+            font-size: 80px;
+            text-align: center;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            border: none;
+            width: 50px;
+            height: 50px;
+            font-size: 32px;
+            cursor: pointer;
+            z-index: 10;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+
+        .slider-btn:hover {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        .slider-btn.prev {
+            left: 20px;
+        }
+
+        .slider-btn.next {
+            right: 20px;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .dot.active {
+            background-color: #fff;
+        }
+
+        /* Menu Sections */
+        .menu-section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 900;
+            color: #000;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .menu-item {
+            text-align: center;
+        }
+
+        .menu-image {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #d4a574 0%, #8b6f47 100%);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .menu-image img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .menu-label {
+            position: relative;
+            z-index: 2;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            margin: 4px;
+        }
+
+        .menu-label.ice {
+            background-color: #0066cc;
+            color: #fff;
+        }
+
+        .menu-label.zero {
+            background-color: #00cc66;
+            color: #fff;
+        }
+
+        .menu-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 8px;
+        }
+
+        .menu-description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav ul {
+                gap: 20px;
+            }
+
+            nav a {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 969px) {
+            .slider-wrapper {
+                height: calc(100vw * 269 / 969);
+                min-height: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .banner-text h2 {
+                font-size: 24px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .banner-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <a href="../script/mega.html" aria-label="홈으로 이동">
+                <img src="../images/ultra.png" alt="MEGA COFFEE 로고">
+            </a>
+        </div>
+
+
+        <div class="mega-menu" aria-hidden="true">
+            <div class="columns">
+                <div class="col">
+                    <h4>메가 스토리</h4>
+                    <ul>
+                        <li><a href="#">브랜드</a></li>
+                        <li><a href="#">아이덴티티</a></li>
+                        <li><a href="#">오시는 길</a></li>
+                    </ul>
+                </div>
+                <div class="col">
+                    <h4>메뉴소개</h4>
+                    <ul>
+                        <li><a href="../script/drink.html">음료</a></li>
+                        <li><a href="#">푸드</a></li>
+                        <li><a href="#">상품</a></li>
+                    </ul>
+                </div>
+                <div class="col">
+                    <h4>매장찾기</h4>
+                    <ul>
+                        <li><a href="#">매장찾기</a></li>
+                        <li><a href="#">매장정보</a></li>
+                    </ul>
+                </div>
+                <div class="col">
+                    <h4>창업안내</h4>
+                    <ul>
+                        <li><a href="#">개설비용</a></li>
+                        <li><a href="#">인테리어</a></li>
+                        <li><a href="#">창업문의</a></li>
+                        <li><a href="#">가맹점 인수</a></li>
+                    </ul>
+                </div>
+                <div class="col">
+                    <h4>메가소식</h4>
+                    <ul>
+                        <li><a href="#">공지사항</a></li>
+                        <li><a href="#">이벤트</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col">
+                    <h4>채용</h4>
+                    <ul>
+                        <li><a href="#">채용안내</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 배너 슬라이더 -->
+    <section class="banner-slider">
+        <div class="slider-container">
+            <div class="slider-wrapper">
+                <div class="slide active">
+                    <!-- 배너 이미지 1번 - 여기에 이미지 경로를 추가하세요 -->
+                    <div class="banner-image-wrapper">
+                        <img src="../images/carrot.png" alt="배너 이미지 1">
+                    </div>
+                </div>
+                <div class="slide">
+                    <!-- 배너 이미지 2번 - 여기에 이미지 경로를 추가하세요 -->
+                    <div class="banner-image-wrapper">
+                        <img src="../images/cjone.png" alt="배너 이미지 2">
+                    </div>
+                </div>
+                <div class="slide">
+                    <!-- 배너 이미지 3번 - 여기에 이미지 경로를 추가하세요 -->
+                    <div class="banner-image-wrapper">
+                        <img src="../images/riize.png" alt="배너 이미지 3">
+                    </div>
+                </div>
+            </div>
+            <button class="slider-btn prev" aria-label="이전 배너">‹</button>
+            <button class="slider-btn next" aria-label="다음 배너">›</button>
+            <div class="slider-dots">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+                <span class="dot" data-slide="2"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 새로나온 메뉴 -->
+    <section class="menu-section">
+        <h2 class="section-title">새로나온 메뉴</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <div class="menu-image">
+                    <img src="../images/nuice.png" alt="누룽누룽 바삭 프라페">
+                    <div class="menu-label ice">ICE</div>
+                </div>
+                <h3 class="menu-name">누룽누룽 바삭 프라페</h3>
+                <p class="menu-description">대왕님 여주로 만든 누름지를 넣어달을꼬...</p>
+            </div>
+            <div class="menu-item">
+                <div class="menu-image">
+                    <img src="../images/peeice.png" alt="피넛버터 초코 프라페">
+                    <div class="menu-label ice">ICE</div>
+                </div>
+                <h3 class="menu-name">피넛버터 초코 프라페</h3>
+                <p class="menu-description">부드럽고 진한 누가하고고...</p>
+            </div>
+            <div class="menu-item">
+                <div class="menu-image">
+                    <img src="../images/halice.png" alt="할메가커피 스무디">
+                    <div class="menu-label ice">ICE</div>
+                </div>
+                <h3 class="menu-name">할메가커피 스무디</h3>
+                <p class="menu-description">부드럽고 달달한 믹스커피 맛 그대로를 시...</p>
+            </div>
+            <div class="menu-item">
+                <div class="menu-image">
+                    <img src="../images/appleice.png" alt="애플베리 스무디">
+                    <div class="menu-label ice">ICE</div>
+                </div>
+                <h3 class="menu-name">애플베리 스무디</h3>
+                <p class="menu-description">잘 썩은 사과의 진한 단맛과 물기의 상큼한....</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 오늘의 추천 메뉴 -->
+    <section class="menu-section">
+        <h2 class="section-title">오늘의 추천 메뉴</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <div class="menu-image">
+                    <img src="../images/nuice.png" alt="누룽누룽 바삭 프라페">
+                    <div class="menu-label ice">ICE</div>
+                </div>
+                <h3 class="menu-name">누룽누룽 바삭 프라페</h3>
+                <p class="menu-description">대왕님 여주로 만든 누름지를 넣어달을꼬...</p>
+            </div>
+            <div class="menu-item">
+                <div class="menu-image">
+                    <img src="../images/peeice.png" alt="피넛버터 초코 프라페">
+                    <div class="menu-label ice">ICE</div>
+                </div>
+                <h3 class="menu-name">피넛버터 초코 프라페</h3>
+                <p class="menu-description">부드럽고 진한 누가하고고...</p>
+            </div>
+            <div class="menu-item">
+                <div class="menu-image">
+                    <img src="../images/malice.png" alt="초코젤라또 말차라떼">
+                    <div class="menu-label ice">ICE</div>
+                </div>
+                <h3 class="menu-name">초코젤라또 말차라떼</h3>
+                <p class="menu-description">진하고 꾸덕한 초코 젤라또를 주신 고품질 말차, ...</p>
+            </div>
+            <div class="menu-item">
+                <div class="menu-image">
+                    <img src="../images/cherryice.png" alt="제로 체리콜라">
+
+                    <div class="menu-label ice">ICE</div>
+                </div>
+                <h3 class="menu-name">제로 체리콜라</h3>
+                <p class="menu-description">체리의 세콤과 콜라의 청량감을 동시에..</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 배너 슬라이더 기능
+        document.addEventListener('DOMContentLoaded', function () {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            const prevBtn = document.querySelector('.slider-btn.prev');
+            const nextBtn = document.querySelector('.slider-btn.next');
+            let currentSlide = 0;
+            let slideInterval;
+
+            // 슬라이드 표시 함수
+            function showSlide(index) {
+                // 모든 슬라이드 숨기기
+                slides.forEach(slide => slide.classList.remove('active'));
+                dots.forEach(dot => dot.classList.remove('active'));
+
+                // 현재 슬라이드 표시
+                if (index >= slides.length) {
+                    currentSlide = 0;
+                } else if (index < 0) {
+                    currentSlide = slides.length - 1;
+                } else {
+                    currentSlide = index;
+                }
+
+                slides[currentSlide].classList.add('active');
+                dots[currentSlide].classList.add('active');
+            }
+
+            // 다음 슬라이드
+            function nextSlide() {
+                showSlide(currentSlide + 1);
+            }
+
+            // 이전 슬라이드
+            function prevSlide() {
+                showSlide(currentSlide - 1);
+            }
+
+            // 자동 슬라이드 시작
+            function startAutoSlide() {
+                slideInterval = setInterval(nextSlide, 4000); // 4초마다 자동 전환
+            }
+
+            // 자동 슬라이드 중지
+            function stopAutoSlide() {
+                clearInterval(slideInterval);
+            }
+
+            // 이전 버튼 클릭 이벤트
+            prevBtn.addEventListener('click', () => {
+                prevSlide();
+                stopAutoSlide();
+                startAutoSlide(); // 자동 슬라이드 재시작
+            });
+
+            // 다음 버튼 클릭 이벤트
+            nextBtn.addEventListener('click', () => {
+                nextSlide();
+                stopAutoSlide();
+                startAutoSlide(); // 자동 슬라이드 재시작
+            });
+
+            // 도트 클릭 이벤트
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    showSlide(index);
+                    stopAutoSlide();
+                    startAutoSlide(); // 자동 슬라이드 재시작
+                });
+            });
+
+            // 마우스 호버 시 자동 슬라이드 중지
+            const sliderContainer = document.querySelector('.slider-container');
+            sliderContainer.addEventListener('mouseenter', stopAutoSlide);
+            sliderContainer.addEventListener('mouseleave', startAutoSlide);
+
+            // 초기 슬라이드 표시 및 자동 슬라이드 시작
+            showSlide(0);
+            startAutoSlide();
+
+            // 키보드 네비게이션 (선택사항)
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') {
+                    prevSlide();
+                    stopAutoSlide();
+                    startAutoSlide();
+                } else if (e.key === 'ArrowRight') {
+                    nextSlide();
+                    stopAutoSlide();
+                    startAutoSlide();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

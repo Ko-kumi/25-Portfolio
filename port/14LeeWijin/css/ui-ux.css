@@ -1,0 +1,400 @@
+@charset "UTF-8";
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fascinate&family=Momo+Trust+Display&display=swap');
+
+:root {
+    color-scheme: light;
+}
+
+.section.uxui-section-wrapper {
+    padding: 0 !important;
+    background: transparent !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.uiux-portfolio * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.uiux-portfolio {
+    font-family: 'Noto Sans KR', Arial, sans-serif;
+    background: radial-gradient(circle at top, #f9fafc 0%, #eef1f6 45%, #dfe4ed 100%);
+    color: #0f172a;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 72px 28px 96px;
+    width: 100%;
+    position: relative;
+}
+
+.uiux-portfolio #project-container {
+    width: 100%;
+    max-width: 1280px;
+}
+
+.uiux-portfolio #project-container .head-title {
+    text-align: center;
+    margin-bottom: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.uiux-portfolio #project-container .head-title h1 {
+    font-weight: 600;
+    font-size: clamp(40px, 5vw, 64px);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #0f172a;
+}
+
+.uiux-portfolio #project-container .head-title p {
+    font-size: 16px;
+    color: #334155;
+}
+
+.uiux-portfolio .project-grid {
+    width: 92%;
+    margin: 0 auto;
+    display: flex;
+    gap: 36px;
+    perspective: 1200px;
+}
+
+.uiux-portfolio .project-card {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    min-height: 600px;
+    transition: flex 0.6s ease, filter 0.45s ease, box-shadow 0.45s ease;
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.16);
+    transform-origin: center;
+    text-decoration: none;
+}
+
+.uiux-portfolio .card-media,
+.uiux-portfolio .media-gradient {
+    border-radius: inherit;
+}
+
+.uiux-portfolio .project-grid:hover .project-card:not(:hover) {
+    flex: 0.6;
+    filter: saturate(0.45) brightness(0.85) blur(1px);
+}
+
+.uiux-portfolio .project-card:hover {
+    flex: 1.6;
+    box-shadow: 0 32px 56px rgba(15, 23, 42, 0.28);
+}
+
+.uiux-portfolio .card-media {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.uiux-portfolio .card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.08);
+    transition: transform 0.8s ease;
+}
+
+.uiux-portfolio .media-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(10, 19, 33, 0.15) 0%, rgba(10, 18, 32, 0.88) 70%);
+    opacity: 0.55;
+    transition: opacity 0.45s ease;
+}
+
+.uiux-portfolio .project-card:hover .media-gradient {
+    opacity: 0.85;
+}
+
+.uiux-portfolio .card-overlay {
+    position: absolute;
+    inset: 36px;
+    display: flex;
+    gap: 40px;
+    align-items: stretch;
+    color: #f8fafc;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.uiux-portfolio .project-card:hover .card-overlay {
+    opacity: 1;
+}
+
+.uiux-portfolio .overlay-main {
+    flex: 1.05;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.uiux-portfolio .overlay-header {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.uiux-portfolio .overlay-header h3 {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.uiux-portfolio .card-body {
+    display: grid;
+    gap: 22px;
+}
+
+.uiux-portfolio .card-body p {
+    line-height: 1.9;
+    color: rgba(241, 245, 249, 0.92);
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.78), rgba(30, 41, 59, 0.62));
+    padding: 18px 24px;
+    border-radius: 18px;
+    box-shadow: 0 18px 32px rgba(15, 23, 42, 0.35);
+}
+
+.uiux-portfolio .card-highlights {
+    list-style: none;
+    display: grid;
+    gap: 14px;
+}
+
+.uiux-portfolio .card-highlights li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: rgba(226, 232, 240, 0.94);
+}
+
+.uiux-portfolio .card-highlights li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.uiux-portfolio .card-footer {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.uiux-portfolio .preview-panel {
+    width: 300px;
+    border-radius: 3px;
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 16px 24px rgba(15, 23, 42, 0.12);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    justify-content: space-between;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.uiux-portfolio .preview-frame {
+    flex: 1;
+    overflow: hidden;
+    border-radius: 2px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    position: relative;
+}
+
+.uiux-portfolio .preview-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.05);
+    transition: transform 0.6s ease;
+}
+
+.uiux-portfolio .project-card.theme-forest .preview-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('img/uiux1.png') center / cover no-repeat;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+}
+
+.uiux-portfolio .project-card.theme-forest:hover .preview-frame::after {
+    opacity: 1;
+}
+
+.uiux-portfolio .preview-caption {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #334155;
+}
+
+.uiux-portfolio .project-card:hover .preview-panel {
+    opacity: 1;
+}
+
+.uiux-portfolio .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 26px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease;
+    cursor: crosshair;
+}
+
+.uiux-portfolio .btn.primary {
+    background: #111827;
+    color: #f8fafc;
+    box-shadow: 0 18px 26px rgba(15, 23, 42, 0.25);
+}
+
+.uiux-portfolio .btn.ghost {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: rgba(248, 250, 252, 0.92);
+}
+
+.uiux-portfolio .btn:hover {
+    box-shadow: 0 26px 44px rgba(15, 23, 42, 0.28);
+}
+
+.uiux-portfolio .project-card.theme-crimson .btn.primary {
+    background: #111827;
+    color: #f8fafc;
+    box-shadow: 0 18px 26px rgba(15, 23, 42, 0.25);
+}
+
+.uiux-portfolio .project-card.theme-crimson .btn.ghost {
+    border-color: rgba(255, 228, 230, 0.4);
+    color: rgba(255, 241, 242, 0.92);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+
+@media (max-width: 1100px) {
+    .uiux-portfolio .project-grid {
+        flex-direction: column;
+    }
+
+    .uiux-portfolio .project-grid:hover .project-card:not(:hover) {
+        flex: 1;
+        filter: none;
+    }
+
+    .uiux-portfolio .project-card,
+    .uiux-portfolio .project-card:hover {
+        flex: 1;
+    }
+
+    .uiux-portfolio .card-overlay {
+        inset: 32px;
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    .uiux-portfolio .preview-panel {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        gap: 22px;
+    }
+
+    .uiux-portfolio .preview-frame {
+        height: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .uiux-portfolio #project-container .head-title h1 {
+        font-size: 3.5rem;
+        letter-spacing: 6px;
+    }
+}
+
+@media (max-width: 640px) {
+    .uiux-portfolio {
+        padding: 48px 18px 72px;
+    }
+
+    .uiux-portfolio .card-overlay {
+        inset: 24px;
+        gap: 24px;
+    }
+
+    .uiux-portfolio .overlay-header {
+        gap: 16px;
+    }
+
+    .uiux-portfolio .card-footer {
+        flex-direction: column;
+    }
+
+    .uiux-portfolio .btn {
+        width: 100%;
+    }
+
+    .uiux-portfolio .preview-panel {
+        padding: 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .uiux-portfolio .preview-frame {
+        width: 100%;
+        height: 180px;
+    }
+
+    .uiux-portfolio #project-container .head-title h1 {
+        font-size: 2.5rem;
+        letter-spacing: 4px;
+    }
+}
+
+body.section-uxui .toggle,
+body.section-uxui .toggle i,
+body.section-uxui .toggle .fa-plus {
+    color: #0f172a !important;
+}
+
+body.section-uxui .toggle.active,
+body.section-uxui .toggle.active i,
+body.section-uxui .toggle.active .fa-plus {
+    color: #0f172a !important;
+}
+
+body.section-uxui #top {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    border: 2px solid #0f172a;
+}
+
+body.section-uxui #top:hover {
+    background-color: #1f2937 !important;
+}

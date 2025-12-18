@@ -1,0 +1,524 @@
+@charset "utf-8";
+    /* 제목 영어 font-family: "Libre Baskerville", serif; */ @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+    /* 본문 한국어 font-family: "Noto Sans KR", sans-serif; */ @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap');
+    /* 영어 동글 font-family: "Montserrat", sans-serif; */ @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+    
+    html {
+        scroll-behavior: smooth;
+    }
+    body{margin: 0; padding: 0;
+        font-family: "Noto Sans KR", sans-serif;
+        color: #242424;
+    }
+    a{text-decoration: none;}
+    ul{list-style: none;}
+
+/* --- Header & Navigation --- */
+    header{
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        border-bottom: 5px solid #98B3A1;
+        padding: 10px 0;
+        background: #fff;
+    }
+    .header-top{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 90%;
+        margin: auto;
+    }
+    .logo{
+        font-family: "Libre Baskerville", serif;
+        font-size: 30px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        color: #242424;
+    }
+    .main-nav {
+        flex-grow: 1;
+        text-align: center;
+        margin-left: 250px;
+    }
+    .main-nav ul{
+        display: flex;
+        gap: 70px;
+    }
+    .main-nav a{
+        font-family: "Montserrat", sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        text-transform: capitalize;
+        padding: 5px;
+        color: #242424;
+        position: relative;
+        overflow: hidden;
+        display: inline-block;
+        transition: all 0.3s;
+    }
+    .main-nav a::after {
+        content: '';
+        position: absolute;
+        bottom: 3px;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background-color: #98B3A1;
+        transform: translateX(-50%); 
+        transition: width 0.3s ease-out; 
+        margin-bottom: -3px;
+    }
+    .main-nav a:hover{
+        color: #98B3A1;
+        font-weight: bold;
+    }
+    .main-nav a:hover::after {
+        width: 100%;
+        transform: translateX(-50%);
+    }
+    .header-icons a{
+        font-size: 20px;
+        margin-left: 30px;
+        margin-bottom: 10px;
+        color: #242424;
+    }
+    .header-icons a:hover{
+        color: #98B3A1;
+    }
+
+/* --- Main Banner --- */
+    #main-banner{
+        position: relative;
+        width: 100%;
+        height: 700px;
+        overflow: hidden;
+        margin-bottom: 30px;
+        margin-top: 91px;
+    }
+    #main-banner img{
+        width: 100%;
+        display: block;
+        background-size: cover;         
+        background-position: center;        
+        background-repeat: no-repeat;
+    }
+
+/* --- Product Highlight / Carousel --- */
+    #Products {
+        scroll-margin-top: 200px;
+    }
+    .product-carousel{
+        width: 90%;
+        margin: 100px auto 150px auto;
+    }
+    .product-card.card-2:hover {
+        transform: translateY(-5px); 
+    }
+    .product-carousel h2{
+        font-family: "Libre Baskerville", serif;
+        font-size: 32px;
+        font-weight: 500;
+        margin-bottom: 40px;
+        position: relative;
+        text-align: center;
+    }
+    .product-carousel h2::after{
+        content: '';
+        display: block;
+        width: 50px;
+        height: 1px;
+        background: #242424;
+        margin: 20px auto;
+    }
+    .products{
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        padding-bottom: 20px;
+        overflow-x: auto;
+    }
+    .card-1{width: 380px; height: 450px;}
+    .card-2{width: 280px;}
+
+    .product-card .product-img{ 
+        position: relative;
+        width: 100%;
+        height: 300px;
+        margin-bottom: 20px;
+        overflow: hidden;
+    }
+    .product-img::before,
+    .product-img::after {
+        content: '';
+        position: absolute;
+        inset: 0; /* top:0; right:0; bottom:0; left:0; */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        transition: opacity 0.45s ease-in-out;
+        z-index: 0;
+        pointer-events: none;
+    }
+    .product-img::after { z-index: 1; opacity: 0; }
+
+    .citrus.product-img::before { background-image: url('../images/rest1.png'); }
+    .florist.product-img::before { background-image: url('../images/pl-list.png'); }
+    .garden.product-img::before { background-image: url('../images/garden.png'); }
+    .deep.product-img::before { background-image: url('../images/wood.png'); }
+
+    .citrus.product-img::after { background-image: url('../images/rest1-1.png'); }
+    .florist.product-img::after { background-image: url('../images/pl-list-1.png'); }
+    .garden.product-img::after { background-image: url('../images/garden-1.png'); }
+    .deep.product-img::after { background-image: url('../images/wood-1.png'); }
+    
+    .product-card.card-2:hover .product-img::after {opacity: 1;}   
+    .product-card h3{
+        font-size: 18px;
+        font-weight: 600;
+        margin: 4px 0;
+        padding: 0 5px;
+    }
+    .product-card span{
+        font-size: 14px;
+        color: #96a89c;
+        margin: 0;
+        padding: 0 5px;
+    }
+    .card-2 p{
+        font-size: 20px;
+        font-weight: bold;
+        margin: 8px;
+    }
+    .line-1 p::before{
+        content: '';
+        display: block;
+        width: 100px;
+        height: 1px;
+        background: #242424;
+        margin: 20px 5px;
+    }
+
+/* --- About Section --- */
+    #about {
+        scroll-margin-top: 180px;
+    }
+    .about{
+        background: #D1CABD;
+        padding: 150px 20px;
+        text-align: center;
+        margin-bottom: 150px;
+    }
+    .about h2{
+        font-family: "Libre Baskerville", serif;
+        font-size: 30px;
+        font-weight: bold;
+        margin: 0 0 15px 0;
+        position: relative; 
+        padding-top: 30px; 
+    }
+    .about h2::before{
+        content: '';
+        display: block;
+        width: 1px;
+        height: 60px;
+        background-color: #242424;
+        position: absolute;
+        top: -30%;
+        left: 50%;
+        transform: translateY(-50%);
+    }
+    .about p{
+        font-size: 16px;
+        margin: 5px 0;
+    }
+
+
+/* --- Product Types --- */
+    #shop {
+        scroll-margin-top: 130px;
+    }
+    .product-types{
+        width: 90%;
+        margin: 100px auto 50px auto;
+        text-align: center;
+    }
+    .product-types h2{
+        font-family: "Libre Baskerville", serif;
+        font-size: 32px;
+        font-weight: 500;
+        margin-bottom: 40px;
+    }
+    .product-types h2::after{
+        content: '';
+        display: block;
+        width: 50px;
+        height: 0.8px;
+        background: #242424;
+        margin: 20px auto -20px auto;
+    }
+    .types{
+        display: flex;
+        justify-content: center;
+        gap: 50px;
+        margin-left: 8px;
+    }
+    .type-card{
+        font-family: "Montserrat", sans-serif;
+        font-size: 18px;
+        padding: 10px 2px;
+        cursor: pointer;
+        position: relative;
+        display: inline-block;
+        overflow: hidden;
+    }
+    .type-card::after {
+        content: '';
+        position: absolute;
+        bottom: 3px;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background-color: #98B3A1;
+        transform: translateX(-50%);
+        transition: width 0.3s ease-out;
+    }
+    .type-card:hover{
+        color: #98B3A1;
+    }
+    .type-card:hover::after {
+        width: 100%;
+        transform: translateX(-50%);
+    }
+
+/* --- More Products / Lifestyle --- */
+    .lifestyle-products{
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        width: 90%;
+        margin: 0 auto 50px auto;
+        gap: 30px;
+    }
+    .container{
+        display: grid;
+        grid-template-columns: repeat(2, 290px);
+        grid-template-rows: repeat(2, 290px);
+        gap: 20px;
+        width: 600px;
+        flex-shrink: 0;
+        margin-bottom: 100px;
+    }
+    .card{
+        width: 300px;
+        height: 300px;
+        margin: 0;
+        position: relative;
+        overflow: hidden;
+        transition: 0.5s;
+        display: block;
+        box-shadow: none;
+    }
+    .card img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+    .card:hover .text{
+        top: 0;
+        opacity: 1;
+    }  
+    .text{
+        position: absolute;
+        top: 0;
+        left: 0;
+        background: rgba(0, 0, 0, 0); 
+        text-align: left;
+        width: 100%;
+        height: 100%;
+        padding: 20px;
+        box-sizing: border-box;
+        transition: 0.4s ease-out;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end; 
+        align-items: flex-start;
+        color: #fff;
+        opacity: 0;
+    }
+    .text h2{
+        font-size: 20px;
+        font-weight: 500;
+        margin: 0 0 10px 0;
+        color: #fff;
+    }
+    .text a{
+        color: #fff; 
+        font-size: 14px;
+        font-weight: 400; 
+        position: relative;
+        z-index: 2;
+        display: inline-block;
+        padding: 5px 15px;
+        border-right: 1px solid #fff;
+        border-left: 1px solid #fff;
+        margin-right: 10px;
+        transition: all 0.3s;
+    }
+    .text span{
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+    .text a:hover {
+        font-weight: bold;
+        color: #98B3A1;
+        border-color: #98B3A1;
+    }
+    .text-a{
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        margin-top: 10px;
+    }
+    .card:hover .text{
+        top: 0; 
+        opacity: 1; 
+        background: rgba(0, 0, 0, 0.4); 
+    }
+    .card:hover{
+        transform: translateY(-5px);
+        box-shadow: 0 10px 10px rgba(0, 0, 0, 0.2);
+    }
+    .lifestyle-img{
+        width: 600px;
+        height: 610px;
+        flex-shrink: 0;
+        position: relative;
+        overflow: hidden;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #D1CABD;
+    }
+    .lifestyle-img img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+/* --- Footer --- */
+#aura-blend-footer {
+    background-color: #F7F5F1;
+    color: #242424;
+    padding: 60px 5%;
+    border-top: 1px solid #D1CABD;
+}
+.footer-container {
+    width: 70%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px; 
+    padding-bottom: 40px;
+}
+.footer-col {flex: 1;}
+.footer-title {
+    font-family: "Libre Baskerville", serif;
+    font-weight: bold;
+    font-size: 40px;
+    color: #242424;
+    margin-bottom: 40px;
+    margin-top: 5px;
+}
+.brand-motto {
+    font-family: "Libre Baskerville", serif;
+    font-size: 15px;
+    color: #78746C;
+    margin-bottom: 30px;
+}
+.col-heading {
+    font-family: "Libre Baskerville", serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: #242424;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+.cs-number {
+    font-family: "Libre Baskerville", serif;
+    font-weight: 800;
+    font-size: 25px;
+    color: #799381;
+    margin: 0 0 5px 0;
+}
+.cs-hours {
+    font-size: 13px;
+    color: #78746C;
+}
+.quick-links ul, .legal-sns ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.quick-links a, .legal-sns a {
+    color: #242424;
+    font-size: 15px;
+    line-height: 35px;
+    transition: all 0.3s;
+}
+.quick-links a:hover, .legal-sns a:hover {
+    color: #799381;
+    font-weight: 800;
+}
+.sns-icons {
+    margin-top: 20px;
+}
+.sns-placeholder {
+    margin-right: 10px;
+}
+.footer-bottom {
+    width: 70%;
+    margin: 0 auto;
+    border-top: 1px solid rgba(120, 116, 108, 0.3);
+    padding-top: 20px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 25px;
+    color: #78746C;
+}
+
+/* 모바일 반응형 (선택 사항) */
+@media (max-width: 768px) {
+    .header-top {
+        flex-direction: column;
+    }
+
+    .main-nav ul {
+        gap: 15px;
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    .header-icons {
+        margin-top: 10px;
+    }
+
+    .banner-text h1 {
+        font-size: 32px;
+    }
+
+    .products {
+        justify-content: flex-start;
+    }
+
+    .lifestyle-products {
+        flex-direction: column;
+    }
+
+    .product-grid, .lifestyle-img {
+        width: 100%;
+    }
+}

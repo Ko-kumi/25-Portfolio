@@ -1,0 +1,1279 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>게이밍 마우스 | Star G</title>
+    <meta name="description" content="로지텍, 레이저, 커세어, 스틸시리즈, ASUS ROG 등 다양한 브랜드의 게이밍 마우스 제품 특징을 확인하고 나에게 맞는 마우스를 찾아보세요.">
+    <style>
+        :root {
+            --bg: #0b0d12;
+            --panel: #121522;
+            --panel-2: #161a2b;
+            --text: #e8ecf1;
+            --muted: #9aa4b2;
+            --brand: #00d4ff;
+            --brand-2: #0ff;
+            --accent: #7cf7ff;
+            --border: #242a3d;
+            --danger: #ff4d5a;
+            --success: #61d095;
+        }
+
+        /* Theme: Neon */
+        [data-theme="neon"] {
+            --bg: #07090f;
+            --panel: #0f1220;
+            --panel-2: #0b0f1a;
+            --text: #e9f8ff;
+            --muted: #9fd2e0;
+            --brand: #00ffd1;
+            --brand-2: #03f;
+            --accent: #5df9e9;
+            --border: #1b2240;
+        }
+
+        /* Theme: Minimal (dim light) */
+        [data-theme="minimal"] {
+            --bg: #0e1116;
+            --panel: #12161f;
+            --panel-2: #141a24;
+            --text: #f2f5f8;
+            --muted: #aab4c0;
+            --brand: #7aa2f7;
+            --brand-2: #9ab8ff;
+            --accent: #b5c6ff;
+            --border: #242a36;
+        }
+
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            background: radial-gradient(1200px 600px at 80% -10%, rgba(0, 212, 255, 0.06), transparent 60%),
+                        radial-gradient(900px 500px at -10% 20%, rgba(124, 247, 255, 0.04), transparent 50%),
+                        var(--bg);
+            color: var(--text);
+            font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        img { max-width: 100%; display: block; }
+        .card-media img { max-width: none !important; }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: saturate(180%) blur(16px);
+            background: linear-gradient(180deg, rgba(11,13,18,.92), rgba(11,13,18,.75));
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            letter-spacing: .4px;
+        }
+        .brand-badge {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: radial-gradient(circle at 30% 30%, var(--brand-2), var(--brand) 55%, #007a99 100%);
+            box-shadow: 0 0 20px rgba(0, 212, 255, .3), inset 0 0 10px rgba(0, 212, 255, .25);
+            transition: transform 0.2s ease;
+        }
+        .brand:hover .brand-badge {
+            transform: scale(1.05);
+        }
+        .nav {
+            margin-left: auto;
+            display: none;
+            gap: 14px;
+        }
+        .nav a {
+            padding: 8px 12px;
+            border-radius: 10px;
+            color: var(--muted);
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .nav a:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .nav a.active {
+            color: var(--brand);
+            background: rgba(0, 212, 255, 0.12);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+        .menu-btn {
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 8px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .menu-btn:hover {
+            border-color: rgba(0, 212, 255, 0.4);
+            background: rgba(0, 212, 255, 0.05);
+        }
+        .theme-select {
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 8px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: border-color 0.2s ease;
+        }
+        .theme-select:focus {
+            outline: none;
+            border-color: rgba(0, 212, 255, 0.4);
+        }
+        .theme-select option {
+            background: #1a1a2e;
+            color: #e8ecf1;
+        }
+
+        /* Banner */
+        .banner {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(124, 247, 255, 0.08));
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 16px;
+            padding: 28px 36px;
+            margin: 20px auto;
+            max-width: 1200px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.15), 0 0 0 1px rgba(0, 212, 255, 0.08);
+        }
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -5%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.15), transparent 70%);
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+        .banner::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(124, 247, 255, 0.12), transparent 70%);
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+        .banner-content {
+            position: relative;
+            z-index: 1;
+        }
+        .banner h2 {
+            margin: 0 0 12px;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.3px;
+            position: relative;
+            z-index: 1;
+        }
+        .banner p {
+            margin: 0 0 20px;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+        .banner-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text);
+            margin-top: 8px;
+            position: relative;
+            z-index: 1;
+        }
+        .banner-badge span:first-child {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: var(--brand);
+            border-radius: 50%;
+            flex-shrink: 0;
+            box-shadow: 0 0 8px rgba(0, 212, 255, 0.6);
+        }
+        .banner-badge span:not(:first-child) {
+            display: inline;
+            width: auto;
+            height: auto;
+            background: none;
+        }
+
+        /* Layout */
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .page-title { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 10px 0 18px; }
+        .page-title h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.3px;
+        }
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .layout { display: grid; grid-template-columns: 1fr; gap: 18px; }
+
+        .content { display: flex; flex-direction: column; gap: 16px; }
+        .toolbar { display: flex; align-items: center; gap: 10px; }
+        .sort {
+            margin-left: auto;
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: border-color 0.2s ease;
+        }
+        .sort:focus {
+            outline: none;
+            border-color: rgba(0, 212, 255, 0.4);
+        }
+        .sort option {
+            background: #1a1a2e;
+            color: #e8ecf1;
+        }
+        .search {
+            flex: 1 1 260px;
+            min-width: 180px;
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            border-radius: 10px;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .search:focus {
+            outline: none;
+            border-color: rgba(0, 212, 255, 0.4);
+            background: rgba(255, 255, 255, 0.04);
+        }
+        .search::placeholder {
+            color: var(--muted);
+        }
+        .results {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+        .empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 26px;
+            color: var(--muted);
+            border: 1px dashed var(--border);
+            border-radius: 16px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
+        }
+        .empty::before {
+            content: '🔍';
+            display: block;
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+        .card {
+            background: linear-gradient(180deg, var(--panel), var(--panel-2));
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            position: relative;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--brand);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 212, 255, 0.4);
+            box-shadow: 0 8px 24px rgba(0, 212, 255, 0.12);
+        }
+        .card:hover::before {
+            opacity: 1;
+        }
+        .card-media {
+            aspect-ratio: 4/3;
+            background: radial-gradient(500px 250px at 50% 30%, rgba(0, 212, 255, .08), transparent 60%);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 20px;
+            position: relative;
+        }
+        .card-media a {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 20px;
+        }
+        .card-media img {
+            height: 180px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            object-position: center bottom;
+            transform-origin: center bottom;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .card:hover .card-media img {
+            transform: scale(1.05);
+        }
+        .card-media img[src*="msscdn.net"] {
+            mix-blend-mode: darken;
+            filter: brightness(0.98) contrast(1.15);
+        }
+        .mock-img {
+            width: 72%;
+            height: 60%;
+            background: linear-gradient(135deg, #1f2437, #2a3350);
+            border-radius: 28px 28px 18px 18px;
+            position: relative;
+            box-shadow: inset 0 0 20px rgba(255,255,255,.04), 0 10px 30px rgba(0,0,0,.5);
+        }
+        .mock-img::after {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            box-shadow: 0 0 40px rgba(0,212,255,.1);
+        }
+        .badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(0, 212, 255, 0.15);
+            color: var(--brand);
+            border: 1px solid rgba(0, 212, 255, 0.4);
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 999px;
+            backdrop-filter: blur(4px);
+            z-index: 2;
+        }
+        .card-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .title {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text);
+            line-height: 1.4;
+        }
+        .meta {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        .description {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 4px 0 2px;
+        }
+        .price {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            margin-top: auto;
+            font-size: 16px;
+            color: var(--text);
+        }
+        .price .strike {
+            color: var(--muted);
+            text-decoration: line-through;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .cta-row { display: flex; gap: 8px; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); color: var(--text); background: transparent; cursor: pointer; }
+        .btn.primary {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.12));
+            border-color: rgba(0, 212, 255, 0.5);
+            color: var(--brand);
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .btn.primary:hover {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), rgba(0, 212, 255, 0.2));
+            border-color: rgba(0, 212, 255, 0.6);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 212, 255, 0.2);
+        }
+        .btn:hover {
+            border-color: rgba(0, 212, 255, 0.4);
+            color: var(--text);
+        }
+
+        /* Variants (color swatches) */
+        .swatches {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 2px;
+            min-height: 24px;
+        }
+        .swatch {
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--muted);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .swatch:hover {
+            border-color: rgba(0, 212, 255, 0.3);
+            color: var(--text);
+            background: rgba(0, 212, 255, 0.05);
+        }
+        .swatch[aria-pressed="true"] {
+            color: var(--text);
+            border-color: rgba(0, 212, 255, 0.5);
+            background: rgba(0, 212, 255, 0.1);
+            box-shadow: inset 0 0 6px rgba(0, 212, 255, 0.15);
+        }
+
+        /* FAQ */
+        .faq {
+            margin-top: 10px;
+            background: linear-gradient(180deg, var(--panel), var(--panel-2));
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .faq h2 {
+            margin: 0;
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .accordion {
+            padding: 0 16px 16px;
+        }
+        .accordion-item {
+            border-bottom: 1px solid var(--border);
+        }
+        .accordion-item:last-child {
+            border-bottom: 0;
+        }
+        .accordion-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 0;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .accordion-header:hover .q {
+            color: var(--text);
+        }
+        .accordion-header .q {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text);
+            transition: color 0.2s ease;
+        }
+        .accordion-header .icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            display: grid;
+            place-items: center;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        .accordion-header:hover .icon {
+            border-color: rgba(0, 212, 255, 0.4);
+            color: var(--brand);
+            background: rgba(0, 212, 255, 0.05);
+        }
+        .accordion-item.active .accordion-header .icon {
+            border-color: rgba(0, 212, 255, 0.5);
+            color: var(--brand);
+            background: rgba(0, 212, 255, 0.1);
+            transform: rotate(45deg);
+        }
+        .accordion-panel {
+            display: none;
+            color: var(--muted);
+            padding: 0 0 14px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        .accordion-item.active .accordion-panel {
+            display: block;
+        }
+
+        /* Footer */
+        .footer { padding: 30px 20px 40px; color: var(--muted); text-align: center; }
+        .footer a { color: var(--accent); }
+
+        /* Mini cart */
+        .cart-btn {
+            position: relative;
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 8px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+        .cart-btn:hover {
+            border-color: rgba(0, 212, 255, 0.4);
+            background: rgba(0, 212, 255, 0.05);
+            color: var(--text);
+        }
+        .cart-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: var(--brand);
+            color: #000;
+            font-weight: 700;
+            font-size: 11px;
+            border-radius: 999px;
+            padding: 2px 6px;
+            box-shadow: 0 2px 8px rgba(0, 212, 255, 0.4);
+            min-width: 18px;
+            text-align: center;
+        }
+        .cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(380px, 92vw); background: linear-gradient(180deg, var(--panel), var(--panel-2)); border-left: 1px solid var(--border); transform: translateX(100%); transition: transform .2s ease; z-index: 60; display: flex; flex-direction: column; }
+        .cart-drawer.open { transform: translateX(0); }
+        .cart-head { display: flex; align-items: center; justify-content: space-between; padding: 14px; border-bottom: 1px solid var(--border); }
+        .cart-list { flex: 1; overflow: auto; padding: 12px; display: grid; gap: 10px; }
+        .cart-item {
+            display: grid;
+            grid-template-columns: 56px 1fr auto;
+            gap: 10px;
+            align-items: center;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px;
+            background: var(--panel-2);
+            transition: border-color 0.2s ease;
+        }
+        .cart-item:hover {
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+        .cart-thumb {
+            width: 56px;
+            height: 40px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #1f2437, #2a3350);
+        }
+        .cart-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+        }
+        .cart-qty {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .cart-qty button {
+            background: transparent;
+            color: var(--text);
+            border: 0;
+            padding: 6px 10px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            font-weight: 600;
+        }
+        .cart-qty button:hover {
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--brand);
+        }
+        .cart-qty span {
+            padding: 0 12px;
+            font-weight: 600;
+            color: var(--text);
+            min-width: 32px;
+            text-align: center;
+        }
+        .cart-foot {
+            border-top: 1px solid var(--border);
+            padding: 16px;
+            display: grid;
+            gap: 12px;
+        }
+        .cart-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+        .cart-row strong {
+            font-weight: 700;
+            color: var(--text);
+            font-size: 16px;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .banner {
+                padding: 20px 24px;
+                margin: 16px 20px;
+            }
+            .banner h2 {
+                font-size: 22px;
+            }
+            .banner p {
+                font-size: 14px;
+            }
+            .page-title h1 {
+                font-size: 24px;
+            }
+            .toolbar {
+                flex-wrap: wrap;
+            }
+            .search {
+                min-width: 100%;
+            }
+            .sort {
+                margin-left: 0;
+                width: 100%;
+            }
+            .card-body {
+                padding: 12px;
+            }
+        }
+        @media (min-width: 640px) and (max-width: 959px) {
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
+            }
+        }
+        @media (min-width: 960px) {
+            .nav { display: inline-flex; }
+            .menu-btn { display: none; }
+            .grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 18px;
+            }
+        }
+        @media (min-width: 1200px) {
+            .grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" role="banner">
+        <div class="header-inner">
+            <a class="brand" href="#" aria-label="Star G Home">
+                <span class="brand-badge" aria-hidden="true"></span>
+                <span>Star G</span>
+            </a>
+            <nav class="nav" aria-label="Primary">
+                <a href="gaming-mice.html" class="active">게이밍 마우스</a>
+                <a href="gaming-keyboards.html">게이밍 키보드</a>
+                <a href="gaming-headsets.html">헤드셋</a>
+                <a href="racing-gear.html">레이싱 기어</a>
+                <a href="accessories.html">액세서리</a>
+            </nav>
+            <button class="menu-btn" type="button" aria-label="메뉴 열기" id="menuBtn">메뉴</button>
+            <button class="cart-btn" type="button" id="openCart">장바구니<span class="cart-badge" id="cartBadge" hidden>0</span></button>
+            <select id="themeSelect" class="theme-select" aria-label="테마 선택">
+                <option value="default">Modern</option>
+                <option value="neon">Neon</option>
+                <option value="minimal">Minimal</option>
+            </select>
+        </div>
+    </header>
+
+    <div class="banner">
+        <div class="banner-content">
+            <h2>프리미엄 게이밍 마우스</h2>
+            <p>로지텍, 레이저, 커세어 등 최고의 브랜드 게이밍 마우스를 한 곳에서 비교하고 선택하세요</p>
+            <div class="banner-badge">
+                <span></span>
+                <span>15개 프리미엄 제품</span>
+                <span>•</span>
+                <span>무료 배송</span>
+                <span>•</span>
+                <span>1년 무상보증</span>
+            </div>
+        </div>
+    </div>
+
+    <main class="container" role="main">
+        <div class="page-title">
+            <div>
+                <h1>게이밍 마우스</h1>
+                <div class="subtitle">검색과 정렬로 나에게 맞는 게이밍 마우스를 찾아보세요.</div>
+            </div>
+        </div>
+
+        <section class="layout">
+            <section class="content">
+                <div class="toolbar">
+                    <input id="searchInput" class="search" type="search" placeholder="제품명, 브랜드, 설명 등으로 검색 (예: G502, 로지텍, 무선)">
+                    <div class="results" id="resultsText">총 0개</div>
+                    <div class="subtitle">정렬 기준</div>
+                    <select class="sort" id="sortSelect" aria-label="정렬 기준">
+                        <option value="featured">추천</option>
+                        <option value="new">신규</option>
+                        <option value="name">이름</option>
+                        <option value="price">가격</option>
+                    </select>
+                </div>
+
+                <div class="grid" id="productGrid" aria-live="polite">
+                    <!-- Cards rendered by JS -->
+                </div>
+
+                <section class="faq" aria-label="FAQ">
+                    <h2>자주 묻는 질문</h2>
+                    <div class="accordion" id="faq">
+                        <div class="accordion-item">
+                            <div class="accordion-header" role="button" tabindex="0">
+                                <div class="q">게이밍 마우스를 고를 때 무엇을 봐야 하나요?</div>
+                                <div class="icon">+</div>
+                            </div>
+                            <div class="accordion-panel">
+                                센서 정밀도, 무게, 그립 호환성, 버튼 수, 연결 방식을 확인하세요. HERO 계열 센서는 높은 DPI와 정밀한 트래킹을 제공합니다.
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header" role="button" tabindex="0">
+                                <div class="q">무선은 지연이 있지 않나요?</div>
+                                <div class="icon">+</div>
+                            </div>
+                            <div class="accordion-panel">
+                                최신 저지연 무선(예: LIGHTSPEED)은 유선과 유사한 응답성을 제공합니다. 배터리 관리만 신경 쓰면 됩니다.
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header" role="button" tabindex="0">
+                                <div class="q">버튼 수는 어떻게 고르면 좋을까요?</div>
+                                <div class="icon">+</div>
+                            </div>
+                            <div class="accordion-panel">
+                                FPS는 경량/적은 버튼이, MMO/MOBA는 다수의 프로그래밍 버튼이 유리합니다. 플레이 장르에 맞춰 선택하세요.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div>참고 디자인: Logitech G 게이밍 마우스 목록 페이지</div>
+        <div><a href="https://www.logitechg.com/ko-kr/products/gaming-mice.html" target="_blank" rel="noopener">공식 페이지 바로가기</a></div>
+    </footer>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-label="장바구니">
+        <div class="cart-head">
+            <strong>장바구니</strong>
+            <button class="btn" id="closeCart" type="button">닫기</button>
+        </div>
+        <div class="cart-list" id="cartList"></div>
+        <div class="cart-foot">
+            <div class="cart-row"><span>소계</span><strong id="cartSubtotal">0원</strong></div>
+            <button class="btn primary" type="button">결제하기</button>
+        </div>
+    </aside>
+
+    <script>
+        const sampleProducts = [
+            // 로지텍 제품
+            { id: 1, name: "G PRO X Superlight 2", brand: "Logitech", series: "PRO", connectivity: ["LIGHTSPEED"], features: ["LIGHTSYNC"], sensor: "HERO2", buttons: 5, price: 219000, tag: "PRO", weight: 60, grip: "Palm/Claw", use: "FPS/Competitive", description: "프로 협업 초경량 무선 마우스", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/pro-x-superlight-2/new-gallery-assets-2025/pro-x-superlight-2-mice-top-angle-black-gallery-1.png?v=1", link: "", variants: [], defaultVariant: 0 },
+            { id: 2, name: "G502 X Lightspeed", brand: "Logitech", series: "G", connectivity: ["LIGHTSPEED"], features: ["LIGHTSYNC", "LIGHTFORCE"], sensor: "HERO25K", buttons: 13, price: 199000, tag: "신규", weight: 102, grip: "All", use: "FPS/MOBA/RPG", description: "하이브리드 스위치 13버튼 프리미엄", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g502x-lightspeed/gallery/g502-x-lightspeed-mouse-top-angle-black-gallery-1.png?v=1", variants: [], defaultVariant: 0 },
+            { id: 3, name: "G305", brand: "Logitech", series: "G", connectivity: ["LIGHTSPEED"], features: [], sensor: "HERO25K", buttons: 6, price: 59900, tag: "베스트", weight: 99, grip: "Claw/Tip", use: "All", description: "가성비 최고 인기 무선", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g305/2025-update/g305-lightspeed-mouse-top-angle-black-gallery-1.png?v=1", variants: [], defaultVariant: 0 },
+            { id: 4, name: "G102", brand: "Logitech", series: "G", connectivity: ["Wired"], features: ["LIGHTSYNC"], sensor: "HERO25K", buttons: 6, price: 39900, tag: "가성비", weight: 85, grip: "All", use: "All", description: "입문자용 RGB 유선 마우스", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g203/g203-gallery-1.png?v=1", variants: [], defaultVariant: 0 },
+            { id: 5, name: "G703", brand: "Logitech", series: "G", connectivity: ["LIGHTSPEED"], features: ["POWERPLAY"], sensor: "HERO25K", buttons: 6, price: 129000, tag: "POWERPLAY", weight: 95, grip: "Palm", use: "FPS/MOBA", description: "Powerplay 무선충전 중형 마우스", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g703-hero/2025-update/g703-mouse-top-angle-gallery-1.png?v=1", variants: [], defaultVariant: 0 },
+            { id: 8, name: "G502 X Plus", brand: "Logitech", series: "G", connectivity: ["LIGHTSPEED"], features: ["LIGHTSYNC"], sensor: "HERO25K", buttons: 13, price: 229000, tag: "플러스", weight: 114, grip: "All", use: "FPS/MOBA/RPG", description: "고급 RGB 스위치 G502 최상급", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g502x-plus/gallery/g502x-plus-gallery-2-black.png?v=1", variants: [], defaultVariant: 0 },
+            
+            // 레이저 제품
+            { id: 10, name: "DeathAdder V3 Pro", brand: "Razer", series: "G", connectivity: ["LIGHTSPEED"], features: ["LIGHTSYNC"], sensor: "Focus Pro 30K", buttons: 5, price: 199000, tag: "프로", weight: 63, grip: "Palm", use: "FPS/Competitive", description: "에르고노믹 30K DPI 센서", image: "https://assets3.razerzone.com/LZufqyVl2jCUqKmH66_tKX2eRck=/300x300/https%3A%2F%2Fmedias-p1.phoenix.razer.com%2Fsys-master-phoenix-images-container%2Fhc9%2Fh51%2F9449963946014%2Fdeathadder-v3-pro-black-v2-500x500.png", variants: [], defaultVariant: 0 },
+            { id: 13, name: "Viper V3 Pro", brand: "Razer", series: "G", connectivity: ["LIGHTSPEED"], features: ["LIGHTSYNC"], sensor: "Focus Pro 30K", buttons: 5, price: 219000, tag: "PRO", weight: 55, grip: "Claw/Tip", use: "FPS/Competitive", description: "프리미엄 경량 무선 마우스", image: "https://assets3.razerzone.com/2y2JG9RBGw3HijRRqX-7ZRsI4E4=/300x300/https%3A%2F%2Fmedias-p1.phoenix.razer.com%2Fsys-master-phoenix-images-container%2Fh08%2Fh61%2F9765618188318%2Fviper-v3-pro-black-500x500.png", variants: [], defaultVariant: 0 },
+            { id: 11, name: "Viper Mini Signature Edition", brand: "Razer", series: "G", connectivity: ["LIGHTSPEED"], features: ["LIGHTSYNC"], sensor: "Focus Pro 30K", buttons: 6, price: 249000, tag: "베스트", weight: 49, grip: "Claw/Tip", use: "FPS/Competitive", description: "매그네슘 허니컴 초경량 프로", image: "https://kream-phinf.pstatic.net/MjAyNTA3MzBfNzIg/MDAxNzUzODYzMTUxOTMw.EAuSCZlLxpGyrOchrOE7Tk5Zgf9pow-z35l3GEEKU3sg.t1TL9HG-iNeFwKMMjx5jU0EEu7kvuPe45w8vpA6Qmpsg.PNG/a_0bc88e52b7b64f1ea626315037bea321.png", variants: [], defaultVariant: 0 },
+            { id: 12, name: "Basilisk V3 Pro", brand: "Razer", series: "G", connectivity: ["LIGHTSPEED"], features: ["LIGHTSYNC"], sensor: "Focus Pro 30K", buttons: 11, price: 189000, tag: "신규", weight: 112, grip: "All", use: "FPS/MOBA/RPG", description: "퀵 DPI 조절 듀얼 스크롤 휠", image: "https://assets2.razerzone.com/images/pnx.assets/62dd52710c7316e57f1107a6d8a0a14d/razer-basilisk-v3-pro.webp", variants: [], defaultVariant: 0 },
+            
+            // 커세어 제품
+            { id: 20, name: "Sabre RGB Pro", brand: "Corsair", series: "G", connectivity: ["LIGHTSPEED"], features: ["LIGHTSYNC"], sensor: "Marksman", buttons: 8, price: 99900, tag: "가성비", weight: 79, grip: "All", use: "FPS/MOBA", description: "퀵스탑 정밀 트래킹 무선", image: "https://assets.corsair.com/image/upload/c_pad,q_85,h_1100,w_1100,f_auto/products/Gaming-Mice/base-sabre-rgb-pro-wireless-champion/Gallery/SABRE_RGB_PRO_WIRELESS_01.webp", variants: [], defaultVariant: 0, imageScale: 0.85 },
+            { id: 21, name: "Dark Core RGB PRO", brand: "Corsair", series: "G", connectivity: ["LIGHTSPEED"], features: ["LIGHTSYNC"], sensor: "PixArt PMW3391", buttons: 8, price: 139000, tag: "PRO", weight: 135, grip: "Palm", use: "All", description: "무선충전 슬라이딩 그립", image: "https://assets.corsair.com/image/upload/c_pad,q_85,h_1100,w_1100,f_auto/products/Gaming-Mice/CH-9315511-AP/Gallery/DARK_CORE_RGB_PRO_SE_01.webp", variants: [], defaultVariant: 0, imageScale: 0.85 },
+        ];
+
+        const grid = document.getElementById('productGrid');
+        const sortSelect = document.getElementById('sortSelect');
+        const themeSelect = document.getElementById('themeSelect');
+        const searchInput = document.getElementById('searchInput');
+        const resultsText = document.getElementById('resultsText');
+        const openCartBtn = document.getElementById('openCart');
+        const closeCartBtn = document.getElementById('closeCart');
+        const cartDrawer = document.getElementById('cartDrawer');
+        const cartList = document.getElementById('cartList');
+        const cartSubtotal = document.getElementById('cartSubtotal');
+        const cartBadge = document.getElementById('cartBadge');
+
+        function formatPrice(num) {
+            return num.toLocaleString('ko-KR') + '원';
+        }
+
+        function collectFilters() {
+            return { search: searchInput.value.trim(), sort: sortSelect.value };
+        }
+
+        function filterProducts(products, filters) {
+            if (!filters.search) return products;
+            
+            const q = filters.search.toLowerCase().trim();
+            if (!q) return products;
+            
+            // 브랜드명 매핑 (영문 -> 한글)
+            const brandMap = {
+                'logitech': '로지텍',
+                'razer': '레이저',
+                'corsair': '커세어',
+                'steelseries': '스틸시리즈',
+                'asus': 'asus rog'
+            };
+            
+            return products.filter(p => {
+                // 제품명에서 검색
+                if (p.name.toLowerCase().includes(q)) return true;
+                
+                // 브랜드명에서 검색 (한글/영문 모두)
+                const brandLower = p.brand.toLowerCase();
+                const brandKor = brandMap[brandLower] || '';
+                if (brandLower.includes(q) || brandKor.toLowerCase().includes(q)) return true;
+                
+                // 설명에서 검색
+                if (p.description && p.description.toLowerCase().includes(q)) return true;
+                
+                // 태그에서 검색
+                if (p.tag && p.tag.toLowerCase().includes(q)) return true;
+                
+                // 센서 정보에서 검색
+                if (p.sensor && p.sensor.toLowerCase().includes(q)) return true;
+                
+                // 연결 방식에서 검색 (무선, 유선 등)
+                if (p.connectivity && p.connectivity.some(c => {
+                    const cLower = c.toLowerCase();
+                    if (cLower.includes(q)) return true;
+                    // 한글 키워드 매핑
+                    if (q.includes('무선') && (cLower.includes('lightspeed') || cLower.includes('wireless'))) return true;
+                    if (q.includes('유선') && cLower.includes('wired')) return true;
+                    return false;
+                })) return true;
+                
+                // 기능에서 검색
+                if (p.features && p.features.some(f => f.toLowerCase().includes(q))) return true;
+                
+                return false;
+            });
+        }
+
+        function sortProducts(products, sortKey) {
+            const items = [...products];
+            if (sortKey === 'name') items.sort((a,b) => a.name.localeCompare(b.name, 'ko'));
+            if (sortKey === 'price') items.sort((a,b) => a.price - b.price);
+            return items;
+        }
+
+        function render(products) {
+            grid.innerHTML = '';
+            if (!products.length) {
+                const empty = document.createElement('div');
+                empty.className = 'empty';
+                empty.textContent = '맞는 제품이 없습니다. 검색어를 변경해 보세요.';
+                grid.appendChild(empty);
+                resultsText.textContent = '총 0개';
+                return;
+            }
+            for (const p of products) {
+                const card = document.createElement('article');
+                card.className = 'card';
+                const initialImg = (p.variants && p.variants[p.defaultVariant || 0]?.image) || p.image;
+                const mediaInner = initialImg
+                    ? `<img class="product-img" src="${initialImg}" alt="${p.name} 제품 이미지" loading="lazy" referrerpolicy="no-referrer">`
+                    : `<div class="mock-img"></div>`;
+                const media = p.link
+                    ? `<a href="${p.link}" target="_blank" rel="noopener" aria-label="${p.name} 자세히 보기">${mediaInner}</a>`
+                    : mediaInner;
+                const details = p.link
+                    ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener">자세히</a>`
+                    : `<button class="btn" type="button">자세히</button>`;
+                const swatches = (p.variants && p.variants.length > 0)
+                    ? `<div class="swatches">${p.variants.map((v, idx) => `<button class="swatch" data-id="${p.id}" data-vidx="${idx}" aria-pressed="${idx === (p.defaultVariant || 0)}">${v.label}</button>`).join('')}</div>`
+                    : '';
+                const brandName = p.brand === "Logitech" ? "로지텍" : p.brand === "Razer" ? "레이저" : p.brand === "Corsair" ? "커세어" : p.brand === "SteelSeries" ? "스틸시리즈" : p.brand === "ASUS" ? "ASUS ROG" : p.brand;
+                const specs = `${p.weight ? p.weight + 'g' : ''} ${p.grip ? '· ' + p.grip : ''} ${p.use ? '· ' + p.use : ''}`.trim();
+                card.innerHTML = `
+                    <div class="card-media">
+                        ${media}
+                        <div class="badge">${p.tag}</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="title">${p.name}</div>
+                        <div class="meta">${brandName} · ${p.sensor} · ${p.connectivity.join(', ')}</div>
+                        <div class="description">${p.description || '&nbsp;'}</div>
+                        <div class="meta" style="font-size: 11px; margin-top: 4px;">${specs || '&nbsp;'}</div>
+                        ${p.variants && p.variants.length > 0 ? swatches : '<div style="min-height: 24px;"></div>'}
+                        <div class="price"><span>${formatPrice(p.price)}</span></div>
+                        <div class="cta-row">
+                            <button class="btn primary add-to-cart" data-id="${p.id}" type="button">장바구니</button>
+                            ${details}
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            }
+            resultsText.textContent = `총 ${products.length}개`;
+
+            // Fallback: if image fails to load, swap to mock image
+            // Also: Normalize all image heights after loading and remove white backgrounds
+            const targetHeight = 180;
+            grid.querySelectorAll('img.product-img').forEach(img => {
+                img.addEventListener('error', () => {
+                    const media = img.closest('.card-media');
+                    img.remove();
+                    const mock = document.createElement('div');
+                    mock.className = 'mock-img';
+                    const badge = media?.querySelector('.badge');
+                    if (badge) media.insertBefore(mock, badge); else media?.appendChild(mock);
+                }, { once: true });
+                
+                const applySize = () => {
+                    const card = img.closest('.card');
+                    if (!card) return;
+                    const cardTitle = card.querySelector('.title');
+                    if (!cardTitle) return;
+                    const productName = cardTitle.textContent.trim();
+                    const product = sampleProducts.find(p => p.name === productName);
+                    const scale = product?.imageScale || 1;
+                    const finalHeight = targetHeight * scale;
+                    img.style.height = finalHeight + 'px';
+                    img.style.width = 'auto';
+                };
+                
+                // Remove white background for msscdn.net images
+                const removeWhiteBackground = () => {
+                    if (!img.src.includes('msscdn.net')) return;
+                    
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    canvas.width = img.naturalWidth;
+                    canvas.height = img.naturalHeight;
+                    
+                    ctx.drawImage(img, 0, 0);
+                    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const data = imageData.data;
+                    
+                    // Remove white/light backgrounds (threshold: 240)
+                    for (let i = 0; i < data.length; i += 4) {
+                        const r = data[i];
+                        const g = data[i + 1];
+                        const b = data[i + 2];
+                        const avg = (r + g + b) / 3;
+                        
+                        // If pixel is very light (close to white), make it transparent
+                        if (avg > 240 && Math.abs(r - g) < 10 && Math.abs(g - b) < 10) {
+                            data[i + 3] = 0; // Set alpha to 0 (transparent)
+                        }
+                    }
+                    
+                    ctx.putImageData(imageData, 0, 0);
+                    img.src = canvas.toDataURL();
+                };
+                
+                img.addEventListener('load', () => {
+                    applySize();
+                    if (img.src.includes('msscdn.net')) {
+                        removeWhiteBackground();
+                    }
+                }, { once: true });
+                
+                // If already loaded
+                if (img.complete && img.naturalHeight !== 0) {
+                    applySize();
+                    if (img.src.includes('msscdn.net')) {
+                        removeWhiteBackground();
+                    }
+                }
+            });
+
+            // Variant switching
+            grid.querySelectorAll('.swatch[data-id]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const card = btn.closest('.card');
+                    const pid = Number(btn.getAttribute('data-id'));
+                    const vidx = Number(btn.getAttribute('data-vidx'));
+                    const prod = sampleProducts.find(p => p.id === pid);
+                    if (!prod || !prod.variants?.[vidx]) return;
+                    const url = prod.variants[vidx].image;
+                    const media = card.querySelector('.card-media');
+                    let img = card.querySelector('img.product-img');
+                    if (url) {
+                        const applyScale = (imageElement) => {
+                            const scale = prod?.imageScale || 1;
+                            const finalHeight = 180 * scale;
+                            imageElement.style.height = finalHeight + 'px';
+                            imageElement.style.width = 'auto';
+                        };
+                        
+                        if (img) {
+                            img.src = url;
+                            img.addEventListener('load', () => applyScale(img), { once: true });
+                            applyScale(img);
+                        } else if (media) {
+                            // replace mock with image
+                            const mock = media.querySelector('.mock-img');
+                            if (mock) mock.remove();
+                            const newImg = document.createElement('img');
+                            newImg.className = 'product-img';
+                            newImg.loading = 'lazy';
+                            newImg.referrerPolicy = 'no-referrer';
+                            newImg.alt = `${prod.name} 제품 이미지`;
+                            newImg.src = url;
+                            newImg.addEventListener('load', () => applyScale(newImg), { once: true });
+                            media.insertBefore(newImg, media.querySelector('.badge'));
+                        }
+                    } else {
+                        // no URL: show mock placeholder
+                        if (img && media) {
+                            img.remove();
+                            const mock = document.createElement('div');
+                            mock.className = 'mock-img';
+                            const badge = media.querySelector('.badge');
+                            if (badge) media.insertBefore(mock, badge); else media.appendChild(mock);
+                        }
+                    }
+                    card.querySelectorAll('.swatch').forEach(s => s.setAttribute('aria-pressed', 'false'));
+                    btn.setAttribute('aria-pressed', 'true');
+                });
+            });
+        }
+
+        function apply(push = true) {
+            const filters = collectFilters();
+            const filtered = filterProducts(sampleProducts, filters);
+            const sorted = sortProducts(filtered, sortSelect.value);
+            render(sorted);
+            if (push) updateURLFromFilters(filters);
+            hookAddToCart();
+        }
+
+        // URL sync
+        function updateURLFromFilters(filters) {
+            const params = new URLSearchParams();
+            if (filters.search) params.set('q', filters.search);
+            if (filters.sort && filters.sort !== 'featured') params.set('sort', filters.sort);
+            const next = `${location.pathname}?${params.toString()}`;
+            history.replaceState(null, '', next);
+        }
+        function restoreFiltersFromURL() {
+            const params = new URLSearchParams(location.search);
+            searchInput.value = params.get('q') || '';
+            const sort = params.get('sort') || 'featured';
+            sortSelect.value = sort;
+        }
+
+        // Events
+        searchInput.addEventListener('input', apply);
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                apply();
+            }
+        });
+        sortSelect.addEventListener('change', apply);
+
+        // FAQ accordion
+        document.querySelectorAll('.accordion-header').forEach(h => {
+            function toggle() {
+                const item = h.parentElement;
+                const open = item.classList.contains('active');
+                document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+                if (!open) item.classList.add('active');
+            }
+            h.addEventListener('click', toggle);
+            h.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+        });
+
+        // Mini cart
+        const cart = [];
+        function updateCartBadge() {
+            const count = cart.reduce((s, it) => s + it.qty, 0);
+            if (count > 0) {
+                cartBadge.hidden = false;
+                cartBadge.textContent = String(count);
+            } else {
+                cartBadge.hidden = true;
+            }
+        }
+        function renderCart() {
+            cartList.innerHTML = '';
+            let subtotal = 0;
+            for (const it of cart) {
+                subtotal += it.price * it.qty;
+                const row = document.createElement('div');
+                row.className = 'cart-item';
+                row.innerHTML = `
+                    <div class="cart-thumb"></div>
+                    <div>
+                        <div class="cart-name">${it.name}</div>
+                        <div class="meta">${formatPrice(it.price)}</div>
+                    </div>
+                    <div class="cart-qty">
+                        <button data-id="${it.id}" data-act="dec" aria-label="감소">-</button>
+                        <span>${it.qty}</span>
+                        <button data-id="${it.id}" data-act="inc" aria-label="증가">+</button>
+                    </div>
+                `;
+                cartList.appendChild(row);
+            }
+            cartSubtotal.textContent = formatPrice(subtotal);
+            updateCartBadge();
+        }
+        function hookAddToCart() {
+            grid.querySelectorAll('.add-to-cart').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = Number(btn.getAttribute('data-id'));
+                    const product = sampleProducts.find(p => p.id === id);
+                    if (!product) return;
+                    const existing = cart.find(c => c.id === id);
+                    if (existing) existing.qty += 1; else cart.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
+                    renderCart();
+                    cartDrawer.classList.add('open');
+                });
+            });
+        }
+        cartList.addEventListener('click', (e) => {
+            const t = e.target.closest('button');
+            if (!t) return;
+            const id = Number(t.getAttribute('data-id'));
+            const act = t.getAttribute('data-act');
+            const it = cart.find(c => c.id === id);
+            if (!it) return;
+            if (act === 'inc') it.qty += 1;
+            if (act === 'dec') it.qty -= 1;
+            if (it.qty <= 0) {
+                const idx = cart.findIndex(c => c.id === id);
+                if (idx >= 0) cart.splice(idx, 1);
+            }
+            renderCart();
+        });
+        openCartBtn.addEventListener('click', () => cartDrawer.classList.add('open'));
+        closeCartBtn.addEventListener('click', () => cartDrawer.classList.remove('open'));
+
+        // Theme handling
+        function applyTheme(themeKey) {
+            const root = document.documentElement;
+            if (!themeKey || themeKey === 'default') {
+                root.removeAttribute('data-theme');
+            } else {
+                root.setAttribute('data-theme', themeKey);
+            }
+        }
+        const savedTheme = localStorage.getItem('starTheme') || 'default';
+        applyTheme(savedTheme);
+        themeSelect.value = savedTheme;
+        themeSelect.addEventListener('change', () => {
+            const value = themeSelect.value;
+            applyTheme(value);
+            localStorage.setItem('starTheme', value);
+        });
+
+        // Set provided external link for G PRO X Superlight 2 (id:1)
+        (function setInitialLinks(){
+            const item = sampleProducts.find(p => p.id === 1);
+            if (item) item.link = "https://www.coupang.com/vp/products/7762150767?itemId=25737700659&vendorItemId=92740648686&src=1042503&spec=10304025&addtag=400&ctag=7762150767&lptag=7762150767-25737700659&itime=20251030135542&pageType=PRODUCT&pageValue=7762150767&wPcid=17538378445120183357836&wRef=www.google.com&wTime=20251030135542&redirect=landing&gclid=Cj0KCQjw9obIBhCAARIsAGHm1mTGKlD6hiDV-rrlPqRuZtPWXG3vS7DAAgT3UP8lA1JLMabasxKOoDkaAhEpEALw_wcB&mcid=7f5ea17b859e4782b679f4701bb18cb5&campaignid=22815108882&adgroupid=";
+        })();
+
+        // Initial render with URL sync
+        restoreFiltersFromURL();
+        apply(false);
+    </script>
+</body>
+</html>
+

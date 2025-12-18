@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>스타벅스 메뉴 &amp; MD – 상세 소개</title>
+    <meta name="description" content="스타벅스의 음료, 푸드, MD 상품을 소개하는 상세 페이지입니다." />
+    <meta name="keywords" content="스타벅스 메뉴, 음료, 푸드, 머천다이즈" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" />
+    <link rel="stylesheet" href="main.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  </head>
+  <body>
+    <a href="#mainContent" class="skip-link">본문으로 건너뛰기</a>
+
+    <div class="page-loader" id="pageLoader" role="status" aria-label="페이지 로딩 중">
+      <div class="loader-content">
+        <div class="loader-logo">
+          <div class="loader-icon"></div>
+        </div>
+        <div class="loader-text">로딩 중...</div>
+        <div class="loader-progress">
+          <div class="loader-progress-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-root" id="previewRoot">
+      <header class="gnb" role="banner">
+        <div class="container">
+          <div class="gnb-row">
+            <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="primaryNav" id="navToggle" type="button">
+              <span aria-hidden="true">≡</span>
+            </button>
+            <a href="main.html" class="brand" aria-label="스타벅스 메인으로 이동">
+              <span class="brand-mark" aria-hidden="true">S</span>
+              <span>STARBUCKS</span>
+            </a>
+            <form class="search" role="search" aria-label="통합 검색">
+              <label for="menu-search" class="sr-only">검색어 입력</label>
+              <input
+                type="search"
+                id="menu-search"
+                name="q"
+                placeholder="음료, 푸드, 굿즈 검색"
+                aria-label="검색어 입력"
+                autocomplete="off"
+              />
+              <button type="submit" aria-label="검색 실행">검색</button>
+            </form>
+            <div class="gnb-actions">
+              <button class="btn" type="button" aria-label="포트폴리오 메인으로 이동" onclick="window.location.href='main.html';">메인으로</button>
+            </div>
+          </div>
+        </div>
+        <nav class="primary" id="primaryNav" aria-label="주요 메뉴">
+          <div class="container">
+            <div class="menu" role="menubar">
+              <a href="coffee.html" role="menuitem">COFFEE</a>
+              <a href="menu.html" role="menuitem" aria-current="page">MENU</a>
+              <a href="store.html" role="menuitem">STORE</a>
+              <a href="esg.html" role="menuitem">ESG</a>
+              <a href="rewards.html" role="menuitem">REWARDS</a>
+              <a href="news.html" role="menuitem">WHAT'S NEW</a>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      <main id="mainContent">
+        <section class="hero" aria-label="스타벅스 메뉴 소개">
+          <div class="slides" role="presentation">
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&h=900&fit=crop&q=80');" aria-hidden="false">
+              <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&h=900&fit=crop&q=80" alt="스타벅스 음료와 디저트" loading="lazy" style="display: none;" />
+            </div>
+          </div>
+          <div class="hero-overlay" aria-hidden="true"></div>
+          <div class="hero-content">
+            <div class="hero-text-wrapper">
+              <div class="hero-badge">Menu</div>
+              <h1>스타벅스 메뉴 &amp; MD</h1>
+              <p class="hero-subtitle">시즌 한정 음료부터 클래식 메뉴와 프리미엄 MD까지, 스타벅스의 다양한 라인업을 만나보세요.</p>
+              <div class="hero-cta-group">
+                <a href="#menu-overview" class="cta cta-primary">
+                  <span>카테고리 탐색</span>
+                  <span class="cta-arrow">→</span>
+                </a>
+                <a href="#seasonal" class="cta cta-secondary">
+                  <span>시즌 추천 메뉴</span>
+                  <span class="cta-arrow">→</span>
+                </a>
+              </div>
+              <div class="hero-features">
+                <div class="hero-feature-item">
+                  <span class="feature-icon">🥤</span>
+                  <span>200+ 음료 레시피</span>
+                </div>
+                <div class="hero-feature-item">
+                  <span class="feature-icon">🥐</span>
+                  <span>갓 구운 베이커리</span>
+                </div>
+                <div class="hero-feature-item">
+                  <span class="feature-icon">🎁</span>
+                  <span>한정 MD 컬렉션</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fade" id="menu-overview" aria-label="메뉴 카테고리">
+          <div class="container">
+            <div class="section-header">
+              <h2 class="section-title">카테고리별 인기 메뉴</h2>
+              <p class="section-subtitle">음료, 푸드, 머천다이즈를 대표 메뉴와 함께 살펴보세요.</p>
+            </div>
+            <div class="grid-3">
+              <a class="card tile" href="#beverages" aria-label="음료 카테고리 보기">
+                <div class="tile-cover">
+                  <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&h=400&fit=crop&q=80" alt="다양한 스타벅스 음료" loading="lazy" decoding="async" width="600" height="400" />
+                  <div class="tile-overlay"></div>
+                  <div class="tile-title">Beverages</div>
+                </div>
+                <div class="tile-body">
+                  <h3>음료</h3>
+                  <p>에스프레소, 티바나, 프라푸치노, 리저브 음료까지</p>
+                  <span class="tile-link">자세히 보기 →</span>
+                </div>
+              </a>
+              <a class="card tile" href="#food" aria-label="푸드 카테고리 보기">
+                <div class="tile-cover">
+                  <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600&h=400&fit=crop&q=80" alt="스타벅스 케이크와 디저트" loading="lazy" decoding="async" width="600" height="400" />
+                  <div class="tile-overlay"></div>
+                  <div class="tile-title">Food</div>
+                </div>
+                <div class="tile-body">
+                  <h3>푸드</h3>
+                  <p>브런치, 샌드위치, 디저트, 건강한 간식</p>
+                  <span class="tile-link">자세히 보기 →</span>
+                </div>
+              </a>
+              <a class="card tile" href="#merchandise" aria-label="MD 카테고리 보기">
+                <div class="tile-cover">
+                  <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=600&h=400&fit=crop&q=80" alt="스타벅스 머그와 텀블러" loading="lazy" decoding="async" width="600" height="400" />
+                  <div class="tile-overlay"></div>
+                  <div class="tile-title">Merchandise</div>
+                </div>
+                <div class="tile-body">
+                  <h3>MD (Merchandise)</h3>
+                  <p>텀블러, 머그, 원두 패키지, 기프트 카드</p>
+                  <span class="tile-link">자세히 보기 →</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="fade" id="beverages" aria-label="스타벅스 음료">
+          <div class="container">
+            <div class="section-header">
+              <h2 class="section-title">음료 라인업</h2>
+              <p class="section-subtitle">바리스타가 추천하는 시그니처 음료와 커스터마이징 팁을 확인하세요.</p>
+            </div>
+            <div class="grid-3">
+              <article class="card">
+                <h3>에스프레소 &amp; 커피</h3>
+                <p>클래식 에스프레소 음료</p>
+                <ul class="feature-list">
+                  <li>샷 추가 &amp; 원두 선택</li>
+                  <li>우유 타입 커스터마이징</li>
+                  <li>시럽 농도 조절</li>
+                </ul>
+              </article>
+              <article class="card">
+                <h3>프라푸치노 &amp; 아이스 블렌디드</h3>
+                <p>청량한 블렌디드 음료</p>
+                <ul class="feature-list">
+                  <li>프라푸치노 기반 맞춤 레시피</li>
+                  <li>디카페인 옵션 지원</li>
+                  <li>토핑 &amp; 휘핑 커스터마이징</li>
+                </ul>
+              </article>
+              <article class="card">
+                <h3>티바나 &amp; 리프레셔</h3>
+                <p>가벼운 티 & 리프레셔</p>
+                <ul class="feature-list">
+                  <li>TEAVANA 시그니처 티</li>
+                  <li>과일 베이스 리프레셔</li>
+                  <li>콜드 브루 폼 토핑</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="fade" id="food" aria-label="스타벅스 푸드">
+          <div class="container">
+            <div class="section-header">
+              <h2 class="section-title">푸드 &amp; 디저트</h2>
+              <p class="section-subtitle">출근길 간단한 브런치부터 특별한 디저트까지.</p>
+            </div>
+            <div class="grid-2">
+              <article class="card">
+                <h3>브런치 &amp; 샌드위치</h3>
+                <p>치아바타 샌드위치, 크로크무슈, 치킨 버터밀크 등 간편하면서도 든든한 메뉴.</p>
+                <ul class="feature-list">
+                  <li>당일 구운 브레드 사용</li>
+                  <li>고단백·저칼로리 옵션</li>
+                  <li>테이크아웃 전용 패키징</li>
+                </ul>
+              </article>
+              <article class="card">
+                <h3>디저트 &amp; 베이커리</h3>
+                <p>바스크 치즈케이크, 레드벨벳, 스콘, 쿠키 등 시즌별 스페셜 디저트.</p>
+                <ul class="feature-list">
+                  <li>시즌 한정 홀케이크 선보임</li>
+                  <li>Reserve 전용 페어링 디저트</li>
+                  <li>플랜트 베이스 디저트 확대</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="fade" id="merchandise" aria-label="스타벅스 머천다이즈">
+          <div class="container">
+            <div class="section-header">
+              <h2 class="section-title">MD &amp; 기프트</h2>
+              <p class="section-subtitle">스타벅스의 감성을 담은 굿즈와 기프트 컬렉션.</p>
+            </div>
+            <div class="grid-3">
+              <article class="card">
+                <h3>시즌 컬렉션</h3>
+                <p>프리퀀시 텀블러, 머그, 보온병 등 시즌 한정 굿즈를 만나보세요.</p>
+              </article>
+              <article class="card">
+                <h3>Reserve 컬렉션</h3>
+                <p>Reserve 로고가 새겨진 프리미엄 바리스타 도구와 원두 패키지.</p>
+              </article>
+              <article class="card">
+                <h3>기프트 카드 &amp; 세트</h3>
+                <p>스타벅스 카드, 커피 세트, 기업 고객용 맞춤 패키지까지 준비되어 있습니다.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="fade" id="seasonal" aria-label="시즌 추천 메뉴">
+          <div class="container">
+            <div class="section-header">
+              <h2 class="section-title">2025 시즌 추천</h2>
+              <p class="section-subtitle">라코스테 콜라보 음료와 함께 즐기는 시즌 한정 메뉴.</p>
+            </div>
+            <div class="grid-3">
+              <article class="card tile">
+                <div class="tile-body">
+                  <h3>라코스테 시그니처 라떼</h3>
+                  <p>화이트 초콜렛과 녹차가 어우러진 시즌 한정 라떼.</p>
+                  <span class="tile-link" role="text">리워드 적립 혜택 →</span>
+                </div>
+              </article>
+              <article class="card tile">
+                <div class="tile-body">
+                  <h3>벨벳 체리 콜드브루</h3>
+                  <p>벨벳 같은 질감과 체리 시럽이 어우러진 프리미엄 콜드브루.</p>
+                  <span class="tile-link" role="text">Reserve 매장 한정 →</span>
+                </div>
+              </article>
+              <article class="card tile">
+                <div class="tile-body">
+                  <h3>라코스테 컬렉션 MD</h3>
+                  <p>콜라보 머그, 텀블러, 파우치 등 수량 한정 굿즈.</p>
+                  <span class="tile-link" role="text">기프트 가이드 →</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer role="contentinfo">
+        <div class="container">
+          <div class="footer-content">
+            <div class="footer-section">
+              <h3>고객센터</h3>
+              <p class="footer-contact">
+                <strong>전화:</strong> <a href="tel:1522-3232">1522-3232</a><br />
+                <strong>운영시간:</strong> 월~일 09:00 - 18:00
+              </p>
+            </div>
+            <div class="footer-section">
+              <h3>빠른 링크</h3>
+              <nav aria-label="푸터 링크">
+                <ul class="footer-links">
+                  <li><a href="main.html#privacy">개인정보처리방침</a></li>
+                  <li><a href="main.html#terms">이용약관</a></li>
+                  <li><a href="main.html#contact">고객센터</a></li>
+                  <li><a href="main.html#faq">FAQ</a></li>
+                </ul>
+              </nav>
+            </div>
+            <div class="footer-section">
+              <h3>소셜 미디어</h3>
+              <div class="social-links">
+                <a href="https://www.facebook.com/starbuckskorea" target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a href="https://www.instagram.com/starbuckskorea" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://www.youtube.com/starbuckskorea" target="_blank" rel="noopener noreferrer">YouTube</a>
+              </div>
+            </div>
+            <div class="footer-section">
+              <h3>뉴스레터 구독</h3>
+              <form class="newsletter-form" aria-label="뉴스레터 구독">
+                <label for="menu-newsletter" class="sr-only">이메일 주소</label>
+                <input type="email" id="menu-newsletter" placeholder="이메일 주소 입력" aria-label="이메일 주소 입력" required />
+                <button type="submit" class="btn btn-primary" aria-label="구독하기">구독</button>
+              </form>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <p>© 2024 Starbucks Coffee Korea. 본 페이지는 리디자인 포트폴리오의 메뉴 상세 페이지입니다.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="main.js" defer></script>
+
+    <style>
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
+      }
+      .feature-list {
+        margin: 1.5rem 0 0;
+        padding-left: 0;
+        list-style: disc;
+        list-style-position: outside;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: center;
+      }
+      .feature-list li {
+        color: #444;
+        padding-left: 1.2rem;
+        margin-left: 0;
+        line-height: 1.6;
+        text-align: left;
+        width: auto;
+        min-width: 180px;
+        white-space: nowrap;
+      }
+    </style>
+  </body>
+</html>
+

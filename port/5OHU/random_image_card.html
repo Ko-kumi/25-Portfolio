@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>랜덤 이미지 추천 카드</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* 그라데이션 색상 팔레트 (요청하신 이미지 기반) */
+        :root {
+            --gradient-start: #81e6d9;   /* Mint green */
+            --gradient-end: #fbd38d;     /* Light peach */
+            --button-bg: #4fd1c5;        /* Tealish green */
+            --button-hover-bg: #38b2ac;  /* Darker tealish green */
+        }
+
+        /* <body> 전체 스타일: 중앙 정렬 */
+        body {
+            /* flex를 사용하여 화면 중앙에 카드 배치 */
+            @apply flex items-center justify-center min-h-screen bg-gray-100;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        /* 메인 카드 컨테이너 스타일 */
+        .main-card {
+            background-image: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            /* padding과 rounded를 조정하여 요청하신 이미지 모양에 가깝게 */
+            @apply p-8 rounded-[40px] shadow-2xl flex flex-col items-center;
+            width: 380px;
+            /* 높이는 내용물에 따라 자동 조절되지만, 중앙 정렬을 위해 높이를 지정 */
+            height: 480px; 
+        }
+
+        /* 동그라미 이미지 래퍼 스타일 (가장 중요) */
+        .circle-image-wrapper {
+            width: 260px; /* 동그라미 이미지 크기 */
+            height: 260px;
+            border-radius: 50%; /* **완벽한 원형** */
+            overflow: hidden; /* **이미지를 원형으로 자름** */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border: 15px solid white; /* 내부 흰색 테두리 두께 조정 */
+            /* 중앙 컨테이너 내에서 상단으로 위치 조정 */
+            @apply flex items-center justify-center mt-6;
+        }
+
+        /* <img> 태그 스타일: 원형 래퍼 안에 꽉 채우기 */
+        .circle-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            /* **이미지가 동그라미 영역을 채우되 비율은 유지 (잘림 허용)** */
+            object-fit: cover; 
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        /* 버튼 스타일 */
+        .action-button {
+            background-color: var(--button-bg);
+            /* 버튼 위치 조정 (카드 하단 중앙) */
+            @apply mt-16 px-10 py-4 rounded-full text-white text-xl font-bold shadow-xl transition duration-200 hover:brightness-105;
+            box-shadow: 0 6px 15px rgba(79, 209, 197, 0.4);
+            /* 너비를 꽉 채우지 않고 내용물에 맞추되, 시각적으로 안정감 있게 */
+            width: 80%;
+            max-width: 300px; 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-card" class="main-card">
+        
+        <div class="circle-image-wrapper">
+            <img id="random-image" 
+                 src="https://source.unsplash.com/random/260x260/?hobby,art,leisure&sig=1" 
+                 alt="랜덤 취미 이미지"
+                 onerror="this.src='https://via.placeholder.com/260?text=Click+Button'">
+        </div>
+        
+        <button id="update-image-button" class="action-button">
+            <i class="fas fa-dice mr-3"></i>오늘의 랜덤 취미
+        </button>
+        
+    </div>
+
+    <script>
+        let randomImage;
+        let updateButton;
+        let imageCounter = 1;
+
+        /**
+         * 랜덤 이미지를 업데이트하고 부드러운 전환 효과를 적용합니다.
+         */
+        function updateRandomImage() {
+            updateButton.disabled = true; 
+            randomImage.style.opacity = '0'; // 페이드 아웃
+
+            // 0.5초 후 이미지 소스 변경 및 페이드 인
+            setTimeout(() => {
+                imageCounter++;
+                // 새로운 랜덤 이미지를 가져오기 위해 'sig' 파라미터 값을 변경합니다.
+                const newSrc = `https://source.unsplash.com/random/260x260/?hobby,art,leisure,travel&sig=${imageCounter}`;
+                randomImage.src = newSrc;
+
+                // 이미지가 완전히 로드되면 페이드 인 및 버튼 활성화
+                randomImage.onload = () => {
+                    randomImage.style.opacity = '1';
+                    updateButton.disabled = false;
+                    randomImage.onload = null; // 이벤트 핸들러 제거
+                };
+                
+                // 로드 실패 또는 지연 시를 대비한 대체 처리
+                setTimeout(() => {
+                    if (randomImage.style.opacity !== '1') {
+                        randomImage.style.opacity = '1';
+                        updateButton.disabled = false;
+                    }
+                }, 1000);
+
+            }, 500); // CSS transition 시간과 일치
+        }
+
+        /**
+         * HTML 문서가 완전히 로드된 후 실행됩니다. (DOM 접근 보장)
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            randomImage = document.getElementById('random-image');
+            updateButton = document.getElementById('update-image-button');
+
+            // 버튼 클릭 이벤트 리스너 연결
+            updateButton.addEventListener('click', updateRandomImage);
+        });
+    </script>
+
+</body>
+</html>

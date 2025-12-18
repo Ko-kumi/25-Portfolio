@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KickZone - Mobile</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+<link rel="stylesheet" href="css/owl.carousel.css">
+<link rel="stylesheet" href="css/owl.theme.default.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+*{margin:0; padding:0; box-sizing:border-box; font-family:"Noto Sans KR", sans-serif;}
+ul{list-style:none;}
+a{text-decoration:none; color:#222; font-size:0.9rem;}
+header, section, footer{width:100%;}
+
+/* 모바일 프레임 */
+body {
+  background:#f0f0f0;
+  display:flex;
+  justify-content:center;
+  padding:20px 0;
+}
+#mobile-frame {
+  width:393px;
+  max-width:100%;
+  height:auto;
+  min-height:852px;
+  background:#fff;
+  overflow:auto;
+  border:1px solid #ccc;
+  border-radius:20px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* 상태바 */
+.status-bar {
+  width:100%;
+  height:24px;
+  background:#fff;
+  border-bottom:1px solid #eee;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 12px;
+  font-size:0.75rem;
+  font-weight:600;
+  color:#222;
+  position:sticky;
+  top:0;
+  z-index:5000;
+}
+.status-left { display:flex; gap:6px; align-items:center; }
+.status-right { display:flex; gap:6px; align-items:center; font-size:0.75rem; }
+.battery { display:flex; align-items:center; gap:4px; }
+.battery-body { width:22px; height:10px; border:1.5px solid #333; border-radius:2px; position:relative; }
+.battery-body::after { content:""; position:absolute; top:2px; right:-3px; width:2px; height:6px; background:#333; border-radius:1px; }
+.battery-level { height:100%; background:#4caf50; border-radius:1px; width:77%; }
+.battery-percent { font-size:0.65rem; font-weight:600; }
+
+/* 헤더 */
+header { margin-top:24px; }
+.wrap{width:100%; padding:0 12px; margin:auto;}
+header .header-con{
+  display:flex;
+  flex-direction:column;
+}
+header .top-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  width:100%;
+}
+header .logo h1{ font-size:1.2rem; }
+header .shop h1{ font-size:1rem; text-align:center; }
+header .login ul{
+  display:flex;
+  gap:6px;
+  font-size:0.75rem;
+}
+
+/* 아이콘 row */
+.icon-row {
+  display:flex;
+  justify-content:flex-end;
+  gap:12px;
+  margin-top:4px;
+}
+.icon-row a{font-size:1rem; color:#222;}
+
+/* 서브메뉴 */
+.sub-menu ul{
+    display:flex;
+    justify-content:flex-start;
+    gap:12px;
+    padding:5px 12px;
+}
+
+/* 섹션 */
+.top-list img{width:100%; height:auto; border-radius:6px;}
+
+/* 베스트 브랜드 정사각형 */
+.best {
+  margin:10px 0 6px 0;
+}
+.best h2{ font-size:0.85rem; margin-bottom:6px; padding-left:4px; }
+.best ul{
+  display:flex;
+  gap:8px;
+  padding:0 4px;
+}
+.best ul li{
+  flex:0 0 48%;
+  height:0;
+  padding-bottom:48%;
+  position:relative;
+}
+.best ul li img{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:6px;
+}
+
+/* 상품 그리드 2x2 */
+.best-con ul{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:8px;
+  padding:0 4px 12px 4px;
+}
+.best-con ul li{
+  background:#fff;
+  border-radius:6px;
+  overflow:hidden;
+}
+.best-con ul li img{
+  width:100%;
+  height:100px;
+  object-fit:cover;
+}
+.best-txt{
+  padding:5px;
+}
+.best-txt h4{ font-size:0.75rem; margin-bottom:2px; }
+.best-txt p{ font-size:0.65rem; color:#555; margin-bottom:2px; }
+.best-txt span{ font-weight:600; color:#222; }
+
+/* 컨텐츠 이미지 배경 */
+.con-infor{width:100%; height:200px; background:url(images/2222.JPG) no-repeat center/cover; border-radius:6px;}
+
+/* 푸터 */
+footer{background:#222; color:#ccc; padding:30px 12px; font-size:0.7rem;}
+footer ul{display:flex; flex-wrap:wrap; gap:5px;}
+footer a{color:#ccc;}
+footer a:hover{color:yellowgreen;}
+address{margin-top:10px; display:block;}
+</style>
+</head>
+<body>
+
+<div id="mobile-frame">
+
+<!-- 모바일 상태바 -->
+<div class="status-bar">
+  <div class="status-left">
+    <span class="carrier">U+</span>
+    <span class="time" id="statusTime">06:45</span>
+  </div>
+  <div class="status-right">
+    <i class="fa-solid fa-signal"></i>
+    <i class="fa-solid fa-wifi"></i>
+    <div class="battery">
+      <div class="battery-body">
+        <div class="battery-level"></div>
+      </div>
+      <span class="battery-percent">77%</span>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="header-con">
+      <div class="top-row">
+        <div class="logo"><h1>KickZone</h1></div>
+        <div class="shop"><h1>SHOP</h1></div>
+        <div class="login">
+          <ul>
+            <li><a href="#">회원가입</a></li>
+            <li><a href="#">로그인</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="icon-row">
+        <a href="#"><i class="fa-solid fa-bars"></i></a>
+        <a href="#"><i class="fa-solid fa-basket-shopping"></i></a>
+        <a href="#"><i class="fa-solid fa-magnifying-glass"></i></a>
+      </div>
+
+    </div>
+
+    <div class="sub-menu">
+      <ul>
+        <li><a href="mobile.html">전체</a></li>
+        <li><a href="#">남성</a></li>
+        <li><a href="#">여성</a></li>
+        <li><a href="#">랭킹</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="top-list">
+      <div class="owl-carousel owl-theme">
+        <div class="item"><img src="images/Rectangle 1.png" alt=""><p>나이키</p></div>
+        <div class="item"><img src="images/Rectangle 3.png" alt=""><p>아디다스</p></div>
+        <div class="item"><img src="images/Rectangle 4.png" alt=""><p>아식스</p></div>
+        <div class="item"><img src="images/Rectangle 5.png" alt=""><p>오니츠카</p></div>
+      </div>
+    </div>
+
+    <!-- 1차 베스트 브랜드 -->
+    <div class="best">
+      <h2>베스트 브랜드</h2>
+      <ul>
+        <li><a href="#"><img src="images/image 8.png" alt=""></a></li>
+        <li><a href="#"><img src="images/Group 69.png" alt=""></a></li>
+      </ul>
+    </div>
+
+    <!-- 1차 상품 2x2 -->
+    <div class="best-list1 best-con">
+      <ul>
+        <li><a href="#"><img src="images/Rectangle 11.png" alt="">
+          <div class="best-txt">
+            <h4>204L Suede Mushroom Arid Stone</h4>
+            <p>아식스 204L 스웨이드 머쉬룸 애리드 스톤</p>
+            <span class="price">190,000원</span>
+          </div>
+        </a></li>
+        <li><a href="#"><img src="images/Rectangle 14.png" alt="">
+          <div class="best-txt">
+            <h4>Nike Air Force 1 '07 Low White</h4>
+            <p>나이키 1 '012 로우 그린</p>
+            <span class="price">102,000원</span>
+          </div>
+        </a></li>
+        <li><a href="#"><img src="images/Rectangle 13.png" alt="">
+          <div class="best-txt">
+            <h4>Adidas Adizero EVO SL Cloud White Core Black</h4>
+            <p>아디다스 아디제로 EVO SL 클라우드 화이트 코어</p>
+            <span class="price">177,000원</span>
+          </div>
+        </a></li>
+        <li><a href="#"><img src="images/Rectangle 12.png" alt="">
+          <div class="best-txt">
+            <h4>New Balance  1 '06 WB Flax</h4>
+            <p>뉴발란스 1 '06 WB 플랙스</p>
+            <span class="price">127,000원 </span>
+          </div>
+        </a></li>
+      </ul>
+    </div>
+
+    <!-- 2차 베스트 브랜드 -->
+    <div class="best">
+      <h2>베스트 브랜드</h2>
+      <ul>
+        <li><a href="#"><img src="images/image 9.png" alt=""></a></li>
+        <li><a href="#"><img src="images/image 31.png" alt=""></a></li>
+      </ul>
+    </div>
+
+    <!-- 2차 상품 2x2 -->
+    <div class="best-list1 best-con">
+      <ul>
+        <li><a href="#"><img src="images/Rectangle 32.png" alt="">
+          <div class="best-txt">
+            <h4>Nike Air Force 1 '07 Low Triple Black</h4>
+            <p>나이키 에어포스 1 '07 로우 트리플 블랙 </p>
+            <span class="price">112,000원</span>
+          </div>
+        </a></li>
+        <li><a href="#"><img src="images/Rectangle 36.png" alt="">
+          <div class="best-txt">
+            <h4>Asics Novablast 5 Oatmeal Black - D Standard</h4>
+            <p>아식스 노바블라스트 5 오트밀 블랙 - D 스탠다드</p>
+            <span class="price">182,000원 </span>
+          </div>
+        </a></li>
+        <li><a href="#"><img src="images/Rectangle 35.png" alt="">
+          <div class="best-txt">
+            <h4>Puma Speedcat OG Black White</h4>
+            <p>푸마 스피드캣 OG 블랙 화이트</p>
+            <span class="price">75,000원 </span>
+          </div>
+        </a></li>
+        <li><a href="#"><img src="images/Rectangle 33.png" alt="">
+          <div class="best-txt">
+            <h4>Asics Novablast 5 Black Carrier Grey</h4>
+            <p>아식스 노바블라스트 5 블랙 캐리어 그레이</p>
+            <span class="price">167,000원 </span>
+          </div>
+        </a></li>
+      </ul>
+    </div>
+
+    <!-- 컨텐츠 이미지 -->
+  <div><img src="images/2222.jpg" alt="" width="370">
+
+
+  </div>
+</section>
+
+<footer>
+  <ul>
+    <li><a href="#">KickZone 이용약관</a></li>
+    <li><a href="#">개인정보 처리방침</a></li>
+    <li><a href="#">고객센터</a></li>
+    <li><a href="#">채용정보</a></li>
+    <li><a href="#">대표: 용길동</a></li>
+    <li><a href="#">사업자등록번호: 123-45-67890</a></li>
+    <li><a href="#">주소: 서울특별시 강남구 테헤란로 123</a></li>
+    <li><a href="mailto:contact@ybfashion.co.kr">이메일: contact@ybfashion.co.kr</a></li>
+  </ul>
+  <address>&COPY;copyright Yongyubin.<br>본 웹 사이트는 개인 웹 포트폴리오 리디자인용 입니다</address>
+</footer>
+
+<script src="script/jquery-3.7.1.min.js"></script>
+<script src="script/owl.carousel.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+$('.owl-carousel').owlCarousel({
+    loop:true,
+    margin:6,
+    dots:true,
+    responsive:{
+        0:{ items:1 },
+        600:{ items:2 },
+        1000:{ items:4 }
+    }
+});
+AOS.init();
+</script>
+</div>
+</body>
+</html>

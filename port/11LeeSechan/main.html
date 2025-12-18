@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    
+    <!-- Primary Meta Tags -->
+    <title>스타벅스 코리아 – 공식 홈페이지</title>
+    <meta name="title" content="스타벅스 코리아 – 공식 홈페이지" />
+    <meta name="description" content="스타벅스 코리아 공식 홈페이지. 다양한 커피와 음료, 푸드, 상품을 만나보세요. 리워드 프로그램과 매장 정보를 확인하세요." />
+    <meta name="keywords" content="스타벅스, 커피, 카페, 음료, 리워드, 매장찾기, 스타벅스 코리아" />
+    <meta name="author" content="Starbucks Coffee Korea" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="Korean" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.starbucks.co.kr/" />
+    <meta property="og:title" content="스타벅스 코리아 – 공식 홈페이지" />
+    <meta property="og:description" content="스타벅스 코리아 공식 홈페이지. 다양한 커피와 음료, 푸드, 상품을 만나보세요." />
+    <meta property="og:image" content="https://www.starbucks.co.kr/images/og-image.jpg" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content="스타벅스 코리아" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://www.starbucks.co.kr/" />
+    <meta property="twitter:title" content="스타벅스 코리아 – 공식 홈페이지" />
+    <meta property="twitter:description" content="스타벅스 코리아 공식 홈페이지. 다양한 커피와 음료, 푸드, 상품을 만나보세요." />
+    <meta property="twitter:image" content="https://www.starbucks.co.kr/images/twitter-image.jpg" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    
+    <!-- Performance: Font Preload -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" as="style" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="main.css" />
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin=""/>
+    
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CafeOrCoffeeShop",
+      "name": "스타벅스 코리아",
+      "image": "https://www.starbucks.co.kr/images/logo.png",
+      "@id": "https://www.starbucks.co.kr/",
+      "url": "https://www.starbucks.co.kr/",
+      "telephone": "1522-3232",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "KR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.5665,
+        "longitude": 126.9780
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "07:00",
+        "closes": "22:00"
+      },
+      "sameAs": [
+        "https://www.facebook.com/starbuckskorea",
+        "https://www.instagram.com/starbuckskorea"
+      ]
+    }
+    </script>
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "스타벅스 코리아",
+      "url": "https://www.starbucks.co.kr/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.starbucks.co.kr/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <!-- Skip to main content link -->
+    <a href="#previewRoot" class="skip-link">본문으로 건너뛰기</a>
+    
+    <!-- Page Loader -->
+    <div class="page-loader" id="pageLoader" role="status" aria-label="페이지 로딩 중">
+      <div class="loader-content">
+        <div class="loader-logo">
+          <div class="loader-icon"></div>
+        </div>
+        <div class="loader-text">로딩 중...</div>
+        <div class="loader-progress">
+          <div class="loader-progress-bar"></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="preview-root" id="previewRoot">
+    <!-- Header / GNB -->
+      <header class="gnb" role="banner">
+      <div class="container">
+        <div class="gnb-row">
+            <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="primaryNav" id="navToggle" type="button">
+              <span aria-hidden="true">≡</span>
+            </button>
+            <a href="/" class="brand" aria-label="스타벅스 홈으로 이동">
+              <span class="brand-mark" aria-hidden="true">S</span>
+            <span>STARBUCKS</span>
+          </a>
+            <form class="search" role="search" aria-label="통합 검색">
+              <label for="main-search" class="sr-only">검색어 입력</label>
+              <input 
+                type="search" 
+                id="main-search"
+                name="q"
+                placeholder="메뉴, 매장, 리워드 검색" 
+                aria-label="검색어 입력"
+                autocomplete="off"
+              />
+              <button type="submit" aria-label="검색 실행">검색</button>
+          </form>
+          <div class="gnb-actions">
+              <button class="btn btn-theme" id="themeToggle" aria-label="다크모드 전환" type="button">
+                <span class="theme-icon">🌙</span>
+              </button>
+              <button class="btn btn-language" id="languageToggle" aria-label="언어 전환" type="button">
+                <span class="language-current">한국어</span>
+                <span class="language-arrow">▼</span>
+              </button>
+              <button class="btn" id="btnLoginState" aria-label="로그인 상태 전환" type="button">Guest</button>
+              <button class="btn" aria-label="My Starbucks 페이지로 이동" type="button">My Starbucks</button>
+              <button class="btn btn-primary" aria-label="매장 찾기 페이지로 이동" type="button">Find a Store</button>
+          </div>
+        </div>
+      </div>
+      <nav class="primary" id="primaryNav" aria-label="주요 메뉴">
+        <div class="container">
+            <div class="menu" role="menubar">
+              <a href="coffee.html" role="menuitem" aria-label="커피 컬렉션 상세">COFFEE</a>
+              <a href="menu.html" role="menuitem" aria-label="음료 및 푸드 상세">MENU</a>
+              <a href="store.html" role="menuitem" aria-label="매장 찾기 상세">STORE</a>
+              <a href="esg.html" role="menuitem" aria-label="ESG 및 지속가능성 상세">ESG</a>
+              <a href="rewards.html" class="emph" role="menuitem" aria-label="리워드 프로그램 상세">REWARDS</a>
+              <a href="news.html" class="emph" role="menuitem" aria-label="새로운 소식 상세">WHAT'S NEW</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Promo Banner -->
+    <div class="promo-banner" id="promoBanner" role="banner" aria-label="프로모션 배너">
+      <div class="container">
+        <div class="promo-banner-content">
+          <div class="promo-banner-icon">EVENT</div>
+          <div class="promo-banner-text">
+            <strong>2025 프리퀀시 시즌 시작! 라코스테 콜라보 제품 출시</strong>
+            <span>스타벅스 카드 충전 시 추가 별 적립 + 라코스테 콜라보 제품 증정</span>
+          </div>
+          <a href="rewards.html#promotions" class="promo-banner-link" aria-label="이벤트 자세히 보기">자세히 보기 →</a>
+        </div>
+        <button class="promo-banner-close" id="promoBannerClose" aria-label="배너 닫기" type="button" aria-controls="promoBanner">×</button>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+      <section class="hero" aria-label="프로모션 배너">
+        <div class="slides" id="slides" role="region" aria-label="프로모션 슬라이더">
+          <div class="slide active" 
+               style="background-image: url('Image_fx.jpg');" 
+               aria-hidden="false"
+               aria-label="프로모션 이미지 1">
+            <img src="Image_fx.jpg" 
+                 alt="가을 한정 메뉴 프로모션" 
+                 loading="lazy"
+                 style="display: none;" />
+          </div>
+          <div class="slide slide-coffee" 
+               style="background-image: url('Image_fx (2).jpg');" 
+               aria-hidden="true"
+               aria-label="프로모션 이미지 2">
+            <img src="Image_fx (2).jpg" 
+                 alt="스타벅스 커피 경험" 
+                 loading="lazy"
+                 style="display: none;" />
+          </div>
+          <div class="slide slide-third" 
+               style="background-image: url('Image_fx (5).jpg');" 
+               aria-hidden="true"
+               aria-label="프로모션 이미지 3">
+            <img src="Image_fx (5).jpg" 
+                 alt="가을 시즌 프로모션" 
+                 loading="lazy"
+                 style="display: none;" />
+          </div>
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="hero-text-wrapper">
+          <div class="hero-badge">NEW</div>
+          <h1>2025 프리퀀시 시즌<br>라코스테 콜라보 출시</h1>
+          <p class="hero-subtitle">스타벅스와 라코스테가 만나 탄생한<br>특별한 콜라보레이션 제품을 만나보세요</p>
+          <div class="hero-cta-group">
+            <a href="menu.html#seasonal" class="cta cta-primary" aria-label="콜라보 제품 보기">
+              <span>콜라보 제품 보기</span>
+              <span class="cta-arrow">→</span>
+            </a>
+            <a href="rewards.html" class="cta cta-secondary" aria-label="리워드 혜택 보기">
+              <span>리워드 혜택 보기</span>
+              <span class="cta-arrow">→</span>
+            </a>
+          </div>
+          <div class="hero-features">
+            <div class="hero-feature-item">
+              <span class="feature-icon">⭐</span>
+              <span>추가 별 적립</span>
+            </div>
+            <div class="hero-feature-item">
+              <span class="feature-icon">🎁</span>
+              <span>콜라보 제품 증정</span>
+            </div>
+            <div class="hero-feature-item">
+              <span class="feature-icon">☕</span>
+              <span>프리미엄 커피</span>
+            </div>
+          </div>
+        </div>
+      </div>
+        <div class="hero-benefit" aria-label="리워드 회원 혜택 안내">
+          <span class="hero-benefit-icon">NEW</span>
+          <span>리워드 회원 대상 추가 별 적립 이벤트 진행 중</span>
+        </div>
+        <button class="arrow left" id="prevSlide" aria-label="이전 슬라이드로 이동" type="button">‹</button>
+        <button class="arrow right" id="nextSlide" aria-label="다음 슬라이드로 이동" type="button">›</button>
+        <div class="hero-nav" id="dots" aria-label="슬라이드 이동" role="tablist">
+          <span class="dot active" data-i="0" role="tab" aria-label="1번 슬라이드로 이동" aria-selected="true" tabindex="0"></span>
+          <span class="dot" data-i="1" role="tab" aria-label="2번 슬라이드로 이동" aria-selected="false" tabindex="0"></span>
+          <span class="dot" data-i="2" role="tab" aria-label="3번 슬라이드로 이동" aria-selected="false" tabindex="0"></span>
+      </div>
+    </section>
+
+    <!-- Popular Menu Section -->
+    <section class="fade popular-menu" id="popular" aria-label="인기 메뉴">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">인기 메뉴</h2>
+          <p class="section-subtitle">고객들이 가장 많이 주문하는 인기 메뉴를 만나보세요</p>
+          </div>
+        <div class="popular-grid">
+          <div class="popular-card card">
+            <div class="popular-badge">인기</div>
+            <div class="popular-image">
+              <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&h=400&fit=crop&q=80" 
+                   alt="아메리카노" 
+                   loading="lazy" 
+                   decoding="async"
+                   width="400" 
+                   height="400"
+                   srcset="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=300&h=300&fit=crop&q=80 300w,
+                           https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&h=400&fit=crop&q=80 400w,
+                           https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&h=600&fit=crop&q=80 600w"
+                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+        </div>
+            <div class="popular-info">
+              <h3>아메리카노</h3>
+              <p class="popular-price">₩4,500</p>
+              <div class="popular-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-text">4.8 (2,345)</span>
+      </div>
+              <button class="btn btn-primary" aria-label="사이렌 오더로 주문하기" data-action="siren-order" data-coupon-id="americano">주문하기</button>
+    </div>
+          </div>
+          <div class="popular-card card">
+            <div class="popular-badge">추천</div>
+            <div class="popular-image">
+              <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400&h=400&fit=crop&q=80" 
+                   alt="프라푸치노" 
+                   loading="lazy" 
+                   decoding="async"
+                   width="400" 
+                   height="400"
+                   srcset="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=300&h=300&fit=crop&q=80 300w,
+                           https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400&h=400&fit=crop&q=80 400w,
+                           https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&h=600&fit=crop&q=80 600w"
+                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+            </div>
+            <div class="popular-info">
+              <h3>프라푸치노</h3>
+              <p class="popular-price">₩6,000</p>
+              <div class="popular-rating">
+                <span class="stars">★★★★☆</span>
+                <span class="rating-text">4.6 (1,892)</span>
+              </div>
+              <button class="btn btn-primary" aria-label="사이렌 오더로 주문하기" data-action="siren-order" data-coupon-id="frappuccino">주문하기</button>
+            </div>
+          </div>
+          <div class="popular-card card">
+            <div class="popular-badge">시즌</div>
+            <div class="popular-image">
+              <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&h=400&fit=crop&q=80" 
+                   alt="카라멜 마키아토" 
+                   loading="lazy" 
+                   decoding="async"
+                   width="400" 
+                   height="400"
+                   srcset="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=300&h=300&fit=crop&q=80 300w,
+                           https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&h=400&fit=crop&q=80 400w,
+                           https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&h=600&fit=crop&q=80 600w"
+                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+            </div>
+            <div class="popular-info">
+              <h3>카라멜 마키아토</h3>
+              <p class="popular-price">₩6,500</p>
+              <div class="popular-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-text">4.9 (3,567)</span>
+              </div>
+              <button class="btn btn-primary" aria-label="사이렌 오더로 주문하기" data-action="siren-order" data-coupon-id="caramel">주문하기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explore Menu & MD -->
+      <section class="fade" id="menuMd" aria-label="메뉴 및 MD 탐색">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">MENU</h2>
+          <p class="section-subtitle">다양한 음료, 푸드, 상품을 만나보세요</p>
+        </div>
+        <div class="grid-3">
+            <a class="card tile" href="menu.html#beverages" aria-label="음료 메뉴 보기">
+              <div class="tile-cover">
+                <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&h=400&fit=crop&q=80" 
+                     alt="음료 메뉴" 
+                     loading="lazy" 
+                     decoding="async"
+                     width="600" 
+                     height="400"
+                     srcset="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&h=267&fit=crop&q=80 400w,
+                             https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&h=400&fit=crop&q=80 600w,
+                             https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&h=533&fit=crop&q=80 800w"
+                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+                <div class="tile-overlay"></div>
+                <div class="tile-title">음료</div>
+              </div>
+            <div class="tile-body">
+              <h3>음료</h3>
+              <p>에스프레소, 브루드 커피, 프라푸치노, 티 등 다양한 음료를 만나보세요</p>
+              <span class="tile-link">자세히 보기 →</span>
+            </div>
+          </a>
+            <a class="card tile" href="menu.html#food" aria-label="푸드 메뉴 보기">
+              <div class="tile-cover">
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&h=400&fit=crop&q=80" 
+                     alt="푸드 메뉴" 
+                     loading="lazy" 
+                     decoding="async"
+                     width="600" 
+                     height="400"
+                     srcset="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=267&fit=crop&q=80 400w,
+                             https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&h=400&fit=crop&q=80 600w,
+                             https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&h=533&fit=crop&q=80 800w"
+                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+                <div class="tile-overlay"></div>
+                <div class="tile-title">푸드</div>
+              </div>
+            <div class="tile-body">
+              <h3>푸드</h3>
+              <p>베이커리, 샌드위치, 케이크, 디저트 등 함께 즐기는 맛있는 푸드</p>
+              <span class="tile-link">자세히 보기 →</span>
+            </div>
+          </a>
+            <a class="card tile" href="menu.html#merchandise" aria-label="MD 상품 보기">
+              <div class="tile-cover">
+                <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=600&h=400&fit=crop&q=80" 
+                     alt="MD 상품" 
+                     loading="lazy" 
+                     decoding="async"
+                     width="600" 
+                     height="400"
+                     srcset="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=400&h=267&fit=crop&q=80 400w,
+                             https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=600&h=400&fit=crop&q=80 600w,
+                             https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=800&h=533&fit=crop&q=80 800w"
+                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+                <div class="tile-title">MD</div>
+              </div>
+            <div class="tile-body">
+              <h3>MD (Merchandise)</h3>
+              <p>텀블러, 머그, 원두 및 액세서리</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events & Promotions Section -->
+    <section class="fade events" id="events" aria-label="이벤트 및 프로모션">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">이벤트 & 프로모션</h2>
+          <p class="section-subtitle">특별한 혜택과 함께하는 다양한 이벤트</p>
+          </div>
+        <div class="events-grid">
+          <div class="event-card card">
+            <div class="event-image">
+              <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&h=400&fit=crop&q=80" 
+                   alt="리워드 별 적립 이벤트" 
+                   loading="lazy" 
+                   decoding="async"
+                   width="600" 
+                   height="400"
+                   srcset="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=267&fit=crop&q=80 400w,
+                           https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&h=400&fit=crop&q=80 600w,
+                           https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=533&fit=crop&q=80 800w"
+                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+            </div>
+            <div class="event-badge">진행중</div>
+            <div class="event-content">
+              <h3>리워드 회원 대상 추가 별 적립</h3>
+              <p>카드 충전 시 추가 별 적립 이벤트</p>
+              <div class="event-dday" data-expiry-date="2024-12-31">D-45</div>
+              <a href="#event-detail" class="btn btn-secondary" aria-label="이벤트 자세히 보기">자세히 보기</a>
+        </div>
+      </div>
+          <div class="event-card card">
+            <div class="event-image">
+              <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=600&h=400&fit=crop&q=80" 
+                   alt="e-프리퀀시 시즌" 
+                   loading="lazy" 
+                   decoding="async"
+                   width="600" 
+                   height="400"
+                   srcset="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=400&h=267&fit=crop&q=80 400w,
+                           https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=600&h=400&fit=crop&q=80 600w,
+                           https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=800&h=533&fit=crop&q=80 800w"
+                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+            </div>
+            <div class="event-badge">신규</div>
+            <div class="event-content">
+              <h3>e-프리퀀시 시즌 시작</h3>
+              <p>특별한 혜택과 함께하는 새로운 시즌</p>
+              <div class="event-dday" data-expiry-date="2024-12-15">D-30</div>
+              <a href="#event-detail" class="btn btn-secondary" aria-label="이벤트 자세히 보기">자세히 보기</a>
+    </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rewards Section -->
+      <section class="rewards fade" id="rewards" aria-label="리워드 프로그램">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">My Rewards</h2>
+          <p class="section-subtitle">스타벅스 리워드로 더 많은 혜택을 받아보세요</p>
+        </div>
+        <div class="rewards-grid">
+          <div class="card" id="rewardsState">
+            <!-- Logged-in state (JS will toggle) -->
+            <div class="logged-in" hidden>
+              <!-- 별 적립 대시보드 - 최상단 독립 영역 -->
+              <div class="star-dashboard-hero">
+                <h2 class="star-dashboard-title">나의 별 적립 현황</h2>
+                <div class="star-dashboard-content">
+                  <div class="star-icon-large">별</div>
+                  <div class="star-value-large"><strong id="stars">0</strong> <span class="star-unit">Stars</span></div>
+                  <div class="star-level-info">
+                    <span class="level-badge" id="current-level">골드</span> 레벨까지 <span id="remaining-stars" class="highlight">100</span>개 별 남음
+                  </div>
+                  <div class="star-progress-section">
+                    <div class="progress-info">
+                      <span class="progress-text">진행률: <span id="current-stars" class="highlight">0</span>/<span id="next-level">100</span></span>
+                    </div>
+                    <div class="progress-bar-large">
+                      <div class="progress-fill-large" id="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-percent-large" id="progress-percent">0%</div>
+                  </div>
+                  <div class="star-benefit-info">
+                    <p><strong>3,000원당 별 1개</strong> 적립됩니다. 12개 별이 모이면 무료 음료로 교환 가능합니다.</p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- 리워드 카드 영역 - 보조 정보 -->
+              <div class="reward-cards-section">
+                <div class="reward-dashboard" role="list">
+                  <!-- e-쿠폰 카드 -->
+                <div class="widget" role="listitem">
+                  <h4>e-쿠폰</h4>
+                    <div class="widget-icon"></div>
+                  <div><strong id="coupons">0</strong> 장</div>
+                </div>
+                  <!-- 카드 잔액 카드 -->
+                <div class="widget" role="listitem">
+                  <h4>카드 잔액</h4>
+                    <div class="widget-icon"></div>
+                  <div><strong id="balance">₩0</strong></div>
+                  </div>
+                  <!-- 기타 혜택 카드 -->
+                  <div class="widget" role="listitem">
+                    <h4>기타 혜택</h4>
+                    <div class="widget-icon"></div>
+                    <div><strong>-</strong></div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- CTA 버튼 - UX 라이팅 개선 -->
+              <div class="reward-cta">
+                <a class="btn btn-primary btn-large" href="#my-page" aria-label="마이 스타벅스: 쿠폰 사용 및 별 내역 관리">
+                  마이 스타벅스: 쿠폰 사용 및 별 내역 관리
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+              <!-- 약관 링크 - UX 라이팅 개선 -->
+              <div class="rewards-terms-button">
+                <a class="btn btn-secondary btn-large" href="rewards.html#rewards-guide" aria-label="리워드 프로그램 이용 약관 보기">
+                  리워드 프로그램 이용 약관 보기
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+            <!-- Guest state -->
+            <div class="guest">
+                <div class="benefits-enhanced">
+                  <!-- Featured: 별 적립 (1순위) -->
+                  <div class="benefit benefit-featured benefit-star">
+                    <div class="benefit-icon"></div>
+                    <strong>별 적립</strong>
+                    <div>주문 시 별 적립 및 혜택</div>
+                  </div>
+                  <!-- Featured: 첫 구매 감사 쿠폰 (1순위) - UX 라이팅 개선 -->
+                  <div class="benefit benefit-featured benefit-coupon">
+                    <div class="benefit-icon"></div>
+                    <strong>첫 구매 감사 쿠폰</strong>
+                    <div>첫 구매 감사 혜택</div>
+                  </div>
+                  <!-- Standard: 생일 축하 무료 음료 (2순위) - UX 라이팅 개선 -->
+                  <div class="benefit benefit-standard">
+                    <div class="benefit-icon"></div>
+                    <strong>생일 축하 무료 음료</strong>
+                    <div>생일 무료 음료 쿠폰</div>
+                  </div>
+                </div>
+                <!-- CTA 버튼 - UX 라이팅 개선 -->
+                <div class="guest-cta">
+                  <a class="btn btn-primary btn-large" href="rewards.html#signup" aria-label="회원가입하고 리워드 받기">
+                    회원가입하고 리워드 받기
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+                <!-- 약관 링크 - UX 라이팅 개선 -->
+                <div class="rewards-terms-button">
+                  <a class="btn btn-secondary btn-large" href="rewards.html#rewards-guide" aria-label="리워드 프로그램 이용 약관 보기">
+                    리워드 프로그램 이용 약관 보기
+                    <span aria-hidden="true">→</span>
+                  </a>
+              </div>
+              </div>
+            </div>
+            <!-- 공지 및 혜택 사이드바 (금지 및 제약 완전 삭제) -->
+          <aside class="card reward-notice">
+            <h3>공지 및 혜택</h3>
+            <ul>
+              <li>
+                <span class="notice-icon">이벤트</span>
+                <div>
+                  <strong>스타벅스 카드 충전 시 추가 별 적립 이벤트</strong>
+                  <span>2024.12.31까지</span>
+                </div>
+              </li>
+              <li>
+                <span class="notice-icon">프리퀀시</span>
+                <div>
+                  <strong>e-프리퀀시 시즌 시작 안내</strong>
+                  <span>라코스테 콜라보 제품 출시</span>
+                </div>
+              </li>
+              <li>
+                <span class="notice-icon">리저브</span>
+                <div>
+                  <strong>리저브 매장 한정 원두 출시</strong>
+                  <span>프리미엄 원두 경험</span>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coffee Section -->
+    <section class="fade" id="coffee" aria-label="커피 원두 및 스토리">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">COFFEE</h2>
+          <p class="section-subtitle">프리미엄 원두와 스타벅스의 커피 스토리를 만나보세요</p>
+        </div>
+        <div class="grid-3">
+          <a class="card tile" href="coffee.html#coffee-story" aria-label="커피 스토리 보기">
+            <div class="tile-cover">
+              <img src="https://images.unsplash.com/photo-1517705008128-361805f42e86?w=600&h=400&fit=crop&q=80" 
+                   alt="커피 스토리" 
+                   loading="lazy" 
+                   decoding="async"
+                   width="600" 
+                   height="400"
+                   srcset="https://images.unsplash.com/photo-1517705008128-361805f42e86?w=400&h=267&fit=crop&q=80 400w,
+                           https://images.unsplash.com/photo-1517705008128-361805f42e86?w=600&h=400&fit=crop&q=80 600w,
+                           https://images.unsplash.com/photo-1517705008128-361805f42e86?w=800&h=533&fit=crop&q=80 800w"
+                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+              <div class="tile-overlay"></div>
+              <div class="tile-title">커피 스토리</div>
+            </div>
+            <div class="tile-body">
+              <h3>커피 스토리</h3>
+              <p>스타벅스의 커피 여정과 원두의 품질에 대한 이야기</p>
+              <span class="tile-link">자세히 보기 →</span>
+            </div>
+          </a>
+          <a class="card tile" href="coffee.html#reserve" aria-label="리저브 원두 보기">
+            <div class="tile-cover">
+              <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&h=400&fit=crop&q=80" 
+                   alt="리저브 원두" 
+                   loading="lazy" 
+                   decoding="async"
+                   width="600" 
+                   height="400"
+                   srcset="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=400&h=267&fit=crop&q=80 400w,
+                           https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&h=400&fit=crop&q=80 600w,
+                           https://images.unsplash.com/photo-1541167760496-1628856ab772?w=800&h=533&fit=crop&q=80 800w"
+                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+              <div class="tile-overlay"></div>
+              <div class="tile-title">리저브 원두</div>
+            </div>
+            <div class="tile-body">
+              <h3>리저브 원두</h3>
+              <p>한정된 지역에서 선별된 최고급 원두의 특별한 경험</p>
+              <span class="tile-link">자세히 보기 →</span>
+            </div>
+          </a>
+          <a class="card tile" href="coffee.html#brewing" aria-label="브루잉 가이드 보기">
+            <div class="tile-cover">
+              <img src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=600&h=400&fit=crop&q=80" 
+                   alt="브루잉 가이드" 
+                   loading="lazy" 
+                   decoding="async"
+                   width="600" 
+                   height="400"
+                   srcset="https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=400&h=267&fit=crop&q=80 400w,
+                           https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=600&h=400&fit=crop&q=80 600w,
+                           https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=800&h=533&fit=crop&q=80 800w"
+                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+              <div class="tile-overlay"></div>
+              <div class="tile-title">브루잉 가이드</div>
+            </div>
+            <div class="tile-body">
+              <h3>브루잉 가이드</h3>
+              <p>집에서 완벽한 커피를 내리는 방법을 알아보세요</p>
+              <span class="tile-link">자세히 보기 →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Find a Store / Reserve Focus -->
+      <section class="fade" id="store" aria-label="매장 찾기">
+      <div class="container">
+        <h2 class="section-title">Find a Store</h2>
+        <div class="store-grid">
+          <div class="card store-map-container">
+              <form class="search" role="search" aria-label="매장 검색">
+                <label for="store-search" class="sr-only">매장 검색어 입력</label>
+                <input 
+                  type="search" 
+                  id="store-search"
+                  name="store-search"
+                  placeholder="현재 위치 또는 매장명으로 검색" 
+                  aria-label="매장 검색어"
+                  autocomplete="off"
+                />
+                <button type="submit" aria-label="매장 검색 실행">검색</button>
+            </form>
+              <div id="storeMap" class="map" role="application" aria-label="매장 위치 지도"></div>
+          </div>
+          <div class="quick">
+              <button class="q" data-type="DT" type="button" aria-label="Drive Thru 매장 검색">
+                Drive Thru (DT) 바로가기 <span aria-hidden="true">→</span>
+              </button>
+              <button class="q" data-type="Reserve" type="button" aria-label="Reserve 매장 검색">
+                Reserve 바로가기 <span aria-hidden="true">→</span>
+              </button>
+              <button class="q" data-type="Community" type="button" aria-label="Community Store 매장 검색">
+                Community Store 바로가기 <span aria-hidden="true">→</span>
+              </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESG -->
+      <section class="esg fade" id="esg" aria-label="ESG 및 지속가능성">
+      <div class="container">
+        <h2 class="section-title">Sustainability & ESG</h2>
+        <div class="esg-cards">
+            <a class="card tile" href="esg.html#environment" aria-label="친환경 활동 보기">
+            <div class="tile-cover">
+              <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=600&h=400&fit=crop&q=80" 
+                   alt="친환경 활동" 
+                   loading="lazy" 
+                   decoding="async"
+                   width="600" 
+                   height="400"
+                   srcset="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=400&h=267&fit=crop&q=80 400w,
+                           https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=600&h=400&fit=crop&q=80 600w,
+                           https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=800&h=533&fit=crop&q=80 800w"
+                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+              <div class="tile-title">친환경 활동</div>
+            </div>
+            <div class="tile-body">
+              <p>일회용품 감축과 리유저블 컵 캠페인</p>
+              <ul class="feature-list">
+                <li>텀블러 이용 고객 300원 할인</li>
+                <li>시즌 리유저블 컵 출시</li>
+                <li>커피 찌꺼기 업사이클링</li>
+              </ul>
+            </div>
+          </a>
+            <a class="card tile" href="esg.html#community" aria-label="사회공헌 활동 보기">
+            <div class="tile-cover">
+              <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&h=400&fit=crop&q=80" 
+                   alt="사회공헌" 
+                   loading="lazy" 
+                   decoding="async"
+                   width="600" 
+                   height="400"
+                   srcset="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&h=267&fit=crop&q=80 400w,
+                           https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&h=400&fit=crop&q=80 600w,
+                           https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&h=533&fit=crop&q=80 800w"
+                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+              <div class="tile-title">사회공헌</div>
+            </div>
+            <div class="tile-body">
+              <p>지역사회와 함께하는 지속 가능한 가치</p>
+              <ul class="feature-list">
+                <li>청소년 인재 양성 펠로우십</li>
+                <li>지역 파트너십 프로젝트</li>
+                <li>장애인 고용 확대</li>
+              </ul>
+            </div>
+          </a>
+            <a class="card tile" href="esg.html#governance" aria-label="윤리적 소싱 보기">
+            <div class="tile-cover">
+              <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=600&h=400&fit=crop&q=80" 
+                   alt="윤리적 소싱" 
+                   loading="lazy" 
+                   decoding="async"
+                   width="600" 
+                   height="400"
+                   srcset="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=400&h=267&fit=crop&q=80 400w,
+                           https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=600&h=400&fit=crop&q=80 600w,
+                           https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=800&h=533&fit=crop&q=80 800w"
+                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+              <div class="tile-title">윤리적 소싱</div>
+            </div>
+            <div class="tile-body">
+              <p>공정한 거래로 커피 농부를 지원하고 지속가능한 농업을 실천합니다</p>
+              <ul class="feature-list">
+                <li>커피 팜 지원센터 운영</li>
+                <li>기후변화 대응 품종 연구</li>
+                <li>농가와의 공정한 거래</li>
+              </ul>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- What's New Section -->
+    <section class="fade news" id="news" aria-label="새로운 소식">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">What's New</h2>
+          <p class="section-subtitle">스타벅스의 새로운 소식과 업데이트</p>
+        </div>
+        <div class="news-grid">
+          <article class="news-card card">
+            <div class="news-image">
+              <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&h=400&fit=crop&q=80" 
+                   alt="리저브 매장 한정 원두" 
+                   loading="lazy" 
+                   decoding="async"
+                   width="600" 
+                   height="400"
+                   srcset="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=400&h=267&fit=crop&q=80 400w,
+                           https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&h=400&fit=crop&q=80 600w,
+                           https://images.unsplash.com/photo-1541167760496-1628856ab772?w=800&h=533&fit=crop&q=80 800w"
+                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+            </div>
+            <div class="news-date">2024.11.15</div>
+            <h3>리저브 매장 한정 원두 출시</h3>
+            <p>프리미엄 원두와 함께하는 특별한 경험</p>
+            <a href="news.html#article-20241115" class="news-link" aria-label="뉴스 자세히 보기">자세히 보기 →</a>
+          </article>
+          <article class="news-card card">
+            <div class="news-image">
+              <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&h=400&fit=crop&q=80" 
+                   alt="스타벅스 카드 디자인" 
+                   loading="lazy" 
+                   decoding="async"
+                   width="600" 
+                   height="400"
+                   srcset="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=267&fit=crop&q=80 400w,
+                           https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&h=400&fit=crop&q=80 600w,
+                           https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=533&fit=crop&q=80 800w"
+                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+            </div>
+            <div class="news-date">2024.11.10</div>
+            <h3>스타벅스 카드 디자인 출시</h3>
+            <p>시즌 한정 디자인 카드로 특별한 선물을</p>
+            <a href="news.html#article-20241110" class="news-link" aria-label="뉴스 자세히 보기">자세히 보기 →</a>
+          </article>
+          <article class="news-card card">
+            <div class="news-image">
+              <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&h=400&fit=crop&q=80" 
+                   alt="새로운 푸드 메뉴" 
+                   loading="lazy" 
+                   decoding="async"
+                   width="600" 
+                   height="400"
+                   srcset="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=267&fit=crop&q=80 400w,
+                           https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&h=400&fit=crop&q=80 600w,
+                           https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&h=533&fit=crop&q=80 800w"
+                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+            </div>
+            <div class="news-date">2024.11.05</div>
+            <h3>새로운 푸드 메뉴 출시</h3>
+            <p>건강하고 맛있는 새로운 선택</p>
+            <a href="news.html#article-20241105" class="news-link" aria-label="뉴스 자세히 보기">자세히 보기 →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+      <!-- Footer -->
+      <footer role="contentinfo">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>고객센터</h3>
+            <p class="footer-contact">
+              <strong>전화:</strong> <a href="tel:1522-3232">1522-3232</a><br>
+              <strong>운영시간:</strong> 월~일 09:00 - 18:00
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>빠른 링크</h3>
+            <nav aria-label="푸터 링크">
+              <ul class="footer-links">
+                <li><a href="#privacy" aria-label="개인정보처리방침">개인정보처리방침</a></li>
+                <li><a href="#terms" aria-label="이용약관">이용약관</a></li>
+                <li><a href="#contact" aria-label="고객센터">고객센터</a></li>
+                <li><a href="#faq" aria-label="자주 묻는 질문">FAQ</a></li>
+              </ul>
+            </nav>
+          </div>
+          <div class="footer-section">
+            <h3>소셜 미디어</h3>
+            <div class="social-links">
+              <a href="https://www.facebook.com/starbuckskorea" aria-label="Facebook" target="_blank" rel="noopener noreferrer" class="social-link">Facebook</a>
+              <a href="https://www.instagram.com/starbuckskorea" aria-label="Instagram" target="_blank" rel="noopener noreferrer" class="social-link">Instagram</a>
+              <a href="https://www.youtube.com/starbuckskorea" aria-label="YouTube" target="_blank" rel="noopener noreferrer" class="social-link">YouTube</a>
+            </div>
+          </div>
+          <div class="footer-section">
+            <h3>뉴스레터 구독</h3>
+            <form class="newsletter-form" aria-label="뉴스레터 구독">
+              <label for="newsletter-email" class="sr-only">이메일 주소</label>
+              <input type="email" id="newsletter-email" placeholder="이메일 주소 입력" aria-label="이메일 주소 입력" required>
+              <button type="submit" class="btn btn-primary" aria-label="구독하기">구독</button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2024 Starbucks Coffee Korea. 본 페이지는 리디자인 기본틀 데모입니다.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" class="scroll-to-top" aria-label="페이지 상단으로 이동" type="button" hidden>
+      <span aria-hidden="true">↑</span>
+    </button>
+
+    <!-- Bottom Tab Bar (mobile) -->
+    <nav class="bottom-tab" id="bottomTab" aria-label="하단 내비게이션">
+        <button data-target="#top" aria-label="홈으로 이동" aria-current="page" type="button">홈</button>
+        <button data-target="#rewards" aria-label="리워드로 이동" type="button">리워드</button>
+        <button data-target="#menuMd" aria-label="메뉴로 이동" type="button">메뉴</button>
+        <button data-target="#store" aria-label="매장 찾기로 이동" type="button">매장</button>
+    </nav>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+    <script src="main.js" defer></script>
+    
+    <!-- Screen Reader Only Class -->
+    <style>
+      .sr-only {
+          position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
+      }
+    </style>
+  </body>
+  </html>

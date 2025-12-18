@@ -1,0 +1,82 @@
+@charset "UTF-8";
+@font-face {
+            font-family: 'LotteriaChwapttaenggyeo';
+            /* 👇 중요: 사용자는 이 부분에 실제 폰트 파일 경로를 지정해야 합니다. 
+               예시: src: url('fonts/LotteriaChwapttaenggyeo.woff2') format('woff2');
+            */
+            src: local('LotteriaChwapttaenggyeo'), 
+                 url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/KCCMurukmuruk.woff2') format('woff2'); /* WOFF 파일 경로 */
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        /* New: Custom Font Application to Header Title */
+        #app-header-title {
+            /* 👇 'LotteriaChwapttaenggyeo' 폰트 적용
+               !important를 사용하여 Tailwind CSS의 기본 폰트 설정을 덮어씁니다.
+            */
+            font-family: 'LotteriaChwapttaenggyeo', 'Malgun Gothic', sans-serif !important;
+        }
+        
+        .card-gradient {
+            background-image: linear-gradient(135deg, #a8dadc, #f4a261);
+        }
+
+        .hobby-button {
+            background-color: #6aab9c;
+        }
+
+        .content-container {
+            flex-grow: 1; 
+            padding-bottom: 10rem;
+        }
+
+        .app-title-shadow {
+            text-shadow: 0 0 5px #a8dadc, 0 0 10px rgba(168, 218, 220, 0.7);
+        }
+
+        .nav-bar-fixed {
+            z-index: 50; 
+        }
+
+        .card-shadow {
+            box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+
+        .button-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 이벤트 카드 그라데이션 및 그림자 */
+        .event-gradient-1 {
+            background-image: linear-gradient(135deg, #457b9d, #a8dadc); 
+        }
+
+        .event-gradient-2 {
+            background-image: linear-gradient(135deg, #f4a261, #e76f51);
+        }
+
+        .event-shadow-sm {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+        }
+
+        /* 가로 스크롤바 숨김 (모바일 UX 개선) */
+        .custom-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .custom-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* 카드 회전 애니메이션: 1.5초로 유지 */
+        @keyframes spin-once {
+            0% { transform: rotateY(0deg) scale(1); }
+            50% { transform: rotateY(180deg) scale(0.95); opacity: 0.8; }
+            100% { transform: rotateY(360deg) scale(1); }
+        }
+
+        .is-spinning {
+            animation: spin-once 1.5s ease-in-out; /* 1.5초 동안 회전 */
+        }

@@ -1,0 +1,75 @@
+@charset "utf-8";
+/**
+   2020.12 작업자 심민아
+   일룸 고개후기부터의 프로젝트 css 작업을 담습니다.
+   newReset.css는 고객후기프로젝트를 시작으로 순차적으로 기존 일룸에서 잘못 설계된
+   기본 css를 바로 잡기위해 작업된 파일입니다. 수정시 주의해주세요.
+   **/
+ @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700;900&display=swap');
+ @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
+
+*{letter-spacing: -1.5px !important;}
+/* #main_gnb,#main_gnb .gnb_item:last-child,
+#main_gnb .gnb_item:last-child li,
+#main_gnb .gnb_item div,
+#main_gnb .gnb_item:last-child ul li a,
+#move_gnb .gnb_item:last-child ul li{font-family: 'Malgun Gothic' !important;letter-spacing: -1.5px !important;}
+ */
+
+.newSet input, .newSet select, .newSet textarea, .newSet button, .newSet details, .newSet summary {border: 0;}
+.newSet dl,.newSet ul,.newSet ol,.newSet menu,.newSet nav ul,.newSet nav {font-size:0;line-height: 0;list-style: none;}
+.newSet li,.newSet dt,.newSet dd {list-style: none;}
+.newSet th,.newSet td,.newSet input,.newSet select,.newSet textarea,.newSet button,.newSet li,.newSet dt,.newSet dd,.newSet nav a,.newSet nav button {font-size: 14px;line-height: 23px;}
+
+input::placeholder,.dfInptbx::placeholder {color: #aaa;opacity: 1; /* 파이어폭스에서 뿌옇게 나오는 현상을 방지하기 위한 css */}
+input::-webkit-input-placeholder,.dfInptbx::-webkit-input-placeholder {color: #aaa;}
+input:-ms-input-placeholder,.dfInptbx:-ms-input-placeholder {color: #aaa;}
+  input:focus::-webkit-input-placeholder,textarea:focus::-webkit-input-placeholder,.dfInptbx:focus::-webkit-input-placeholder { color:transparent;}
+  input:focus:-moz-placeholder,textarea:focus:-moz-placeholder,.dfInptbx:focus:-moz-placeholder {color:transparent;}
+  input:focus:-ms-input-placeholder,textarea:focus:-ms-input-placeholder,.dfInptbx:focus:-ms-input-placeholder {color:transparent;}
+
+input[type="password"]{letter-spacing: 2.5px !important;font-size: 16px !important;}
+
+.newSet .nav .top {
+    text-align: center;
+    font-size: 20px;
+    color: #333;
+    padding: 12.5px 0px;
+    position: relative;
+    border-bottom: 1px solid #e0e0e0;
+}
+.newSet .nav .top .backBtn {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 21px;
+    height: 18px;
+}
+.newSet #gnb{background: #fff;z-index: 890;}
+
+.ovtFlwHddn{overflow: hidden;}
+.ovFlwXAt{overflow-x:auto; }
+
+.fltRght{float: right;}
+
+.w100p{width: 100%;}
+
+.h100vh{height: 100vh;}
+
+.mgnT30px{margin-top: 30px;}
+.mgnT150px{margin-top: 150px;}
+.mgnB12px{margin-bottom: 12px;}
+.mgnB20px{margin-bottom: 20px;}
+.mgnB24px{margin-bottom: 24px;} 
+.mgnB30px{margin-bottom: 30px;}
+
+.bgClrLghtYllw{background-color: #faf7f4;}
+
+.newSet .fwBd{color:#000;}
+	.newSet .fwBd.fWhtClr{color: #ffffff;}
+
+.prWrpKpAll{white-space: pre-wrap;word-break: keep-all;}
+
+.mWdthMxCntnts{width: max-content !important;}
+
+.newSet #footer {position: relative;z-index: 80;}

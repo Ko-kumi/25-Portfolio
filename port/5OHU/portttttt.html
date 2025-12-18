@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>디자인 포트폴리오</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJc5nF1A3nJt3A9fI51kPjD8y5T6o+Wk3E+rK85p6/B/8uF4F5p6j6w=" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+/* 폰트 임포트 */
+@import url('https://fonts.googleapis.com/css2?family=Caprasimo&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+/* 1. Body 및 전체 기본 설정 */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #ebe4e1; /* 배경색 */
+    color: #443a39; /* 기본 텍스트 색상 */
+}
+
+/* 스크롤 감지용 CSS 클래스 정의 */
+.header-hidden {
+    opacity: 0;
+    transform: translateY(-100%);
+    pointer-events: none;
+}
+.header-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* 2. 고정 헤더 (#main-header) 스타일 */
+#main-header {
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    background-color: #524d47; /* 헤더 배경: 진한 남색 */
+}
+
+/* 헤더 내부 텍스트 색상 및 호버 */
+#main-header h1, 
+#main-header nav a {
+    color: #b8c1c9; 
+}
+
+#main-header nav a:hover {
+    color: #FFD662; /* 호버 시 노란색 */
+}
+
+/* 3. Hero Section 스타일 (#hero-section) */
+#hero-section {
+    background-color: #ffffff; /* Hero 배경색 */
+    color: #3d2a2a; 
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); 
+}
+
+#hero-section p:first-of-type { /* Welcome to My Design 텍스트 */
+    color: #7a6a62; 
+}
+
+#hero-section .animate-bounce { /* 화살표 아이콘 */
+    color:#ff6262; 
+}
+
+/* Hero 섹션의 H2 (PORTFOLIO)에 Caprasimo 폰트 적용 */
+#hero-section h2 { 
+    font-family: 'Caprasimo', serif;
+}
+
+
+/* 4. About Section 스타일 */
+#about .about-content {
+    border: 1px solid #c8c0bb;
+    background-color: #fcfaf8;
+    padding: 2rem; 
+    border-radius: 0.75rem; 
+
+    display: flex; 
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+}
+
+/* 이미지 컨테이너 (첫 번째 div)*/
+#about .about-content > div:nth-child(1) {
+    max-width: 100%; 
+    margin: 0 auto 1.5rem; 
+    flex-shrink: 0;
+}
+
+/* 텍스트 컨테이너 (두 번째 div)의 스타일 */
+#about .about-content > div:nth-child(2) {
+    flex-grow: 1; 
+    text-align: left;
+    width: 100%;
+}
+
+#about .about-content img {
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    object-fit: cover;
+}
+
+
+/* 데스크톱 반응형 스타일 (md:flex-row) */
+@media (min-width: 768px) {
+    #about .about-content {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 2.5rem;
+    }
+    #about .about-content > div:nth-child(1) {
+        width: 30%;
+        max-width: none;
+        margin: 0;
+    }
+    #about .about-content > div:nth-child(2) {
+        width: 70%;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: left;
+    }
+}
+
+/* 5. 사이드 네비게이션 스타일 (#side-nav) */
+#side-nav {
+    position: sticky; 
+    top: 6rem; 
+    align-self: flex-start; 
+}
+
+#side-nav .side-box {
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background-color: #ffffff; 
+    border: 1px solid #c8c0bb;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+#side-nav .nav-link {
+    display: block;
+    padding: 0.5rem 0;
+    color: #524d47; 
+    font-weight: 500;
+    transition: color 0.2s;
+}
+#side-nav .nav-link:hover {
+    color: #FFD662; /* 호버 시 강조색 */
+}
+
+/* 6. Contact Section 스타일 */
+.contact-card {
+    background-color: #ffffff;
+    border: 3px solid #4d403c; 
+    padding: 2rem;
+    border-radius: 0.75rem;
+    text-align: center;
+    transition: background-color 0.3s, box-shadow 0.3s, color 0.3s; 
+}
+
+/* 공통 호버 스타일 */
+.contact-card:hover h4,
+.contact-card:hover p,
+.contact-card:hover a {
+    color: #ffffff !important; 
+}
+
+/* 카드별 호버 스타일 정의 */
+/* 카드별 호버 스타일 정의 (새로운 카드 스타일 추가) */
+.card-sns:hover {
+    background-color: #5d7e63; /* 새로운 색상 (짙은 녹색 계열) */
+    box-shadow: 0 10px 15px -3px rgba(93, 126, 99, 0.4);
+}
+.card-email:hover {
+    background-color: #645049; 
+    box-shadow: 0 10px 15px -3px rgba(77, 64, 59, 0.4);
+}
+
+.card-design:hover {
+    background-color: #b48f79;
+    box-shadow: 0 10px 15px -3px rgba(53, 51, 44, 0.4);
+}
+
+.card-blog:hover {
+    background-color: #9b5f5f;
+    box-shadow: 0 10px 15px -3px rgba(82, 77, 71, 0.4);
+}
+
+/* 7. Footer 스타일 */
+footer {
+    background-color: #1f2937; /* bg-gray-800 */
+    color: #ffffff; /* text-white */
+    padding-top: 2rem; 
+    padding-bottom: 2rem; 
+    margin-top: 3rem; 
+}
+
+/* 8. 디자인 섹션 (Design Section) 카드 스타일 변경 */
+.design-section-wrapper {
+    /* 기존 design-container의 그림자 및 여백을 상위 래퍼로 이동 */
+    background-color: #ffffff;
+    border-radius: 1.5rem; 
+    padding: 2.5rem;
+    box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1); /* 그림자 강화 */
+    border: 1px solid #e0e0e0; /* 테두리 추가 */
+}
+
+/* 강조선 스타일 변경 */
+.design-section-wrapper .description-line {
+    width: 60px; /* 길이 조정 */
+    height: 4px;
+    background-color: #7a6a62; /* 기존 텍스트 색상과 유사하게 변경 */
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 2px;
+}
+
+
+.portfolio-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    background-color: #fcfaf8; /* 카드 배경색 */
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+    min-height: 180px; /* 카드 최소 높이 유지 */
+}
+
+.portfolio-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* 아이콘과 제목 색상을 메인 테마에 맞게 조정 */
+.card-icon {
+    color: #645049; /* 짙은 갈색 계열 (기존 이메일 카드 호버 색상) */
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.card-title {
+    font-size: 1.125rem; /* text-lg */
+    font-weight: 700;
+    color: #443a39; /* 기본 텍스트 색상 유지 */
+    margin-bottom: 0.25rem;
+}
+
+.card-subtitle {
+    font-size: 0.875rem; /* text-sm */
+    color: #6b7280;
+}
+/* 모바일에서는 1열, 데스크톱에서는 4열이 되도록 미디어 쿼리 조정 */
+@media (min-width: 768px) {
+    .grid-cols-1.md\:grid-cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+</style>
+</head>
+<body>
+
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 py-4 px-8 md:px-12 header-hidden">
+        <div class="flex justify-between items-center max-w-7xl mx-auto">
+            <h1 class="text-2xl font-bold tracking-tight">
+                portfolio
+            </h1>
+            <nav>
+                <a href="#about" class="transition duration-150 mx-4 font-medium">소개</a>
+                <a href="#design-section" class="transition duration-150 mx-4 font-medium">디자인</a>
+                <a href="#contact" class="transition duration-150 mx-4 font-medium">연락처</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero-section" class="h-screen w-full flex items-center justify-center rounded-b-3xl">
+        <div class="text-center p-8">
+            <p class="text-lg md:text-xl font-medium mb-4">Welcome to My Design</p>
+            <h2 class="text-6xl sm:text-7xl md:text-9xl font-extrabold tracking-tighter">
+                PORTFOLIO
+            </h2>
+            <svg class="w-8 h-8 mx-auto mt-12 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+        </div>
+    </section>
+
+    <main id="content-section" class="max-w-6xl mx-auto py-16 px-6 md:px-8">
+        <div class="flex flex-col md:flex-row gap-8">
+            
+            <div class="w-full md:w-4/5"> 
+                
+                <section id="about" class="mb-24 pt-16">
+                    <h3 class="text-4xl font-extrabold mb-6 section-title" id="about-top">
+                        About Me
+                    </h3>
+                    <div class="about-content items-center">
+                        
+                        <div>
+                            <img src="djfrnf.jpg" alt="프로필 이미지">
+                        </div>
+                        
+                        <div>
+                            <div class="mb-4">
+                                <h4 class="text-2xl font-bold mb-2">👋 저를 소개합니다.</h4>
+                                
+                                <div id="intro-container">
+                                    <p class="leading-relaxed">
+                                        저는 사용자 중심 디자인(UCD) 철학을 바탕으로 디지털 경험을 만들어나가는 [사용자 이름/직무]입니다. 
+                                        미니멀리즘과 기능성을 결합하여 심미적이면서도 효율적인 결과물을 도출하는 것을 목표로 합니다.
+                                        
+                                        <span id="more-intro" class="hidden">
+                                            저의 주된 강점은 초기 컨셉 단계부터 최종 릴리스까지 디자인 전 과정을 주도적으로 이끌어 가는 능력입니다. 
+                                            특히, 다양한 이해관계자와 협력하여 프로젝트의 목표를 명확히 하고, 이를 사용자 친화적인 결과물로 변환하는 데 능숙합니다. 
+                                            새로운 기술과 트렌드에 빠르게 적응하며 끊임없이 성장하는 디자이너가 되겠습니다.
+                                        </span>
+                                    </p>
+                                </div>
+                                <button id="toggle-intro" 
+                                    class="mt-3 text-sm font-semibold text-white bg-gray-600 hover:bg-gray-700 transition duration-200 py-1 px-3 rounded-full shadow-md">
+                                    더 보기
+                                </button>
+                            </div>
+                            <div class="mt-4">
+                                <h4 class="text-2xl font-bold mb-4">🔨 Skill Summary</h4>
+                                <ul class="list-disc list-inside ml-4">
+                                    <li>Design Tools: Figma</li>
+                                    <li>Graphic: Photoshop, Illustrator</li>
+                                    <!--<li>Prototyping:x</li>-->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="design-section" class="mb-24 pt-16">
+                    <h3 class="text-4xl font-extrabold mb-2 section-title" id="design-top">
+                        Portfolio
+                    </h3>
+                    <p class="text-lg text-gray-700 mb-2">
+                        UI/UX 및 다양한 디자인 작업
+                    </p>
+                    <div class="description-line"></div> 
+                    
+                    <div class="design-section-wrapper">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            
+<a href="ui_ux_detail.html" class="portfolio-card">
+    <i class="fas fa-globe card-icon"></i>
+    <h4 class="card-title">UI/UX</h4>
+    <p class="card-subtitle">WEB,MOBILE 디자인 (상세 보기)</p>
+</a>
+                            
+                            <a href="http://127.0.0.1:5500/html/illoom_warm_redesign.html" target="_blank" class="portfolio-card">
+                                <i class="fas fa-desktop card-icon"></i>
+                                <h4 class="card-title">웹사이트</h4>
+                                <p class="card-subtitle">코딩 작업물</p>
+                            </a>
+                            
+                            <a href="프리젠테이션1.pdf" target="_blank" class="portfolio-card">
+                                <i class="fas fa-pencil-ruler card-icon"></i>
+                                <h4 class="card-title">Design</h4>
+                                <p class="card-subtitle">기타 디자인</p>
+                            </a>
+                            
+<a href="video_portfolio.html" class="portfolio-card">
+    <i class="fas fa-file-alt card-icon"></i>
+    <h4 class="card-title">Video</h4>
+    <p class="card-subtitle">영상 편집</p>
+</a>
+                            
+<a href="mockup.html" class="portfolio-card col-span-1 md:col-span-2">
+    <i class="fas fa-magic card-icon"></i>
+    <h4 class="card-title">Mockup</h4>
+    <p class="card-subtitle">제품 합성</p>
+</a>
+
+                        </div>
+                    </div>
+                </section>
+<section id="contact" class="mb-24 pt-16">
+    <h3 class="text-4xl font-extrabold mb-12 section-title">
+        ✉️ Contact & Links
+    </h3>
+    
+    
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-6xl mx-auto">
+        
+        <div class="contact-card shadow-lg card-email">
+            <h4 class="text-xl font-bold mb-3">이메일</h4>
+            <p class="text-sm text-gray-600 mb-4">가장 빠르게 회신 받으실 수 있습니다.</p>
+            <a href="mailto:your.email@example.com" class="text-gray-700 font-semibold transition">hwioii@naver.com</a>
+        </div>
+
+
+        <div class="contact-card shadow-lg card-sns">
+            <h4 class="text-xl font-bold mb-3">SNS/링크</h4>
+            <p class="text-sm text-gray-600 mb-4">디자인이나 영상을 시청하실 수 있습니다.</p>
+            <a href="#" class="text-gray-700 font-semibold transition">Insta / Blog 바로가기</a> 
+        </div>
+        <div class="contact-card shadow-lg card-blog">
+            <h4 class="text-xl font-bold mb-3">연락처</h4>
+            <p class="text-sm text-gray-600 mb-4">전화통화가 필요하실 경우 이 번호로 연락해주세요.</p>
+            <a href="#" class="text-gray-700 font-semibold transition">010-5587-5865</a>
+        </div>
+    </div>
+</section>
+
+            </div>
+            
+            <aside id="side-nav" class="w-full md:w-1/5 pt-16 hidden md:block">
+                <div class="side-box">
+                    <p class="text-lg font-bold mb-4">목차</p>
+                    <nav class="flex flex-col gap-2">
+                        <a href="#about-top" class="nav-link">🙋‍♂️ 소개</a>
+                        <a href="#design-top" class="nav-link">🎨 디자인</a>
+                        <a href="#contact" class="nav-link">✉️ 연락처</a>
+                    </nav>
+                </div>
+            </aside>
+            
+        </div> 
+    </main>
+
+<footer class="py-8 mt-12">
+    <div class="max-w-7xl mx-auto text-center text-sm text-white">
+        
+        <div class="flex justify-center space-x-6 mb-4">
+            <a href="#" target="_blank" class="text-white hover:text-gray-400 transition">
+                <i class="fab fa-dribbble fa-lg"></i>
+            </a>
+            <a href="#" target="_blank" class="text-white hover:text-gray-400 transition">
+                <i class="fab fa-behance fa-lg"></i>
+            </a>
+            <a href="#" target="_blank" class="text-white hover:text-gray-400 transition">
+                <i class="fab fa-github fa-lg"></i>
+            </a>
+        </div>
+        
+        <p class="text-gray-400 mb-2">저의 포트폴리오를 끝까지 봐주셔서 감사합니다. 함께 성장할 기회를 기다립니다.</p>
+
+        <p class="text-gray-500">
+            &copy; 2025 [oh hwi]. All rights reserved. | Powered by Gemini
+        </p>
+
+    </div>
+</footer>
+
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    const header = document.getElementById('main-header');
+    const heroSection = document.getElementById('hero-section');
+    
+    // heroSection이 존재하지 않을 경우를 대비하여 방어 코드 추가
+    const scrollThreshold = heroSection ? heroSection.offsetHeight : 0; 
+
+    const handleScroll = () => {
+        const scrollY = window.scrollY || window.pageYOffset;
+
+        if (scrollY >= scrollThreshold) {
+            header.classList.add('header-visible');
+            header.classList.remove('header-hidden');
+        } else {
+            header.classList.remove('header-visible');
+            header.classList.add('header-hidden');
+        }
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll);
+    
+    // 더 보기/숨기기 기능
+    const toggleButton = document.getElementById('toggle-intro');
+    const moreText = document.getElementById('more-intro');
+    
+    if (toggleButton && moreText) {
+        toggleButton.addEventListener('click', () => {
+            moreText.classList.toggle('hidden');
+            
+            if (moreText.classList.contains('hidden')) {
+                toggleButton.textContent = '더 보기';
+            } else {
+                toggleButton.textContent = '간략히 보기';
+            }
+        });
+    }
+});
+</script>
+</body>
+</html>

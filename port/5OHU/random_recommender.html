@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>디자인 포트폴리오</title>
+
+    <link rel="icon" type="html/png" href="/html/더미.png"> 
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" href="css/stydm.css" />
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" >
+    
+</head>
+<body class="bg-gray-50 flex flex-col min-h-screen"> 
+    
+    <header class="bg-gray-50 h-16 flex items-center justify-start shadow-md sticky top-0 z-20">
+        <h1 id="app-header-title" class="text-3xl font-extrabold text-gray-800 pl-4 app-title-shadow tracking-wider">
+            더미
+        </h1>
+    </header>
+    
+    <div id="main-section" class="flex flex-col items-center p-6 pt-8 content-container w-full"> 
+
+        <div id="main-recommendation-card" class="w-full max-w-sm p-6 rounded-[2rem] shadow-2xl mb-8 card-gradient card-shadow">
+            <div class="w-32 h-32 mx-auto bg-white rounded-full flex items-center justify-center shadow-lg">
+                <img src="더미.png" alt="랜덤 취미 캐릭터" class="w-24 h-24 object-contain" id="card-image">
+            </div>
+            <h3 id="recommendation-title" class="text-center text-2xl font-bold mt-4 text-white">오늘의 랜덤 추천!</h3>
+        </div>
+
+        <button class="px-10 py-3 text-lg font-semibold text-white rounded-full shadow-lg transition duration-150 ease-in-out hover:opacity-90 hobby-button button-shadow mb-12" onclick="openModal()">
+            <span id="recommendation-button-text">새로운 랜덤 주제 고르기</span>
+        </button>
+        
+        <section id="event-section" class="w-full">
+            <h2 class="text-xl font-bold text-gray-700 mb-4 pl-6">✨ 지금 진행 중인 이벤트</h2>
+            
+            <div class="flex overflow-x-auto space-x-4 pb-4 px-6 custom-scrollbar">
+
+                <a href="#" class="block rounded-2xl overflow-hidden shadow-lg event-gradient-1 event-shadow-sm transition transform hover:scale-[1.02] flex-shrink-0 w-64">
+                    <div class="p-4 text-white">
+                        <p class="text-sm font-light">기간 한정</p>
+                        <h3 class="text-xl font-extrabold mb-1 leading-snug">첫 취미 기록하면 <br> 🎁 커피 쿠폰 증정!</h3>
+                        <p class="text-xs opacity-80">참여하기 <i class="fas fa-arrow-right ml-1"></i></p>
+                    </div>
+                </a>
+                
+                <a href="#" class="block rounded-2xl overflow-hidden shadow-lg event-gradient-2 event-shadow-sm transition transform hover:scale-[1.02] flex-shrink-0 w-64">
+                    <div class="p-4 text-white">
+                        <p class="text-sm font-light">매주 업데이트</p>
+                        <h3 class="text-xl font-extrabold mb-1 leading-snug">🎨 인기 취미 클래스 <br> 50% 할인 코드 받기</h3>
+                        <p class="text-xs opacity-80">자세히 보기 <i class="fas fa-arrow-right ml-1"></i></p>
+                    </div>
+                </a>
+
+                <a href="#" class="block rounded-2xl overflow-hidden shadow-lg event-gradient-1 event-shadow-sm transition transform hover:scale-[1.02] flex-shrink-0 w-64">
+                    <div class="p-4 text-white">
+                        <p class="text-sm font-light">신규</p>
+                        <h3 class="text-xl font-extrabold mb-1 leading-snug">🎉 새로운 취미 가이드북 <br> 무료 다운로드</h3>
+                        <p class="text-xs opacity-80">지금 받기 <i class="fas fa-arrow-right ml-1"></i></p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="text-center mt-6 mb-12">
+                <a href="#" class="text-sm text-gray-500 hover:text-teal-500 font-medium">
+                    모든 이벤트 보기 <i class="fas fa-angle-right ml-1"></i>
+                </a>
+            </div>
+        </section>
+        
+    </div>
+    <div id="mypage-section" class="hidden flex-col flex-grow w-full px-4 pt-4 content-container">
+        
+        <div class="w-full max-w-lg mx-auto bg-white p-6 rounded-xl shadow-lg mb-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">나의 정보</h2>
+            <div class="flex items-center mb-4">
+                <i class="far fa-user-circle text-5xl text-gray-400 mr-4"></i>
+                <div>
+                    <p class="font-semibold text-lg">사용자 이름</p>
+                    <p class="text-gray-500 text-sm">user@example.com</p>
+                </div>
+            </div>
+            <button class="w-full py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition">개인정보 수정</button>
+        </div>
+        
+        <div class="w-full max-w-lg mx-auto mb-4">
+            <div class="flex border-b border-gray-300">
+                <button id="tab-history" class="py-2 px-4 text-center text-lg font-semibold transition duration-300">
+                    이전 취미 (0)
+                </button>
+                <button id="tab-wishlist" class="py-2 px-4 text-center text-lg font-semibold text-gray-500 hover:text-teal-500 transition duration-300">
+                    찜 목록 (0)
+                </button>
+            </div>
+        </div>
+        
+        <div id="content-history" class="w-full max-w-lg mx-auto space-y-4">
+            <div id="history-list">
+                </div>
+            <p id="empty-history-message" class="text-center text-gray-500 mt-8 hidden">아직 저장된 기록이 없습니다.</p>
+        </div>
+
+        <div id="content-wishlist" class="hidden w-full max-w-lg mx-auto space-y-4">
+            <p class="text-center text-gray-500 mt-8">찜 목록 콘텐츠가 여기에 표시됩니다.</p>
+        </div>
+        
+    </div>
+    <div id="recommendation-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden items-center justify-center z-50 transition-opacity duration-300">
+        <div class="bg-white rounded-xl shadow-2xl w-11/12 max-w-md p-6 transform transition-all scale-100 modal-animate">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 class="text-xl font-bold text-gray-800">어떤 랜덤을 원하세요? 🤔</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-700">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-3">
+                <button class="w-full py-3 bg-teal-500 text-white rounded-lg text-lg font-semibold hover:bg-teal-600 transition duration-150 shadow-md" onclick="selectTheme('Hobby')">
+                    <i class="fas fa-palette mr-2"></i> 취미
+                </button>
+                <button class="w-full py-3 bg-pink-500 text-white rounded-lg text-lg font-semibold hover:bg-pink-600 transition duration-150 shadow-md" onclick="selectTheme('Food')">
+                    <i class="fas fa-utensils mr-2"></i> 음식
+                </button>
+                <button class="w-full py-3 bg-blue-500 text-white rounded-lg text-lg font-semibold hover:bg-blue-600 transition duration-150 shadow-md" onclick="selectTheme('Movie')">
+                    <i class="fas fa-film mr-2"></i> 영화
+                </button>
+                <button class="w-full py-3 bg-purple-500 text-white rounded-lg text-lg font-semibold hover:bg-purple-600 transition duration-150 shadow-md" onclick="selectTheme('Date')">
+                    <i class="fas fa-heart mr-2"></i> 데이트
+                </button>
+            </div>
+            
+            <button onclick="closeModal()" class="w-full mt-6 py-2 text-gray-500 rounded-lg hover:bg-gray-100 transition">
+                닫기
+            </button>
+        </div>
+    </div>
+    <div id="save-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden items-center justify-center z-50 transition-opacity duration-300">
+        <div class="bg-white rounded-xl shadow-2xl w-11/12 max-w-sm p-6 transform transition-all scale-100 modal-animate">
+            <div class="flex justify-center items-center border-b pb-3 mb-4">
+                <h3 class="text-xl font-bold text-gray-800">기록 저장 확인 📝</h3>
+            </div>
+            
+            <p class="text-center font-semibold text-gray-700 mb-5 text-lg" id="save-prompt-text">
+                선택된 [항목]을(를) 나의 활동 기록에 저장하시겠습니까?
+            </p>
+            <div class="flex justify-around space-x-3">
+                <button onclick="saveRecommendation(true)" class="flex-1 py-3 bg-teal-500 text-white rounded-lg font-medium hover:bg-teal-600 transition shadow-md">
+                    네, 기록할래요
+                </button>
+                <button onclick="saveRecommendation(false)" class="flex-1 py-3 bg-gray-200 text-gray-700 rounded-lg font-medium hover:bg-gray-300 transition shadow-md">
+                    괜찮아요
+                </button>
+            </div>
+        </div>
+    </div>
+    <footer class="py-6 bg-gray-900/30"> 
+        <div class="max-w-7xl mx-auto text-center text-sm text-white px-4">
+            
+            <p class="text-gray-400 mb-2">
+                <img 
+                    src="/images/mini-logo.png" 
+                    alt="미니 로고" 
+                    class="inline-block w-4 h-4 mr-1 align-text-bottom"
+                >
+                본 페이지는 상업적 목적이 아닌 개인 포트폴리오용으로 제작되었습니다.
+            </p>
+
+            <p class="text-gray-500">
+                &copy; 2025 [oh hwi]. All rights reserved. | Powered by Gemini
+            </p>
+
+        </div>
+    </footer>
+
+    <nav class="fixed bottom-0 left-0 w-full h-16 bg-white border-t border-gray-200 flex justify-around items-center shadow-lg nav-bar-fixed">
+        
+        <a href="javascript:showSection('main-section')" id="nav-feed" class="flex flex-col items-center text-sm text-gray-500 hover:text-teal-500 transition">
+            <i class="far fa-clipboard text-xl mb-1"></i>
+            <span>피드</span>
+        </a>
+
+        <a href="#" class="flex flex-col items-center text-sm text-gray-500 hover:text-teal-500 transition">
+            <i class="fas fa-search text-xl mb-1"></i>
+            <span>검색</span>
+        </a>
+        
+        <a href="javascript:showSection('main-section')" id="nav-main" class="flex flex-col items-center text-sm font-semibold text-teal-500">
+            <i class="fas fa-home text-xl mb-1"></i>
+            <span>메인</span>
+        </a>
+
+        <a href="#" class="flex flex-col items-center text-sm text-gray-500 hover:text-teal-500 transition">
+            <i class="far fa-bell text-xl mb-1"></i>
+            <span>알림</span>
+        </a>
+
+        <a href="javascript:showSection('mypage-section')" id="nav-mypage" class="flex flex-col items-center text-sm text-gray-500 hover:text-teal-500 transition">
+            <i class="far fa-user text-xl mb-1"></i>
+            <span>마이</span>
+        </a>
+    </nav>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // 현재 선택된 항목을 임시 저장하는 변수
+        let selectedItemForSave = null;
+        
+        // 초기 더미 데이터 및 실제 저장된 항목을 담을 배열
+        const savedItems = [
+            { item: '수채화 그리기', theme: 'Hobby', date: '2025.05.10', icon: 'fas fa-palette', color: 'text-pink-500', isLiked: true },
+            { item: '근교 산책', theme: 'Hobby', date: '2025.05.08', icon: 'fas fa-hiking', color: 'text-green-500', isLiked: false }
+        ];
+
+        // 테마별 추천 항목 및 관련 정보
+        const RECOMMENDATIONS = {
+            Hobby: {
+                icon: 'fas fa-palette',
+                items: ['수채화 그리기 🎨', '클라이밍 도전 🧗‍♀️', '홈베이킹 🥐', '필름 카메라 📸', '명상 시작하기 🧘'],
+                buttonText: '이 취미 기록하기'
+            },
+            Food: {
+                icon: 'fas fa-utensils',
+                items: ['파스타 만들기 🍝', '고급 오마카세 🍣', '매운 떡볶이 🔥', '집에서 샌드위치 🥙', '뜨끈한 국밥 🍚'],
+                buttonText: '이 음식 먹어보기'
+            },
+            Movie: {
+                icon: 'fas fa-film',
+                items: ['고전 명작 다시 보기 🎬', '최신 액션 블록버스터 💥', '따뜻한 로맨스 영화 💖', '반전 스릴러 😱', '다큐멘터리 시청 🧐'],
+                buttonText: '이 영화 보러가기'
+            },
+            Date: {
+                icon: 'fas fa-heart',
+                items: ['야경이 멋진 루프탑 🌃', '이색 체험 공방 데이트 🧑‍🎨', '조용한 서점 나들이 📚', '한강 피크닉 🧺', '인생네컷 찍기 📷'],
+                buttonText: '이 데이트 코스 가기'
+            }
+        };
+
+        // 추천 옵션 모달 열기/닫기
+        function openModal() {
+            document.getElementById('recommendation-modal').classList.remove('hidden');
+            document.getElementById('recommendation-modal').classList.add('flex');
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeModal() {
+            document.getElementById('recommendation-modal').classList.add('hidden');
+            document.getElementById('recommendation-modal').classList.remove('flex');
+            // 다른 모달이 열려 있지 않으면 스크롤 허용
+            if (document.getElementById('save-modal').classList.contains('hidden')) {
+                document.body.style.overflow = ''; 
+            }
+        }
+        
+        // 저장 확인 모달 열기
+        function openSaveModal(itemName) {
+            const modal = document.getElementById('save-modal');
+            const promptText = document.getElementById('save-prompt-text');
+            
+            // 메인 콘텐츠 섹션 (이벤트 섹션) 숨김
+            document.getElementById('event-section').style.display = 'none';
+
+            if (modal && promptText) {
+                promptText.innerHTML = `선택된 **"${itemName}"**을(를) 나의 활동 기록에 저장하시겠습니까?`;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden'; 
+            }
+        }
+
+        // 저장 확인 모달 닫기
+        function closeSaveModal() {
+            const modal = document.getElementById('save-modal');
+            
+            // 이벤트 섹션을 다시 표시
+            document.getElementById('event-section').style.display = 'block';
+
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                // 다른 모달이 열려 있지 않으면 스크롤 허용
+                if (document.getElementById('recommendation-modal').classList.contains('hidden')) {
+                    document.body.style.overflow = ''; 
+                }
+            }
+        }
+        
+        // 핵심 로직: 테마 선택 및 랜덤 추천 업데이트 (모달 호출)
+        function selectTheme(theme) {
+            closeModal();
+            closeSaveModal(); 
+            
+            const card = document.getElementById('main-recommendation-card');
+            const titleElement = document.getElementById('recommendation-title');
+            const buttonTextElement = document.getElementById('recommendation-button-text');
+            const mainButton = document.querySelector('.hobby-button');
+            const themeData = RECOMMENDATIONS[theme];
+
+            if (!themeData || !card || !titleElement || !buttonTextElement || !mainButton) return;
+            
+            // 1. 스피닝 애니메이션 시작
+            card.classList.add('is-spinning');
+            
+            // 2. 1.5초 후에 애니메이션 제거 및 콘텐츠 업데이트
+            setTimeout(() => {
+                card.classList.remove('is-spinning');
+
+                const randomIndex = Math.floor(Math.random() * themeData.items.length);
+                const selectedItem = themeData.items[randomIndex];
+                
+                titleElement.innerHTML = `${theme} 추천! <br> ${selectedItem}`;
+                buttonTextElement.textContent = themeData.buttonText;
+                
+                // 선택된 항목을 임시 저장 (이모지 및 공백 제거)
+                selectedItemForSave = { 
+                    item: selectedItem.trim().replace(/[\u2700-\u27BF\uE000-\uF8FF\u2800-\u2FFF\u3000-\u33FF]/g, '').trim(),
+                    theme: theme,
+                    icon: themeData.icon,
+                    color: theme === 'Hobby' ? 'text-teal-500' : 
+                           theme === 'Food' ? 'text-pink-500' : 
+                           theme === 'Movie' ? 'text-blue-500' : 'text-purple-500' 
+                };
+                
+                mainButton.onclick = () => alert(`'${theme}' 주제로 '${selectedItem}'를 선택했습니다!`);
+                
+                // 3. 저장 프롬프트 모달 표시
+                openSaveModal(selectedItemForSave.item);
+
+            }, 1500); 
+        }
+        
+        // 항목 저장 및 히스토리 업데이트
+        function saveRecommendation(shouldSave) {
+            closeSaveModal(); // 저장 확인 모달 닫기 (메인 버튼 재활성화)
+            
+            if (shouldSave && selectedItemForSave) {
+                const today = new Date();
+                const yyyy = today.getFullYear();
+                const mm = String(today.getMonth() + 1).padStart(2, '0');
+                const dd = String(today.getDate()).padStart(2, '0');
+                const dateString = `${yyyy}.${mm}.${dd}`;
+                
+                const newItem = {
+                    ...selectedItemForSave,
+                    date: dateString,
+                    isLiked: false 
+                };
+                
+                savedItems.unshift(newItem);
+                alert(`"${selectedItemForSave.item}"이(가) 활동 기록에 저장되었습니다. 이제 새로운 랜덤 주제를 다시 고르실 수 있습니다.`);
+                
+                renderHistory(); 
+            } else if (selectedItemForSave) {
+                alert("기록하지 않고 넘어갑니다. 이제 새로운 랜덤 주제를 다시 고르실 수 있습니다.");
+            }
+            
+            selectedItemForSave = null;
+        }
+
+        // 마이페이지 히스토리 렌더링
+        function renderHistory() {
+            const historyList = document.getElementById('history-list');
+            const emptyMessage = document.getElementById('empty-history-message');
+
+            if (!historyList || !emptyMessage) return;
+
+            historyList.innerHTML = ''; 
+
+            if (savedItems.length === 0) {
+                emptyMessage.classList.remove('hidden');
+            } else {
+                emptyMessage.classList.add('hidden');
+                
+                savedItems.forEach(item => {
+                    const html = `
+                        <div class="flex items-center bg-white p-4 rounded-xl shadow-md">
+                            <i class="${item.icon} text-2xl ${item.color} mr-4"></i>
+                            <div class="flex-grow">
+                                <p class="font-medium">${item.item}</p>
+                                <p class="text-sm text-gray-500">${item.date} 추천됨 (${item.theme})</p>
+                            </div>
+                            <i class="${item.isLiked ? 'fas fa-heart text-red-500' : 'far fa-heart text-gray-400'} ml-4 cursor-pointer" onclick="toggleLike('${item.item}')"></i>
+                        </div>
+                    `;
+                    historyList.insertAdjacentHTML('beforeend', html);
+                });
+            }
+
+            const historyTab = document.getElementById('tab-history');
+            if (historyTab) {
+                historyTab.textContent = `이전 취미 (${savedItems.length})`;
+            }
+        }
+        
+        // 찜하기/찜 해제 토글 함수
+        function toggleLike(itemName) {
+            const item = savedItems.find(i => i.item === itemName);
+            if (item) {
+                item.isLiked = !item.isLiked;
+                renderHistory(); 
+                alert(`"${itemName}"을(를) ${item.isLiked ? '찜 목록에 추가' : '찜 목록에서 해제'}했습니다.`);
+            }
+        }
+        
+        // 섹션 표시/숨김 함수
+        function showSection(sectionId) {
+            const mainSection = document.getElementById('main-section');
+            const mypageSection = document.getElementById('mypage-section');
+            
+            if (mainSection) mainSection.classList.add('hidden');
+            if (mypageSection) mypageSection.classList.add('hidden');
+            
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                targetSection.classList.add('flex', 'flex-col', 'w-full'); 
+            }
+
+            const navItems = document.querySelectorAll('.nav-bar-fixed a');
+            navItems.forEach(item => {
+                item.classList.remove('text-teal-500', 'font-semibold');
+                item.classList.add('text-gray-500');
+            });
+            
+            if (sectionId === 'main-section') {
+                updateNavActive('nav-main');
+            } else if (sectionId === 'mypage-section') {
+                updateNavActive('nav-mypage');
+                const tabHistory = document.getElementById('tab-history');
+                if(tabHistory) showTab('history'); 
+            }
+        }
+        
+        function updateNavActive(navId) {
+            const navElement = document.getElementById(navId);
+            if(navElement) {
+                navElement.classList.remove('text-gray-500');
+                navElement.classList.add('text-teal-500', 'font-semibold');
+            }
+        }
+        
+        function showTab(tab) {
+            const historyBtn = document.getElementById('tab-history');
+            const wishlistBtn = document.getElementById('tab-wishlist');
+            const historyContent = document.getElementById('content-history');
+            const wishlistContent = document.getElementById('content-wishlist');
+
+            if (historyBtn) {
+                historyBtn.classList.toggle('border-b-2', tab === 'history');
+                historyBtn.classList.toggle('border-teal-500', tab === 'history');
+                historyBtn.classList.toggle('text-teal-500', tab === 'history');
+                historyBtn.classList.toggle('text-gray-500', tab !== 'history');
+                historyBtn.classList.toggle('hover:text-teal-500', tab !== 'history');
+            }
+
+            if (wishlistBtn) {
+                wishlistBtn.classList.toggle('border-b-2', tab === 'wishlist');
+                wishlistBtn.classList.toggle('border-teal-500', tab === 'wishlist');
+                wishlistBtn.classList.toggle('text-teal-500', tab === 'wishlist');
+                wishlistBtn.classList.toggle('text-gray-500', tab !== 'wishlist');
+                wishlistBtn.classList.toggle('hover:text-teal-500', tab !== 'wishlist');
+            }
+
+            if (historyContent) historyContent.classList.toggle('hidden', tab !== 'history');
+            if (wishlistContent) wishlistContent.classList.toggle('hidden', tab !== 'wishlist');
+        }
+
+        // 초기 로드 시 메인 섹션을 활성화하고 이벤트 리스너 연결
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('main-section');
+            updateNavActive('nav-main');
+            renderHistory(); 
+            
+            const tabHistory = document.getElementById('tab-history');
+            if(tabHistory) tabHistory.addEventListener('click', () => showTab('history'));
+            
+            const tabWishlist = document.getElementById('tab-wishlist');
+            if(tabWishlist) tabWishlist.addEventListener('click', () => showTab('wishlist'));
+        });
+        
+    </script>
+
+</body>
+</html>

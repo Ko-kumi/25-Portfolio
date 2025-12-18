@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Space: 우주 테마 웹사이트</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        /* 폰트: 미래적이고 가독성 좋은 Inter 폰트 사용 */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            /* 배경: 깊은 우주를 상징하는 아주 어두운 남색/검정 */
+            background-color: #0d1117; /* GitHub Dark Mode 배경색과 유사 */
+            color: #e2e8f0; /* 밝은 회색 텍스트 (별빛처럼) */
+        }
+
+        /* 강조색 정의: Neon Blue (#38bdf8) 와 Neon Purple (#a855f7) */
+        .text-accent-blue { color: #38bdf8; } /* sky-400 */
+        .bg-accent-blue { background-color: #38bdf8; }
+        .hover\:bg-accent-blue-dark:hover { background-color: #0ea5e9; } /* sky-500 */
+        
+        /* 카드 및 요소 스타일 */
+        .space-card {
+            /* 어두운 배경에 띄워진 듯한 효과 */
+            background-color: #161b22; /* 배경보다 살짝 밝은 어두운 색 */
+            border: 1px solid #30363d; /* 미세한 경계선 */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5), 0 0 15px #38bdf840; /* 깊은 그림자 + 은은한 네온 빛 */
+            transition: all 0.3s ease;
+        }
+        .space-card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8; /* 호버 시 네온 블루로 테두리 강조 */
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7), 0 0 20px #38bdf880; 
+        }
+
+        /* 텍스트 네온 효과 (헤더나 중요한 문구에 적용) */
+        .neon-text {
+            text-shadow: 0 0 5px #38bdf8, 0 0 10px #38bdf8, 0 0 15px #38bdf8;
+        }
+        
+        /* 스크롤바 커스터마이징 (선택 사항: 미래적인 느낌 추가) */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #161b22;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #38bdf8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0ea5e9;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-[#161b22] sticky top-0 z-50 border-b border-[#30363d] shadow-2xl shadow-sky-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            
+            <a href="#" class="text-3xl font-extrabold tracking-wider neon-text text-accent-blue">
+                ASTRO.LAB
+            </a>
+
+            <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#mission" class="text-gray-300 hover:text-accent-blue transition duration-200">MISSION</a>
+                <a href="#portfolio" class="text-gray-300 hover:text-accent-blue transition duration-200">PROJECTS</a>
+                <a href="#research" class="text-gray-300 hover:text-accent-blue transition duration-200">RESEARCH</a>
+                <a href="#contact" class="text-gray-300 hover:text-accent-blue transition duration-200">COMM LINK</a>
+            </nav>
+
+            <div class="flex items-center space-x-4 text-xl">
+                <i class="fas fa-satellite-dish text-gray-400 hover:text-accent-blue cursor-pointer transition"></i>
+                <i class="fas fa-user-astronaut text-gray-400 hover:text-accent-blue cursor-pointer transition"></i>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+
+        <section id="landing-zone" class="text-center mb-32">
+            <h1 class="text-6xl md:text-8xl font-black mb-6 tracking-tight leading-tight">
+                <span class="text-gray-100">EXPLORE</span> <span class="neon-text text-accent-blue">THE UNKNOWN</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-10">
+                무한한 우주의 경계를 넘어, 새로운 지식과 디자인을 탐험하는 당신의 디지털 항해 기지입니다.
+            </p>
+            <a href="#portfolio" class="inline-flex items-center bg-accent-blue text-white font-bold py-3 px-10 rounded-full shadow-lg hover:bg-accent-blue-dark transition duration-300 text-lg shadow-sky-500/50">
+                <i class="fas fa-rocket mr-3"></i> 프로젝트 궤도 진입
+            </a>
+        </section>
+
+        <section id="mission" class="mb-32">
+            <h2 class="text-4xl font-extrabold mb-12 text-center text-accent-blue neon-text">
+                <i class="fas fa-compass mr-3"></i> MISSION BRIEFING
+            </h2>
+            <div class="grid md:grid-cols-3 gap-10">
+                
+                <div class="space-card p-8 rounded-xl text-center">
+                    <i class="fas fa-lightbulb text-4xl text-sky-400 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-100">아이디어 수집</h3>
+                    <p class="text-gray-400">우주의 먼지처럼 떠다니는 영감을 포착하여 프로젝트의 핵심 동력으로 변환합니다.</p>
+                </div>
+                
+                <div class="space-card p-8 rounded-xl text-center">
+                    <i class="fas fa-satellite text-4xl text-purple-400 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-100">정밀한 엔지니어링</h3>
+                    <p class="text-gray-400">데이터를 분석하고, 최적화된 코드로 복잡한 시스템을 정밀하게 구축합니다.</p>
+                </div>
+                
+                <div class="space-card p-8 rounded-xl text-center">
+                    <i class="fas fa-meteor text-4xl text-red-500 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-100">신속한 발사</h3>
+                    <p class="text-gray-400">철저한 검토 후, 완성된 결과물을 세상에 신속하고 안전하게 배포합니다.</p>
+                </div>
+                
+            </div>
+        </section>
+
+        <section id="portfolio" class="mb-32">
+            <h2 class="text-4xl font-extrabold mb-12 text-center text-accent-blue neon-text">
+                <i class="fas fa-telescope mr-3"></i> PROJECTS
+            </h2>
+            
+            <div class="space-card flex flex-col lg:flex-row rounded-2xl overflow-hidden p-6 lg:p-10 items-center">
+                
+                <div class="lg:w-1/2 mb-6 lg:mb-0 lg:mr-10">
+                    <img src="https://placehold.co/600x400/1e3a8a/e0f2f1?text=SPACE+STATION" alt="주요 프로젝트 이미지" class="rounded-xl w-full border border-sky-600/50 shadow-2xl shadow-sky-900"/>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <span class="text-sm font-semibold text-purple-400 tracking-widest mb-2 block uppercase">FEATURED DISCOVERY</span>
+                    <h3 class="text-4xl font-bold mb-4 text-gray-50">제 5 행성 탐사 시스템 'Orion'</h3>
+                    <p class="text-gray-400 mb-6 text-lg">
+                        최신 웹 기술 스택(React, Three.js)을 활용하여 구축한 3D 데이터 시각화 플랫폼입니다. 실시간 행성 데이터를 분석하고 사용자 친화적인 인터페이스를 제공하여 탐사 효율을 극대화합니다.
+                    </p>
+                    <a href="#" class="inline-flex items-center text-accent-blue hover:text-gray-100 font-semibold transition duration-300 border-b border-accent-blue pb-1">
+                        <i class="fas fa-chevron-right mr-2"></i> 시스템 대시보드 보기
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="text-center pt-16 border-t border-[#30363d]">
+            <h2 class="text-4xl font-extrabold mb-4 text-gray-100">COMM LINK OPEN</h2>
+            <p class="text-xl text-gray-400 mb-8">당신의 다음 우주 프로젝트에 대해 이야기해 봅시다.</p>
+            
+            <a href="mailto:your@email.com" class="inline-block bg-purple-600 text-white font-bold py-4 px-12 rounded-lg shadow-xl hover:bg-purple-700 transition duration-300 text-xl shadow-purple-500/50">
+                <i class="fas fa-envelope mr-3"></i> 시그널 전송하기
+            </a>
+
+            <div class="flex justify-center space-x-6 text-3xl mt-12 text-gray-500">
+                <a href="#" class="hover:text-accent-blue transition duration-200" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="#" class="hover:text-accent-blue transition duration-200" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="hover:text-accent-blue transition duration-200" title="Twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#10141b] py-6 mt-20 text-center text-sm text-gray-500 border-t border-sky-900/50">
+        <p>
+            <span class="text-green-500 mr-2"><i class="fas fa-circle text-xs"></i></span> System Status: Online 
+            &copy; 2025 Deep Space. All rights reserved.
+        </p>
+    </footer>
+
+</body>
+</html>

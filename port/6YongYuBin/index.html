@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="KO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>용유빈 개인용 포트폴리오입니다.</title>
+    <link rel="shortcut icon" href="images/icon.JPG" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"> 
+
+    <style>
+        /* CSS는 고객님의 원본 코드와 동일하게 유지됩니다. */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Noto Sans KR", sans-serif; }
+        ul { list-style: none; }
+        a { text-decoration: none; color: inherit; }
+        body { background: #f9f9f9; color: #333; } 
+        .wrap { width: 90%; max-width: 1280px; margin: auto; }
+        header { background: #fff; border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); }
+        .header-con { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; }
+        .header-con h1 { font-size: 1.4rem; font-weight: 700; color: #3F51B5; }
+        .header-con nav ul { display: flex; gap: 30px; }
+        .header-con nav a { font-weight: 500; color: #666; font-size: 0.9rem; transition: color 0.3s; }
+        .header-con nav a:hover { color: #4CAF50; font-weight: 700; }
+        .portfolio-section { padding: 50px 0; border-bottom: 1px solid #e0e0e0; }
+        #intro { min-height: 90vh; display: flex; align-items: center; justify-content: center; padding: 0; background: linear-gradient(135deg, #eef2f7 0%, #ffffff 100%); text-align: center; border-bottom: 5px solid #3F51B5; }
+        #intro .banner-content { padding: 50px 0; width: 90%; max-width: 1100px; }
+        #intro h3 { font-size: 3.5rem; color: #000000; margin-bottom: 10px; letter-spacing: 1px; font-weight: 700; }
+        #intro p { font-size: 1.3rem; color: #555; margin-bottom: 40px; font-weight: 300; }
+        .banner-image { max-width: 95%; height: auto; display: block; margin: 30px auto; border: 1px solid #ddd; border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); }
+        .project-meta { font-size: 1rem; margin-top: 40px; color: #666; }
+        .project-meta .fas { color: #4CAF50; margin-right: 8px; }
+        .section-title { display: none; } 
+        .content-group { margin: 30px auto; padding: 30px; background: #fff; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); border-radius: 8px; border-left: 3px solid #4CAF50; max-width: 1100px; display: flex; justify-content: space-between; align-items: center; text-align: left; }
+        .content-image { flex: 6; padding-right: 30px; text-align: center; }
+        .content-text { flex: 4; padding-left: 30px; border-left: 1px solid #eee; }
+        .content-text h3 { font-size: 2.2rem; color: #3F51B5; margin-bottom: 20px; font-weight: 700; }
+        .content-text p { font-size: 1.1rem; line-height: 1.8; color: #555; margin-bottom: 30px; max-width: none; margin: 0 0 30px 0; text-align: left; }
+        .content-text ul { margin-top: 20px; padding-left: 0; text-align: left; } 
+        .content-text ul li { margin-bottom: 10px; color: #555; display: block; font-size: 1rem; } 
+        .content-text ul li .fas { color: #4CAF50; margin-right: 8px; }
+        .content-group img { max-width: 100%; height: auto; display: block; margin: 0; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); }
+        .img-caption { font-size: 0.9rem; color: #888; text-align: center; margin-top: 10px; margin-bottom: 0; }
+        footer { background: #e0e0e0; color: #666; padding: 30px 0; text-align: center; font-size: 0.85rem; border-top: 1px solid #ccc; }
+        address { margin-top: 10px; font-style: normal; }
+        #intro .banner-image { max-width: 95%; margin: 30px auto; display: block; }
+
+        /* 팀 프로젝트 섹션 전용 스타일 (강조색 변경) */
+        #team-project .content-group { border-left: 3px solid #FFC107; } 
+        #team-project .content-text h3 { color: #FF9800; }
+        #team-project .content-text ul li .fas { color: #FF9800; }
+        a:hover{
+            color: #000000;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <div class="wrap">
+            <div class="header-con">
+                <h1><img src="images/YoNgYuBiN.png" alt="" width="150" style="padding-top: 10px;"></h1>
+                <nav>
+                    <ul>
+                        <li><a href="#intro">Home</a></li>
+                        <li><a href="#web">Personal Portfolio</a></li>
+                        <li><a href="#problem">Mockup</a></li>
+                        <li><a href="#solution">Banner</a></li>
+                        <li><a href="#team-project">Team Project</a></li> 
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        
+        <section class="portfolio-section" id="intro">
+            <div class="wrap banner-content">
+                <h3>Kickzone: UI/UX</h3>
+                <p style="padding: 30px 0;">
+안녕하십니까 <b>용유빈</b>입니다. <br> Figma와 Photoshop을 다루는 실무 역량을 <u><B><mark>단기간에 집중적</mark></B></u>으로 쌓았습니다.</p>
+                
+                <img class="banner-image" src="images/dyddbqls.jpg" alt="프로젝트 대표 화면 목업 (배너 1)">
+                
+                <p class="project-meta">
+                 </p>
+            </div>
+        </section>
+
+        <section class="portfolio-section" id="web">
+            <div class="wrap">
+                <div class="content-group">
+                    
+                    <div class="content-image">
+                        <img src="images/dyddbqlsdyd.JPG" alt="개인용 포트폴리오 이미지">
+                        <div class="img-caption">Figma를 활용한 디자인 시스템</div>
+                    </div>
+                    
+                    <div class="content-text">
+                        <h3></h3>
+                        <p>
+                            본 프로젝트는 개인용 포트폴리오 입니다
+                        </p>
+                        
+                        <h4></h4>
+                        <ul>
+                            <p>본 프로젝트는 기존 KREAM이라는 쇼핑몰의 UI/UX를 새롭게 개선했습니다 기존 KREAM은 이미지가 너무 많아 보기 불편한점이 있어 새롭게 개선한 개인 포트폴리오입니다.</p>
+                            <P><a href="https://www.figma.com/proto/S0LGdB0NKKBGmnOQmN1foo/Untitled?node-id=3-2&t=Pda96c0CAR84NgMq-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=3%3A2" target="_blank">Figma 프로토타입</P></a>
+                            <P><a href="index1.html" target="_blank">PC 웹 퍼블리싱(web publishing)</P></a>
+                            <P><a href="mobile.html" target="_blank">모바일 퍼블리싱(web publishing)</P></a>
+                            <i class="fas fa-tools"></i> **툴:** Figma html css js Photoshop
+
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="portfolio-section" id="problem">
+            <div class="wrap">
+                <div class="content-group">
+                    <div class="content-image">
+                        <img src="images/123.JPG" alt="기존 서비스 화면 및 문제점 강조 (목업 1)">
+                    </div>
+                    <div class="content-text">
+                        <h3>KickZone 모바일</h3>
+                        <p>KickZone 모바일 쇼핑 앱 화면 디자인 입니다.</p>
+                        <p>전반적으로 깔끔하고 현대적인 디자인을 통해 스니커즈나 운동화 등 신발 쇼핑에 특화된 앱의 컨셉을 나타냅니다.</p>
+                    </div>      
+                </div>
+              
+            </div>
+        </section>
+
+        <section class="portfolio-section" id="problem">
+            <div class="wrap">
+                <div class="content-group">
+                    <div class="content-image">
+                        <img src="images/1234.JPG" alt="기존 서비스 화면 및 문제점 강조 (목업 1)">
+                    </div>
+                    <div class="content-text">
+                        <h3>KickZone pc</h3>
+                        <p>KickZone pc 쇼핑 앱 화면 디자인 입니다.</p>
+                        <p>전반적으로 깔끔하고 넓은 화면 공간을 활용하여 더 많은 상품과 콘텐츠를 한눈에 보여줍니다.</p>
+                    </div>
+                </div>
+              
+            </div>
+        </section>
+
+                <section class="portfolio-section" id="solution">
+            <div class="wrap">
+                
+                <div class="content-group">
+                    <div class="content-image">
+                        <img src="images/banner01.jpg" alt="핵심 UI 개선 솔루션 목업 (목업 2)">
+                    </div>
+                    <div class="content-text">
+                        <h3>KickZone 배너1</h3>
+                        <p>Adidas 가을 색감과 낙엽 배경을 활용한 시즌 한정판 배너입니다.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="content-group">
+                    <div class="content-image">
+                        <img src="images/banner02.jpg" alt="몰입형 비주얼 배너 솔루션 목업 (배너 2)">
+                    </div>
+                    <div class="content-text">
+                        <h3>KickZone 배너2</h3>
+                        <p>Nike 상징적인 로고와 인기 모델을 강조한 브랜드 중심 이벤트 배너입니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        
+
+        <section class="portfolio-section" id="team-project">
+            <div class="wrap">
+                <div class="content-group">
+                    
+                    <div class="content-image">
+                        <img src="images/21.JPG" alt="팀 프로젝트 협업 과정 이미지">
+                        <div class="img-caption">Figma를 활용한 디자인 시스템</div>
+                    </div>
+                    
+                    <div class="content-text">
+                        <h3>TEAM PROJECT: <br>협업 및 기여도</h3>
+                        <p><u>Figma 프로토타입 팀프로젝트</u> <br>
+                            본 프로젝트는 5인 팀으로 진행되었습니다
+                        </p>
+                        
+                        <h4>나의 역할</h4>
+                        <ul>
+                            <li><i class="fas fa-handshake"></i>자료조사</li>
+                            <li><i class="fas fa-sitemap"></i>발표</li>
+                            <br><br>
+                            <p><a href="https://www.figma.com/proto/PzEQF3Wc8t1dz0PI9pv8ri/3%EC%A1%B0-FitMe-%EA%B9%80%ED%83%9C%ED%98%84-%EB%AC%B8%EC%A0%95%ED%9B%88-%EC%9D%B4%EC%97%B0%EC%84%9C-%EA%B9%80%EC%9D%80%EC%84%9C-%EC%9A%A9%EC%9C%A0%EB%B9%88-?node-id=84-65&starting-point-node-id=84%3A65" target="_blank">PC</p></a>
+                            <p><a href="https://www.figma.com/proto/PzEQF3Wc8t1dz0PI9pv8ri/3%EC%A1%B0-FitMe-%EA%B9%80%ED%83%9C%ED%98%84-%EB%AC%B8%EC%A0%95%ED%9B%88-%EC%9D%B4%EC%97%B0%EC%84%9C-%EA%B9%80%EC%9D%80%EC%84%9C-%EC%9A%A9%EC%9C%A0%EB%B9%88-?node-id=237-1017&p=f&t=aB6cpyugElCzqhly-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=237%3A1017&show-proto-sidebar=1" target="_blank">모바일</p></a>
+
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>       
+
+    </main>
+    
+    <footer>
+        <address>
+            © 2025 용유빈. All Rights Reserved. | 본 페이지는 상업적 목적이 아닌 개인 포트폴리오용으로 제작되었습니다.
+        </address>
+    </footer>
+    
+</body>
+</html>

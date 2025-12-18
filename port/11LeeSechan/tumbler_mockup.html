@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>텀블러 목업 디자인</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f1eb 0%, #faf8f3 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #006633;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .mockup-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+
+        .tumbler {
+            width: 200px;
+            height: 400px;
+            background: #f5f1eb;
+            border-radius: 100px 100px 20px 20px;
+            position: relative;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.15),
+                inset 0 0 0 3px rgba(0, 102, 51, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 30px 20px;
+        }
+
+        /* 텀블러 뚜껑 */
+        .tumbler::before {
+            content: '';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 30px;
+            background: #006633;
+            border-radius: 15px 15px 5px 5px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 텀블러 손잡이 */
+        .tumbler::after {
+            content: '';
+            position: absolute;
+            right: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 80px;
+            background: #006633;
+            border-radius: 0 15px 15px 0;
+            box-shadow: 4px 0 10px rgba(0, 0, 0, 0.15);
+        }
+
+        /* 상단 골드 라인 */
+        .gold-line-top {
+            width: 80%;
+            height: 3px;
+            background: #d4af37;
+            margin-top: 20px;
+        }
+
+        /* 하단 골드 라인 */
+        .gold-line-bottom {
+            width: 80%;
+            height: 3px;
+            background: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        /* 로고 영역 */
+        .logo-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* 원형 로고 */
+        .logo-circle {
+            width: 100px;
+            height: 100px;
+            background: #006633;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #d4af37;
+            box-shadow: 0 4px 15px rgba(0, 102, 51, 0.3);
+        }
+
+        .logo-circle .logo-text {
+            color: #ffffff;
+            font-size: 48px;
+            font-weight: 700;
+            font-family: 'Georgia', serif;
+        }
+
+        /* 브랜드명 */
+        .brand-name {
+            color: #006633;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        /* 색상 정보 패널 */
+        .color-info {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-top: 40px;
+        }
+
+        .color-info h2 {
+            color: #006633;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .color-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: #f5f1eb;
+            border-radius: 12px;
+        }
+
+        .color-swatch {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            flex-shrink: 0;
+        }
+
+        .color-details h3 {
+            color: #006633;
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .color-details p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .bg-cream { background: #f5f1eb; }
+        .bg-green { background: #006633; }
+        .bg-gold { background: #d4af37; }
+        .bg-white { background: #ffffff; }
+
+        /* 반응형 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .tumbler {
+                width: 150px;
+                height: 300px;
+            }
+
+            .logo-circle {
+                width: 80px;
+                height: 80px;
+            }
+
+            .logo-circle .logo-text {
+                font-size: 36px;
+            }
+
+            .brand-name {
+                font-size: 14px;
+            }
+
+            .color-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>텀블러 목업 디자인</h1>
+        
+        <div class="mockup-wrapper">
+            <div class="tumbler">
+                <div class="gold-line-top"></div>
+                <div class="logo-container">
+                    <div class="logo-circle">
+                        <span class="logo-text">S</span>
+                    </div>
+                    <div class="brand-name">STARBUCKS</div>
+                </div>
+                <div class="gold-line-bottom"></div>
+            </div>
+        </div>
+
+        <div class="color-info">
+            <h2>색상 팔레트</h2>
+            <div class="color-grid">
+                <div class="color-item">
+                    <div class="color-swatch bg-cream"></div>
+                    <div class="color-details">
+                        <h3>배경 (크림)</h3>
+                        <p>#f5f1eb</p>
+                    </div>
+                </div>
+                <div class="color-item">
+                    <div class="color-swatch bg-green"></div>
+                    <div class="color-details">
+                        <h3>메인 (그린)</h3>
+                        <p>#006633</p>
+                    </div>
+                </div>
+                <div class="color-item">
+                    <div class="color-swatch bg-gold"></div>
+                    <div class="color-details">
+                        <h3>포인트 (골드)</h3>
+                        <p>#d4af37</p>
+                    </div>
+                </div>
+                <div class="color-item">
+                    <div class="color-swatch bg-white"></div>
+                    <div class="color-details">
+                        <h3>로고 내부</h3>
+                        <p>#ffffff</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

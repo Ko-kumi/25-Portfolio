@@ -1,0 +1,47 @@
+@charset "UTF-8";
+
+/* 전역 스타일 */
+* {
+    cursor: crosshair;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Noto Sans KR', Arial, sans-serif !important;
+}
+
+.section {
+    clear: both;
+}
+
+/* 2번째 섹션일 때 버튼 파란색 스타일 */
+.section-blue .toggle i {
+    color: #64b5f6;
+}
+
+.section-blue #top {
+    background-color: #64b5f6;
+}
+
+.section-blue #top:hover {
+    background-color: #64b5f6;
+}
+
+/* 첫 페이지에서 올라가기 버튼 숨기기 */
+#top {
+    display: none;
+}
+
+/* 첫 페이지가 아닐 때만 보이기 */
+.show-top-button #top {
+    display: flex;
+}
+

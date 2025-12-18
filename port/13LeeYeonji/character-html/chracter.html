@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>비주얼 노벨 - 시로미</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <style>
+        @import url('https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css');
+        @font-face {
+        font-family: 'Binggre';
+        src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/Binggrae.woff') format('woff');
+        font-weight: normal;
+        font-display: swap;
+        }
+        
+        :root {
+            
+            --color-primary: #40bfff;         
+            --color-secondary: #FFFFFF;        
+            --color-text-dark: #333333;        
+            --color-background-light: #E0F7FF; 
+            --color-dot: #81D4FA;      
+            --color-text-border: #005a9e;
+            --cursor-default: url(images/shiromi_cursor.png) 8 8, auto;
+            --cursor-pointer: url(images/shiromi_cursor_pointer.png) 8 8, pointer;
+            
+        }
+        
+        #particle-canvas {
+            position: fixed; 
+            top: 0;
+            left: 0;
+            z-index: -1; 
+            pointer-events: none; 
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden; 
+            background-color: var(--color-background-light); 
+            font-size: 1.3rem;
+            font-family: 'Binggre';
+            
+            background-image: 
+                radial-gradient(circle at 10% 10%, var(--color-dot) 1px, transparent 0),
+                radial-gradient(circle at 30% 70%, var(--color-dot) 1px, transparent 0),
+                radial-gradient(circle at 50% 30%, var(--color-dot) 1px, transparent 0),
+                radial-gradient(circle at 70% 90%, var(--color-dot) 1px, transparent 0),
+                radial-gradient(circle at 90% 50%, var(--color-dot) 1px, transparent 0);
+            background-size: 20px 20px;
+
+            
+            cursor: var(--cursor-default);
+            transition: background-color 0.5s ease;
+        }
+
+        
+        .text-outline {
+            text-shadow: 1px 0 1px var(--color-text-border), -1px 0 1px var(--color-text-border), 0 1px 1px var(--color-text-border), 0 -1px 1px var(--color-text-border);
+        }
+
+        
+        button, .dialogue-icon, #ui-charcter-pic-panel button, #choice-box-wrapper button {
+            cursor: var(--cursor-pointer);
+        }
+
+        #vn-screen {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end; 
+            z-index: 1;
+        }
+
+        
+        #top-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50px; 
+            background-color: var(--color-primary);
+            z-index: 5;
+            transition: background-color 0.5s ease; 
+            
+            display: flex;
+            align-items: center;
+            
+            justify-content: space-between;
+            padding-left: 1.5rem;
+            
+            padding-right: 1.5rem;
+            font-family: 'GalmuriMono9', sans-serif;
+            font-weight: 700;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        #ui-hearts {
+            position: absolute; 
+            top: 76px; 
+            left: 20px;
+            display: flex;
+            gap: 0.4rem;
+            z-index: 5;
+            align-items: center;
+        }
+        .heart {
+            width: 2rem;
+            height: 2em;
+            color: var(--color-primary); 
+            stroke: var(--color-secondary); 
+            stroke-width: 1px;
+            transition: color 0.5s ease; 
+        }
+    
+
+
+        
+        #character-illustration {
+            max-height: calc(100vh - 50px); 
+            max-width: 100%; 
+            width: auto; 
+            height: auto;
+            object-fit: contain;
+            z-index: 1; 
+            position: absolute;
+            bottom: 0;
+            left: 20%;
+            transform: none;
+            
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out, left 0.3s ease-out;
+        }
+        #character-illustration-bg {
+            max-height: calc(100vh - 10px); 
+            max-width: 100%; 
+            width: auto; 
+            height: auto;
+            object-fit: contain;
+            z-index: 0; 
+            position: absolute;
+            left: 15%;
+            transform: none;
+            bottom: 0;
+            
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out, left 0.3s ease-out;
+        }
+        
+        #time-of-day-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent; 
+            z-index: 0; 
+            pointer-events: none; 
+            
+            transition: all 1s ease; 
+        }
+        
+        #weather-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2; 
+        }
+        
+
+
+        
+        .ui-panel {
+            position: absolute; 
+            background-color: transparent; 
+            border: 4px solid var(--color-primary); 
+            border-radius: 0.75rem; 
+            padding: 1.5rem; 
+            box-shadow: 6px 6px 0 0 var(--color-primary, #40bfff);
+            z-index: 10;
+            transition: border-color 0.5s ease, box-shadow 0.5s ease; 
+        }
+
+        .ui-inner-box {
+            background-color: var(--color-primary); 
+            border-radius: 0.25rem;
+            height: 1.5rem; 
+            margin-bottom: 1rem;
+            opacity: 0.8;
+            transition: background-color 0.5s ease; 
+        }
+
+        
+        #ui-info-panel {
+            top: 76px; 
+            right: 20px;
+            width: 250px; 
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.85); 
+            border-radius: 1rem; 
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            border: 4px solid var(--color-primary);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--color-text-dark);
+            font-family: 'GalmuriMono9', sans-serif; 
+            padding: 0.25rem 0;
+        }
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-item i {
+            color: var(--color-primary);
+            margin-right: 0.75rem;
+            font-size: 1.2rem;
+            transition: color 0.5s ease; 
+        }
+
+        
+        .info-buttons {
+            display: flex;
+            gap: 0.5rem;
+            padding-top: 0.5rem;
+        }
+        .info-buttons button {
+            flex: 1;
+            font-family: 'GalmuriMono9', sans-serif;
+            font-size: 0.9rem;
+            padding: 0.25rem;
+            border-radius: 0.5rem;
+            border: 2px solid var(--color-primary);
+            background-color: var(--color-secondary);
+            color: var(--color-primary);
+            font-weight: 600;
+            transition: all 0.2s;
+            cursor: var(--cursor-pointer);
+        }
+        .info-buttons button:hover {
+            background-color: var(--color-background-light);
+            box-shadow: 2px 2px 0 0 var(--color-dot);
+        }
+
+
+        
+        #ui-chat-panel {
+            top: 150px; 
+            left: 20px;
+            width: 320px; 
+            height: 380px; 
+            padding: 0; 
+            background-color: var(--color-secondary); 
+            border-radius: 1rem; 
+            overflow: hidden;
+            box-shadow: 6px 6px 0 0 var(--color-primary, #40bfff); 
+            border: 4px solid var(--color-primary);
+        }
+
+        #ui-chat-panel .chat-system {
+            width: 90%;
+            height: auto;
+            margin: auto;
+            background: var(--color-primary);
+            font-size: 0.8rem;
+            padding: 5px 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            color: #FFF;
+            text-align: center;
+            transition: background-color 0.5s ease; 
+        }
+
+        #chat-history-content {
+            padding: 1rem; 
+            height: calc(100% - 30px); 
+            overflow-y: auto; 
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--color-primary) var(--color-secondary);
+        }
+        #chat-history-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        #chat-history-content::-webkit-scrollbar-thumb {
+            background-color: var(--color-primary);
+            border-radius: 10px;
+        }
+        #chat-history-content::-webkit-scrollbar-track {
+            background-color: var(--color-secondary);
+        }
+
+        .chat-message {
+            padding: 0.5rem 0.8rem;
+            border-radius: 0.75rem; 
+            max-width: 80%; 
+            font-size: 0.9rem;
+            font-family: 'Binggre', sans-serif;
+            line-height: 1.3;
+            word-wrap: break-word; 
+        }
+        .chat-message.npc {
+            background-color: var(--color-primary);
+            color: var(--color-secondary);
+            align-self: flex-start; 
+            border-bottom-left-radius: 0.2rem; 
+            transition: background-color 0.5s ease; 
+        }
+        .chat-message.player {
+            background-color: #dbdbdb; 
+            color: var(--color-text-dark);
+            align-self: flex-end; 
+            border-bottom-right-radius: 0.2rem; 
+        }
+        #chat-header-bar {
+            width: 100%;
+            height: 30px;
+            background-color: var(--color-primary);
+            border-top-left-radius: 0.6rem; 
+            border-top-right-radius: 0.6rem;
+            position: sticky;
+            top: 0;
+            z-index: 2; 
+            transition: background-color 0.5s ease; 
+        }
+
+       
+        #ui-charcter-pic-panel {
+            bottom: 32%; 
+            right: 20px;
+            width: 400px; 
+            height: 230px; 
+            display: flex;
+            overflow: hidden;
+            padding: 0;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        #ui-charcter-pic-panel .box {
+            position: absolute;
+            width: 100%;
+            height: 30px;
+            background: var(--color-primary); 
+            transition: background-color 0.5s ease; 
+        }
+
+        #ui-charcter-pic-panel button {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 0.5rem;
+            background: transparent;
+            border: none;
+            border-right: 2px solid var(--color-primary); 
+            transition: background-color 0.2s, border-color 0.5s ease; 
+            padding-top: 50px;
+        }
+        
+        #ui-charcter-pic-panel button:last-child {
+            border-right: none; 
+        }
+        
+        #ui-charcter-pic-panel button:hover:nth-child(2) {
+            background-color: rgba(64, 191, 255, 0.1); 
+        }
+        #ui-charcter-pic-panel button:hover:nth-child(3) {
+            background-color: rgba(255, 195, 64, 0.1); 
+        }
+        #ui-charcter-pic-panel button:hover:nth-child(4) {
+            background-color: rgba(255, 64, 80, 0.1); 
+        }
+
+        #ui-charcter-pic-panel button img {
+            width: auto;
+            height: 150px;
+            object-fit: cover;
+            margin-bottom: 0.5rem;
+        }
+
+        #ui-charcter-pic-panel button p {
+            font-size: 0.9rem;
+            font-family: 'GalmuriMono9', sans-serif;
+            font-weight: 600;
+        }
+        
+        #ui-charcter-pic-panel button:nth-child(2){
+            color: #40bfff;
+        }
+
+        #ui-charcter-pic-panel button:nth-child(3){
+            color: #e8b200;
+        }
+        #ui-charcter-pic-panel button:nth-child(4){
+            color: #ff406d;
+        }
+
+
+        
+        #dialogue-full-wrapper {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            width: 75%;
+            padding: 3rem;
+            z-index: 20;
+            margin: auto; 
+            margin-bottom: 0.7rem;
+        }
+        
+        #dialogue-box {
+            background-color: rgba(64, 192, 255, 0.85); 
+            height: 180px;
+            color: var(--color-secondary);
+            border-radius: 3rem; 
+            padding: 2.5rem 2rem 1.5rem 2rem;
+            position: relative;
+            box-shadow: none; 
+            min-height: 6rem;
+            transition: background-color 0.5s ease; 
+        }
+        
+        #img-box{
+            width: 50%;
+            height: auto;
+            margin: auto;
+        }
+
+        #speaker-name-box {
+            position: absolute;
+            top: 0; 
+            left: 2rem; 
+            transform: translateY(-50%); 
+            background-color: var(--color-secondary);
+            color: var(--color-primary);
+            padding: 0.25rem 1.5rem;
+            border-radius: 1.8rem; 
+            font-weight: 700;
+            font-size: 1.6rem;
+            border: 4px solid var(--color-primary);
+            white-space: nowrap;
+            font-family: GalmuriMono9;
+            transition: border-color 0.5s ease, color 0.5s ease; 
+        }
+
+        .dialogue-text {
+            line-height: 1.4;
+        }
+        
+        .dialogue-icon {
+            position: absolute;
+            right: 1.5rem;
+            bottom: 1rem;
+            font-size: 1.5rem;
+            color: var(--color-secondary);
+            opacity: 0.8;
+            animation: butterfly 2s infinite alternate;
+        }
+        @keyframes butterfly{
+            0%{transform: translateY(0);}
+            100%{transform: translateY(-10px);}
+        }
+
+        
+        #choice-box-wrapper {
+            position: absolute;
+            bottom: 220px; 
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 21; 
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            width: 50%;
+            align-items: center;
+        }
+
+        #choice-box-wrapper button {
+            width: 100%;
+            max-width: 400px;
+            padding: 0.75rem 1rem;
+            background-color: var(--color-secondary);
+            color: var(--color-primary);
+            border: 3px solid var(--color-primary);
+            border-radius: 1.5rem;
+            font-family: 'Binggre';
+            font-size: 1.2rem;
+            font-weight: 600;
+            box-shadow: 4px 4px 0 0 var(--color-primary, #40bfff);
+            transition: all 0.2s ease;
+        }
+
+        #choice-box-wrapper button:hover {
+            background-color: #f0faff;
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 0 var(--color-primary, #40bfff);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+
+        
+        @media (max-width: 768px) {
+
+            
+            #dialogue-full-wrapper {
+                padding: 1rem;
+                width: 95%;
+            }
+            #dialogue-box {
+                padding: 1rem 1rem 0.5rem 1rem;
+                border-radius: 1rem;
+                height: auto; 
+                min-height: 150px;
+            }
+            .dialogue-text {
+                font-size: 1rem;
+            }
+            
+            #speaker-name-box {
+                top: 0; 
+                left: 50%;
+                transform: translateX(-50%) translateY(-50%); 
+                padding: 0.1rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            #choice-box-wrapper {
+                bottom: 180px; 
+                width: 80%;
+                cursor: var(--cursor-pointer);
+            }
+            #choice-box-wrapper button {
+                font-size: 1rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <canvas id="particle-canvas"></canvas>
+
+    <div id="top-banner">
+        <span id="character-title" class="text-outline">熾白美.exe</span>
+        
+        <a href="goods.html" class="font-galmuri text-lg text-white hover:text-[var(--color-dot)] transition-colors" title="굿즈 상점" target="_self">
+            <i class="fa-solid fa-store"></i>
+            <span class="hidden sm:inline ml-2">SHOP</span>
+        </a>
+    </div>
+
+    <div id="vn-screen">
+        
+        <div id="ui-hearts">
+            <i class="fa-solid fa-heart fa-xl heart"></i>
+            <i class="fa-solid fa-heart fa-xl heart"></i>
+            <i class="fa-solid fa-heart fa-xl heart"></i>
+            <i class="fa-solid fa-heart fa-xl heart"></i>
+            <i class="fa-solid fa-heart fa-xl heart"></i>
+        </div>
+
+
+            
+        <div id="img-box">
+            <img id="character-illustration" src="images/siromy.png" alt="시로미 캐릭터 일러스트" />
+            <img id="character-illustration-bg" src="images/siromy-bg.png" alt="시로미 캐릭터 일러스트 배경">
+        </div>
+
+        
+        <div id="time-of-day-overlay"></div>
+
+        
+        <div id="weather-overlay"></div>
+
+
+        
+        <div id="ui-info-panel" class="ui-panel">
+            <div class="info-item">
+                <i class="fa-solid fa-clock"></i>
+                <span>시간: 오후 3:30</span>
+            </div>
+            <div class="info-item">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>날짜: 9월 12일 (수)</span>
+            </div>
+            <div class="info-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>장소: 드림랜드 놀이공원</span>
+            </div>
+            
+            <div class="info-item info-buttons">
+                <button>Save</button>
+                <button>Load</button>
+            </div>
+        </div>
+        
+    
+        <div id="ui-chat-panel" class="ui-panel">
+            <div id="chat-header-bar"></div>
+            
+            <div id="chat-history-content">
+                
+            </div>
+        </div>
+
+        
+        <div id="ui-charcter-pic-panel" class="ui-panel">
+            <div class="box"></div>
+            <button onclick="selectCharacter('shiromi')">
+                <img src="images/siromy_dot.png" alt="">
+                <p>시로미</p>
+            </button>
+            <button onclick="selectCharacter('ivy')">
+                <img src="images/ivy_dot.png" alt="">
+                <p>아이비</p>
+            </button>
+            <button onclick="selectCharacter('rosie')">
+                <img src="images/rosie_dot.png" alt="">
+                <p>로지</p>
+            </button>
+        </div>
+
+        
+        <div id="choice-box-wrapper" class="hidden">
+            <button id="choice-btn-0" onclick="makeChoice(0)"></button>
+            <button id="choice-btn-1" onclick="makeChoice(1)"></button>
+        </div>
+
+
+        
+         <div id="dialogue-full-wrapper">
+            <div id="dialogue-box">
+                <div id="speaker-name-box">
+                    <span id="speaker-name">熾白美</span> 
+                </div>
+                
+                <p class="dialogue-text text-outline" id="dialogue-text-content">
+                    저것 좀 봐요! 엄청 큰 놀이기구! 와아아, 대단하다! 저 이런 곳은 처음 와 봐요! 뭘 탈까요? 롤러코스터? 바이킹? 회전목마? 좋아하시는 것부터 타요!
+                </p>
+                
+                <span class="dialogue-icon" id="next-dialogue-btn" title="Next Line"> 
+                    <img src="images/butterfly.png" alt="">
+                </span> 
+            </div>
+        </div>
+        
+    </div>
+    
+    <script type="text/javascript">
+    // <![CDATA[
+    
+    let activeCharacterId = 'shiromi';
+    let currentDialogueIndex = 0;
+    let dialogueState = 'speaking'; 
+    
+
+    // ▼▼▼ 사용자 수정 영역: 캐릭터 데이터 ▼▼▼
+    const characters = {
+        'shiromi': {
+            name: '熾白美',
+            align: 'left', 
+            mainIllustration: 'images/siromy.png', 
+            bgIllustration: 'images/siromy-bg.png', 
+            primaryColor: '#40bfff', 
+            subColorLight: '#E0F7FF',
+            subColorDot: '#81D4FA',
+            textBorderColor: '#005a9e', 
+            cursorDefault: 'images/shiromi_cursor.png', 
+            cursorPointer: 'images/shiromi_cursor_pointer.png', 
+            dialogueIcon: 'images/butterfly.png', 
+            dialogues: [ 
+                { text: '저것 좀 봐요! 엄청 큰 놀이기구! 와아아, 대단하다! 저 이런 곳은 처음 와 봐요! 뭘 탈까요? 롤러코스터? 바이킹? 회전목마? 좋아하시는 것부터 타요!' },
+                { text: '헉, 이거 완전 귀엽네요! 저 이거 사면 안 될까요? 제발... 낭비인 건 알지만, 그래도 가지고 싶어서... 네? 기념이니 하나 정도는 좋잖아요!' },
+                { 
+                    question: '바이킹까지 너무 머네요... 가까이 있는 것부터 탈까요? 뭐부터 타고 싶으세요?',
+                    choices: [
+                        { text: '귀신의 집으로 가요!', response: '앗, 귀, 귀신의 집이요? 저 무서운 건 조금... 그게, 그러니까, 앗. 저기...! 그, 그거 말고 다른 거 타요! 덜 무서운 거! ' },
+                        { text: '롤러코스터로 가요!', response: '좋아요! 늦게 오는 사람이 간식 사주기~' }
+                    ]
+                }
+            ],
+            chatHistory: `
+                <div class="chat-system text-outline">
+                    <i class="fa-solid fa-cloud" style="margin-right: 0.5rem;"></i>
+                    시로미와 대화를 시작합니다.
+                </div>
+                <div class="chat-message npc text-outline">어디예요? 기다리고 있어요!</div>
+                <div class="chat-message player">금방 갈게요.</div>
+                <div class="chat-message npc text-outline">천천히 오세요. 오다가 넘어지면 큰일이나까요!🥰</div>
+                <div class="chat-message player">어디 쯤 계세요?</div>
+                <div class="chat-message npc text-outline">지금 매표소 앞이에요.</div>
+                <div class="chat-message player">손 좀 흔들어 볼래요? 사람이 많아서 안 보여요.</div>
+                <div class="chat-message npc text-outline">보이세요?</div>
+                <div class="chat-message player">아, 보여요!</div>
+                <div class="chat-message npc text-outline">빨리 오세요!!</div>
+                <div class="chat-message npc text-outline">뛰지는 마시고요😣</div>
+            `
+        },
+        'ivy': {
+            name: 'Ivy', 
+            align: 'center', 
+            mainIllustration: 'images/ivy.png', 
+            bgIllustration: 'images/ivy-bg.png',
+            primaryColor: '#ff9b21',
+            subColorLight: '#FFFBEB',
+            subColorDot: '#FFD66B',
+            textBorderColor: '#a67c00',
+            cursorDefault: 'images/ivy_cursor.png',
+            cursorPointer: 'images/ivy_cursor_pointer.png',
+            dialogueIcon: 'images/ivy_icon.png', 
+            dialogues: [ 
+                { text: '에헤헤, 이거 봐~ 고양이 머리띠. 귀엽지. 기왕이니까 너도 머리띠 하나 쓸래?' },
+                { text: '난 무서운 것보다는 회전목마 같은 게 좋아. ... 하디만 이런 데까지 와서 무섭다고 아무것도 안 타는 건 좀 그렇겠지? 덜 무서운 거 하나 정도는 타자. 뭐가 좋을까?' },
+                { 
+                    question: '이따가 퍼레이드도 있다는데, 미리 자리를 잡아두는 게 좋지 않을까?',
+                    choices: [
+                        { text: '좋아! 명당 자리로 찾아보자.', response: '그럼 중앙으로 갈까? 거기가 제일 잘 보일 것 같은데.' },
+                        { text: '그냥 사람 없는 곳에서 보자.', response: '응? 왜? ... 그래, 네가 그렇다면야. 어디가 좋을 것 같아?' }
+                    ]
+                }
+            ],
+            chatHistory: `
+                <div class="chat-system text-outline">
+                    <i class="fa-solid fa-cloud" style="margin-right: 0.5rem;"></i>
+                    아이비와 대화를 시작합니다.
+                </div>
+                <div class="chat-message npc text-outline">어디야?</div>
+                <div class="chat-message npc text-outline">기다리구 있어.</div>
+                <div class="chat-message player">거의 다 왔어!</div>
+                <div class="chat-message player">지금 입구 바로 앞이야.</div>
+                <div class="chat-message npc text-outline">앗, 보이네!.</div>
+                <div class="chat-message player ">저기 하얀 가방 맨 게 아이비지?</div>
+                <div class="chat-message npc text-outline">응! 빨리 와!</div>
+                <div class="chat-message npc text-outline">근데 손에 들고 있는 건 뭐야?</div>
+                <div class="chat-message player">ㅎㅎ</div>
+                <div class="chat-message npc text-outline">세상에. 대체 카메라는 왜 들고 온 거야?</div>
+            `
+        },
+        'rosie': {
+            name: 'Rosie', 
+            align: 'center', 
+            mainIllustration: 'images/rosie.png',
+            bgIllustration: 'images/rosie-bg.png', 
+            primaryColor: '#ff406d',
+            subColorLight: '#FFF5F7',
+            subColorDot: '#FFA8B8',
+            textBorderColor: '#a30026',
+            cursorDefault: 'images/rosie_cursor.png',
+            cursorPointer: 'images/rosie_cursor_pointer.png',
+            dialogueIcon: 'images/rosie_icon.png', 
+            dialogues: [ 
+                { text: '빨리 안 오면 놓고 간다? 얼른 얼른 뛰란 말이야~ 나를 혼자 두면 안 되지!' },
+                { text: '너도 머리띠 쓸래? 자, 이것 봐~ 귀엽지 귀엽지~' },
+                { 
+                    question: '귀신의 집 재미있었다~ ... 무서워? 음~ 내 생각에는 별로 안 무서웠던 것 같은데. 한 번 더 가면 안 돼?',
+                    choices: [
+                        { text: '좋아요!', response: '좋아 좋아, 얼른 가자! 신난다!' },
+                        { text: '무서우니까 다른 거 타요...', response: '에이, 김 빠지게... 됐어. 그럼 바이킹이라도 타러 갈까?' }
+                    ]
+                }
+            ],
+            chatHistory: `
+                <div class="chat-system text-outline">
+                    <i class="fa-solid fa-cloud" style="margin-right: 0.5rem;"></i>
+                    로지와 대화를 시작합니다.
+                </div>
+                <div class="chat-message npc text-outline">기다리게 하면 어떡해!!</div>
+                <div class="chat-message npc text-outline">빨리 뛰어와😕</div>
+                <div class="chat-message npc text-outline">빨리 빨리 빨리</div>
+                <div class="chat-message player">ㅠㅠ 지금 가고 있어!!</div>
+                <div class="chat-message npc text-outline">어딘데?</div>
+                <div class="chat-message player">지금 지하철 내렸어!</div>
+                <div class="chat-message npc text-outline">한참 멀었잖아!!</div>
+                <div class="chat-message npc text-outline">다음부터는 일찍 나와ㅡㅡ</div>
+                <div class="chat-message player">응...ㅠㅠ</div>
+                <div class="chat-message npc text-outline">늦게 왔으니까 간식도 하나 사줘🥰</div>
+            `
+        }
+    };
+    // ▲▲▲ 사용자 수정 영역: 캐릭터 데이터 ▲▲▲
+
+
+    function selectCharacter(charId) {
+        const charData = characters[charId];
+        if (!charData) return;
+
+        activeCharacterId = charId;
+        currentDialogueIndex = 0; 
+        dialogueState = 'speaking';
+
+        const mainImg = document.getElementById('character-illustration');
+        const bgImg = document.getElementById('character-illustration-bg');
+        
+        const currentTransform = window.getComputedStyle(mainImg).transform;
+        const currentBgTransform = window.getComputedStyle(bgImg).transform;
+
+        mainImg.style.transition = 'opacity 0.2s ease-in, transform 0.2s ease-in';
+        bgImg.style.transition = 'opacity 0.2s ease-in, transform 0.2s ease-in';
+        mainImg.style.opacity = 0;
+        mainImg.style.transform = currentTransform === 'none' ? 'translateX(-100px)' : `${currentTransform} translateX(-100px)`;
+        bgImg.style.opacity = 0;
+        bgImg.style.transform = currentBgTransform === 'none' ? 'translateX(-100px)' : `${currentBgTransform} translateX(-100px)`;
+        
+        setTimeout(() => {
+            mainImg.style.transition = 'none'; 
+            bgImg.style.transition = 'none';
+
+            mainImg.src = charData.mainIllustration;
+            mainImg.alt = charData.name + ' 캐릭터 일러스트';
+            bgImg.src = charData.bgIllustration; 
+            bgImg.alt = charData.name + ' 캐릭터 배경';
+
+            const finalTransform = charData.align === 'center' ? 'translateX(-50%)' : 'none';
+            const finalLeft = charData.align === 'center' ? '50%' : '20%';
+            const finalBgLeft = charData.align === 'center' ? '50%' : '15%';
+
+            const startTransform = charData.align === 'center' ? 'translateX(calc(-50% + 100px))' : 'translateX(100px)';
+            
+            mainImg.style.left = finalLeft;
+            mainImg.style.transform = startTransform;
+            bgImg.style.left = finalBgLeft;
+            bgImg.style.transform = startTransform;
+
+            setTimeout(() => {
+                mainImg.style.transition = 'opacity 0.3s ease-out, transform 0.3s ease-out, left 0.3s ease-out';
+                bgImg.style.transition = 'opacity 0.3s ease-out, transform 0.3s ease-out, left 0.3s ease-out';
+                
+                mainImg.style.opacity = 1;
+                mainImg.style.transform = finalTransform;
+                bgImg.style.opacity = 1;
+                bgImg.style.transform = finalTransform;
+            }, 20); 
+
+        }, 200); 
+
+        const nameBox = document.getElementById('speaker-name-box');
+        const nameSpan = document.getElementById('speaker-name'); 
+        nameSpan.textContent = charData.name;
+        
+        document.getElementById('dialogue-text-content').textContent = charData.dialogues[0].text;
+
+        const dialogueBox = document.getElementById('dialogue-box');
+        dialogueBox.style.backgroundColor = charData.primaryColor + 'E0'; 
+
+        document.querySelector('#next-dialogue-btn img').src = charData.dialogueIcon;
+
+        document.getElementById('chat-history-content').innerHTML = charData.chatHistory;
+
+        const rootStyle = document.documentElement.style;
+        rootStyle.setProperty('--color-primary', charData.primaryColor);
+        rootStyle.setProperty('--color-background-light', charData.subColorLight);
+        rootStyle.setProperty('--color-dot', charData.subColorDot);
+        rootStyle.setProperty('--color-text-border', charData.textBorderColor);
+        rootStyle.setProperty('--cursor-default', `url(${charData.cursorDefault}) 8 8, auto`);
+        rootStyle.setProperty('--cursor-pointer', `url(${charData.cursorPointer}) 8 8, pointer`);
+
+        document.getElementById('character-title').textContent = charData.name + '.exe';
+
+        document.getElementById('choice-box-wrapper').classList.add('hidden');
+        document.getElementById('next-dialogue-btn').classList.remove('hidden');
+
+        colour = charData.primaryColor;
+    }
+
+    function advanceDialogue() {
+        if (dialogueState === 'choosing') return; 
+
+        const charData = characters[activeCharacterId];
+        
+        if (dialogueState === 'response') {
+            currentDialogueIndex = 0;
+            dialogueState = 'speaking';
+        } else {
+            currentDialogueIndex = (currentDialogueIndex + 1) % charData.dialogues.length;
+        }
+
+        const dialogueItem = charData.dialogues[currentDialogueIndex];
+
+        if (dialogueItem.text) {
+            document.getElementById('dialogue-text-content').textContent = dialogueItem.text;
+            dialogueState = 'speaking';
+        } else if (dialogueItem.question) {
+            document.getElementById('dialogue-text-content').textContent = dialogueItem.question;
+            dialogueState = 'choosing';
+
+            document.getElementById('choice-btn-0').textContent = dialogueItem.choices[0].text;
+            document.getElementById('choice-btn-1').textContent = dialogueItem.choices[1].text;
+
+            document.getElementById('choice-box-wrapper').classList.remove('hidden');
+            document.getElementById('next-dialogue-btn').classList.add('hidden');
+        }
+    }
+
+    function makeChoice(choiceIndex) {
+        if (dialogueState !== 'choosing') return;
+
+        const charData = characters[activeCharacterId];
+        const dialogueItem = charData.dialogues[currentDialogueIndex];
+        const chosenResponse = dialogueItem.choices[choiceIndex].response;
+
+        document.getElementById('dialogue-text-content').textContent = chosenResponse;
+        
+        dialogueState = 'response';
+
+        document.getElementById('choice-box-wrapper').classList.add('hidden');
+        document.getElementById('next-dialogue-btn').classList.remove('hidden');
+    }
+
+
+    let colour="#40bfff"; 
+    var sparkles=50;
+    
+    var x=ox=400;
+    var y=oy=300;
+    var swide=800;
+    var shigh=600;
+    var sleft=sdown=0;
+    var tiny=new Array();
+    var star=new Array();
+    var starv=new Array();
+    var starx=new Array();
+    var stary=new Array();
+    var tinyx=new Array();
+    var tinyy=new Array();
+    var tinyv=new Array();
+
+    window.onload=function() { if (document.getElementById) {
+        var i, rats, rlef, rdow;
+        for (var i=0; i<sparkles; i++) {
+            var rats=createDiv(3, 3);
+            rats.style.visibility="hidden";
+            rats.style.zIndex="999";
+            document.body.appendChild(tiny[i]=rats);
+            starv[i]=0;
+            tinyv[i]=0;
+            var rats=createDiv(5, 5);
+            rats.style.backgroundColor="transparent";
+            rats.style.visibility="hidden";
+            rats.style.zIndex="999";
+            var rlef=createDiv(1, 5);
+            var rdow=createDiv(5, 1);
+            rats.appendChild(rlef);
+            rats.appendChild(rdow);
+            rlef.style.top="2px";
+            rlef.style.left="0px";
+            rdow.style.top="0px";
+            rdow.style.left="2px";
+            document.body.appendChild(star[i]=rats);
+        }
+        set_width();
+        sparkle();
+
+        document.getElementById('next-dialogue-btn').addEventListener('click', advanceDialogue);
+        
+        // ▼▼▼ 사용자 수정 영역: 앱 초기화 ▼▼▼
+        selectCharacter('shiromi');
+        // ▲▲▲ 사용자 수정 영역: 앱 초기화 ▲▲▲
+    }}
+
+    function sparkle() {
+        var c;
+        if (Math.abs(x-ox)>1 || Math.abs(y-oy)>1) {
+            ox=x;
+            oy=y;
+            for (c=0; c<sparkles; c++) if (!starv[c]) {
+                star[c].style.left=(starx[c]=x)+"px";
+                star[c].style.top=(stary[c]=y+1)+"px";
+                star[c].style.clip="rect(0px, 5px, 5px, 0px)";
+                star[c].childNodes[0].style.backgroundColor=star[c].childNodes[1].style.backgroundColor=(colour=="random")?newColour():colour;
+                star[c].style.visibility="visible";
+                starv[c]=50;
+                break;
+            }
+        }
+        for (c=0; c<sparkles; c++) {
+            if (starv[c]) update_star(c);
+            if (tinyv[c]) update_tiny(c);
+        }
+        setTimeout("sparkle()", 40);
+    }
+
+    function update_star(i) {
+        if (--starv[i]==25) star[i].style.clip="rect(1px, 4px, 4px, 1px)";
+        if (starv[i]) {
+            stary[i]+=1+Math.random()*3;
+            starx[i]+=(i%5-2)/5;
+            if (stary[i]<shigh+sdown) {
+                star[i].style.top=stary[i]+"px";
+                star[i].style.left=starx[i]+"px";
+            }
+            else {
+                star[i].style.visibility="hidden";
+                starv[i]=0;
+                return;
+            }
+        }
+        else {
+            tinyv[i]=50;
+            tiny[i].style.top=(tinyy[i]=stary[i])+"px";
+            tiny[i].style.left=(tinyx[i]=starx[i])+"px";
+            tiny[i].style.width="2px";
+            tiny[i].style.height="2px";
+            tiny[i].style.backgroundColor=star[i].childNodes[0].style.backgroundColor;
+            star[i].style.visibility="hidden";
+            tiny[i].style.visibility="visible"
+        }
+    }
+
+    function update_tiny(i) {
+        if (--tinyv[i]==25) {
+            tiny[i].style.width="1px";
+            tiny[i].style.height="1px";
+        }
+        if (tinyv[i]) {
+            tinyy[i]+=1+Math.random()*3;
+            tinyx[i]+=(i%5-2)/5;
+            if (tinyy[i]<shigh+sdown) {
+                tiny[i].style.top=tinyy[i]+"px";
+                tiny[i].style.left=tinyx[i]+"px";
+            }
+            else {
+                tiny[i].style.visibility="hidden";
+                tinyv[i]=0;
+                return;
+            }
+        }
+        else tiny[i].style.visibility="hidden";
+    }
+
+    document.onmousemove=mouse;
+    function mouse(e) {
+        if (e) {
+            y=e.pageY;
+            x=e.pageX;
+        }
+        else {
+            set_scroll();
+            y=event.y+sdown;
+            x=event.x+sleft;
+        }
+    }
+
+    window.onscroll=set_scroll;
+    function set_scroll() {
+        if (typeof(self.pageYOffset)=='number') {
+            sdown=self.pageYOffset;
+            sleft=self.pageXOffset;
+        }
+        else if (document.body && (document.body.scrollTop || document.body.scrollLeft)) {
+            sdown=document.body.scrollTop;
+            sleft=document.body.scrollLeft;
+        }
+        else if (document.documentElement && (document.documentElement.scrollTop || document.documentElement.scrollLeft)) {
+            sleft=document.documentElement.scrollLeft;
+            sdown=document.documentElement.scrollTop;
+        }
+        else {
+            sdown=0;
+            sleft=0;
+        }
+    }
+
+    window.onresize=set_width;
+    function set_width() {
+        var sw_min=999999;
+        var sh_min=999999;
+        if (document.documentElement && document.documentElement.clientWidth) {
+            if (document.documentElement.clientWidth>0) sw_min=document.documentElement.clientWidth;
+            if (document.documentElement.clientHeight>0) sh_min=document.documentElement.clientHeight;
+        }
+        if (typeof(self.innerWidth)=='number' && self.innerWidth) {
+            if (self.innerWidth>0 && self.innerWidth<sw_min) sw_min=self.innerWidth;
+            if (self.innerHeight>0 && self.innerHeight<sh_min) sh_min=self.innerHeight;
+        }
+        if (document.body.clientWidth) {
+            if (document.body.clientWidth>0 && document.body.clientWidth<sw_min) sw_min=document.body.clientWidth;
+            if (document.body.clientHeight>0 && document.body.clientHeight<sh_min) sh_min=document.body.clientHeight;
+        }
+        if (sw_min==999999 || sh_min==999999) {
+            sw_min=800;
+            sh_min=600;
+        }
+        swide=sw_min;
+        shigh=sh_min;
+    }
+
+    function createDiv(height, width) {
+        var div=document.createElement("div");
+        div.style.position="absolute";
+        div.style.height=height+"px";
+        div.style.width=width+"px";
+        div.style.overflow="hidden";
+        return (div);
+    }
+
+    function newColour() {
+        var c=new Array();
+        c[0]=255;
+        c[1]=Math.floor(Math.random()*256);
+        c[2]=Math.floor(Math.random()*(256-c[1]/2));
+        c.sort(function(){return (0.5 - Math.random());});
+        return ("rgb("+c[0]+", "+c[1]+", "+c[2]+")");
+    }
+    // ]]>
+    </script>
+    </body>
+</html>

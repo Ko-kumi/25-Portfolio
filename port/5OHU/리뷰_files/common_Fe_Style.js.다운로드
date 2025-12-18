@@ -1,0 +1,127 @@
+/* 공통사용 이벤트 */
+function mxHeightChng(){
+  /* 제일 긴 콘텐츠 길이에 높이 맞추기 */
+       var max_h=0;
+       $(".mxHeightChng tr").each(function(){
+        var h = parseInt($(this).css("height"));
+        if(max_h<h){ max_h = h; }
+             $(this).find('th').css({height:max_h});
+             $(this).find('td').css({height:max_h});
+       });
+}
+//테이블 관련 이벤트  tbViw
+function tableBx(){
+  $(".tbViw").each(function(){
+  var tbViw = $(this);
+  if (window.innerWidth <= 900 ) {
+      var iMaxCss = Math.max.apply(null, tbViw.find("tr[class*='trtr']").map(function(){
+         var strClass = $(this).prop("class");
+         var iStart = strClass.lastIndexOf("trtr")+4;
+         return strClass.substring(iStart,iStart+1);
+      }).get());
+      for(var i=1; i<=iMaxCss ; i++){
+         var objThis = tbViw.find("tr[class*='trtr"+i+"']");
+         for(var j=1; j<=5; j++){
+             var iMaxH = Math.max.apply(null, objThis.find("th[class*='whtd"+j+"'],td[class*='whtd"+j+"']").map(function(){
+                return $(this).height();
+             }).get());
+             objThis.find("th[class*='whtd"+j+"'],td[class*='whtd"+j+"']").each(function(){
+                 $(this).attr("height",iMaxH+10);
+             });
+         }
+      }
+   }else if (window.innerWidth > 900 ){
+     var remove = tbViw.find("[class^='whtd']");
+     remove.removeAttr('height');
+  }
+  });
+}
+
+
+//임시 체크박스 - 일룸 이전 작업에서 체크박스 이미지 라벨이 안먹히도록 설정을 해놓은거같습니다.
+function chckBtn(){ // 임시 체크박스  떄문에 임시로 쿼리로 작동하게 해둡니다.
+       $('.chckBtn').click(function() {
+               $(this).toggleClass('on');
+       });
+}
+
+//임시 최근본 상품 이벤트
+function historyWidgetOpen(){
+  $('#historyWidgetOpenArea').click(function() {
+       var im = $(this).parents('.recentPrdctBx');
+       if($('#historyWidgetOpen').is(':visible')){
+           var imhgt = $('#historyWidgetOpen').height();
+           $('.chtbtKakao').css('margin-bottom',imhgt+'px');
+           $('.chtbtTokTok').css('margin-bottom',imhgt+'px');
+       }else{
+       $('.chtbtKakao').css('margin-bottom','0px');
+       $('.chtbtTokTok').css('margin-bottom','0px');
+       }
+  });
+}
+
+function slctBox(){ // 셀렉트박스
+       $('.slctCntns').click(function() {
+           var $this = $(this);
+           var slctLst =$this.parents('.slctLst');
+           var slctBox =slctLst.parents('.slctBox');
+           var slctBtn =slctBox.find('.slctBtn');
+            if(slctLst.is(':visible')){
+                slctBtn.prop('checked',false);
+            }else{
+
+            }
+       });
+}
+function includeHtml(){//간단 html 인클루드
+    var includeArea = $('[data-bind-part]'); // data- 속성명은 임의지정 가능
+    var self, url;
+    $.each(includeArea, function(){
+        self=$(this);
+        url=self.data("bind-part");
+        self.load(url, function(){
+            self.find('>').unwrap();
+        });
+    });
+    pgBind();//바인드
+}
+function pgBindremove(){//바인드삭제
+    $('.privacyBind').children().remove();
+}
+function pgBind(){//바인드
+}
+
+//개인정보처리방침 이전버전
+var prvcy20190901con = '<img src="https://www.iloom.com/upload/contents/20191113/S1200_a09aaf86-33af-4621-9cb6-21268d4d93f9.jpg" class="mrgnMtop60px" alt="2019년09월01일 개인정보처리방침"/>';
+var prvcy20190901conMb = '<img src="https://www.iloom.com/upload/contents/20191113/S960_c69dece8-11f7-4511-b59f-aedd19013dbe.jpg" alt="2019년09월01일 개인정보처리방침"/>';
+function prvcyChng(){//바인드삭제
+var chngBox = $('.chngBox');
+var chngBoxIng = $('.chngBoxIng');
+    if($('.prvcyChngBx').length > 0){
+      var pc = $('.prvcyChng');
+      var pcIng = $('.prvcyChngIng');
+      var pvcAgo = $('.personalInfrmtnAgo');
+      var pc1 = $('.pvcCh1');
+      pc.click(function() {
+          chngBox.removeClass('dsplNon');
+          chngBoxIng.addClass('dsplNon');
+      });
+      pcIng.click(function() {
+          chngBoxIng.removeClass('dsplNon');
+          chngBox.addClass('dsplNon');
+          pvcAgo.empty();
+      });
+      pc1.click(function() {
+         if (window.innerWidth > 600 ){
+          pvcAgo.append(prvcy20190901con);
+        }else{
+          pvcAgo.append(prvcy20190901conMb);
+
+        }
+      });
+    }
+}
+
+$(document).ready(function() {
+  slctBox();
+});

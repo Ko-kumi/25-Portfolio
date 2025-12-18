@@ -1,0 +1,431 @@
+@charset "UTF-8";
+        /* 전체 본문 */
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+}
+
+/* 제목 */
+h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600; /* 제목만 굵기 강조 */
+}
+
+/* 버튼 */
+button, .btn {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500; /* 버튼은 조금 둥글게 느낌 */
+}
+
+        *{margin: 0;padding: 0;}
+        ul{list-style: none;}
+        a{text-decoration: none;
+            color: #333;}
+
+      
+        body{
+            /*서채*/
+            font-size: 0.8rem;
+            color: #333;
+            font-style: normal;/*확인*/
+            font-weight: normal;/*확인*/
+            line-height: 19px;/*확인*/
+        }    
+        
+        img{
+           /* display: block;0값 제외*/
+            border: 0;/*블럭레벨로 변경
+           /* font-size: 0;이미지만 있을때 글씨있으면X*/
+        }
+
+        header,section,footer{
+            width: 100%;
+        }
+        /*header*/
+
+        header{
+            height: 90px;
+            background: #FFF8E1;
+            border-top: 10px solid #FFB74D;
+            position: relative;
+        }
+
+        header> .logo{
+            position: absolute;
+            top:0px;/*임의의 값 지정 가능 > 확인*/
+ /*header height 90px-(font-size 40px + border 10px)*/
+            left:100px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 2.5rem;/*40px*/
+            
+        }
+    header img{height: 90px;}
+
+        header >.nav{
+            width: inherit;/*100%;*/
+            height: inherit;/*90px*/
+
+        }
+        header >.nav ul{
+            width: inherit;
+            height: inherit;
+            overflow: hidden;
+        }
+
+        header >.nav ul li{
+            float: right;
+            width: 10%;/*임의 가변*/
+            height: inherit;
+            text-align: center;
+            line-height: 90px;
+        }
+
+        header >.nav ul li a{
+            display: block;
+            width: 100%;
+            height: 90px;
+            color: #6D4C41;
+            text-transform: capitalize;/*첫 글자 대문자*/
+            
+            
+        }
+        
+
+        header >.nav ul li a.home{
+                background:#FFCC80;
+        }
+
+
+        header >.nav ul li a:hover:not(.home){
+                                        /*부정선택자. home 만 제외함*/
+            background:#FFCC80; ;
+            color: #FFF3E0;
+        }
+
+        
+/*section*/
+      
+
+
+        section .container{
+            width: 80%;
+            margin: auto;
+            /*background: #000; 영역확인*/
+        }
+
+        .block{
+            height: 50px;
+            
+        }
+
+        .main-banner{
+           /* background: url(imuges/cofe.jpg);
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;*/
+            width: 100%;
+            height: 450px;
+            position: relative;
+            
+        }
+
+
+        .main-banner div{
+            /* width: 40px;
+            height: 40px;
+            background: #fff; */
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            position:absolute;
+            top: 205px;
+            color: #fff;
+            font-weight: bold;
+            font-size: 3rem;
+        }
+
+
+           .main-banner div:hover{
+            color: #000;
+            background: #fff;
+           
+           }
+
+       
+             
+
+      .main-banner .left-btn{
+              left: 5%;
+             width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #333;
+        }
+
+
+        .main-banner  .right-btn{
+            right: 5%;
+             width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #333;
+        }
+
+     
+        .content-top,
+        .content-middle1,
+        .content-middle2,
+        .content-bottom{
+            border-bottom: 1px dotted #333;
+            padding-bottom: 30px;
+            margin-bottom: 50px;
+        }
+
+
+
+       
+         section h3{
+            margin-top: 20px 0 10px;
+            text-align: center;
+         }
+         section p{text-align: center;}
+        .content-top .content-top-nav{
+            width: inherit;
+            height: 50px;
+           margin:15px 0;
+        }
+        .content-top .content-top-nav ul{
+            width: inherit;
+            height: inherit;
+            overflow: hidden;
+            
+        }
+        .content-top .content-top-nav ul li{
+            float: left;
+            text-align: center;
+            line-height: 50px;
+            box-sizing: border-box;
+        }
+
+
+          .content-top .content-top-nav ul li:first-child,
+            .content-top .content-top-nav ul li:last-child{
+               border-bottom: 1px solid #666;
+                /*border-bottom-width: 1px;
+                border-bottom-style: solid;
+                border-bottom-color: #666;*/
+                width: 30%;
+                height: inherit;
+            }
+
+              .content-top .content-top-nav ul li:nth-child(2),
+                .content-top .content-top-nav ul li:nth-child(3),
+                .content-top .content-top-nav ul li:nth-child(4){
+                    border: 1px solid #333;
+                    width: 13.333333%;
+                    height: inherit;
+                    background: #999;
+                }
+
+
+                  .content-top .content-top-nav ul li:nth-child(2){
+                    border-bottom: 0;
+                    background: none;
+                    color: red;
+                  }
+
+
+                  .content-top .content-top-nav ul li:nth-child(3){
+                    border-left: 0;
+                    border-right: 0;
+                  }
+
+
+                  .content-top-content{
+                    width: inherit;
+                    overflow: hidden;
+                  }
+
+                   .content-top-content div{
+                    float: left;
+                   }
+
+                    .content-top-content div:first-child{
+                        width: 41.5625%;
+                       /* (img width 399px / 960px (임의값)) *100=41.5625%*/
+                    }
+                     .content-top-content div:last-child{
+                        width: 56.3541666667%;
+                        /*(58.4375% - 여백(10px/960) *100=2.08333333%
+                            =56.3541666667*/
+                        float: right;
+                     }
+                    
+                  .top-con-img img{
+                    width: 100%;
+                    max-width: 100%;
+                  }
+
+
+                
+
+                  .top-con-txt ul{
+                    width: 100%;
+                    overflow: hidden;
+                    margin-left: 2.08333333333% 0 0;
+                    margin-top: 2.08333333333% 0 0;
+                  }
+
+
+                  .top-con-txt ul li{
+                    /*list-style-image: url(imuges/check.png);
+                    margin-left: 20px;
+                    margin-bottom: 2.083333333333%;*/
+                  }
+
+                   .top-con-txt ul li:hover{color: #333;}
+
+
+                
+                   .content-middle1 .con-mid-img{
+                    width: 100%;
+                   }
+                   
+                   .content-middle1 .con-mid-img ul{
+                    width: inherit;
+                    overflow: hidden;
+                   }
+                   .content-middle1 .con-mid-img ul li{
+                    float: left;
+                    width: 32.29%;
+                    margin-right: 1.5625%;
+                   }
+
+                   .con-mid-img ul li:nth-child(3),
+                   .con-mid-img ul li:last-child{
+                    margin-right: 0;
+                   }
+
+                   .con-mid-img img{
+                    width: 100%;
+                    max-width: 100%;
+                   }
+                   
+               
+                   .content-middle2 .mid2-con{
+                    margin-top: 10px;
+                   }
+                   .content-middle2 .mid2-con ul{
+                    width: 100%;
+                    overflow: hidden;
+                   }
+                   .content-middle2 .mid2-con ul li{
+                    width: 46%;
+                    float: left;
+                    overflow: hidden;
+                    position: relative;
+                    margin-bottom: 2.08%;/*20px / 960* 100= 2.08~~~*/
+                   }
+
+
+                   .mid2-con ul li:nth-child(2),
+                   .mid2-con ul li:last-child{
+                        float: right;
+                   }
+                   .mid2-con ul li .con-num{
+                    width: 90px;
+                    height: 90px;
+                    border-radius: 50%;
+                    background: #FFCC80;
+                    text-align: center;
+                    
+                   }
+
+                   .con-num > p{
+                        padding: 32.2%;
+                        font-weight: bold;
+                   }
+    /*body font-size 0.8rme > 0.8 * 16 =12.8px *2(줄수) =25.6px
+        num height 90px - 25.6 =64.4px / 2= 32.2%*/               
+                   
+                    .mid2-con ul li .con-txt{
+                        position: absolute;
+                        top: 20px;
+                        left: 120px;
+                        text-align: left;
+                    }
+                
+
+                    .mid2-con .con-txt span{
+                            color: brown;
+                    }
+
+                   
+                    .content-bottom ul{
+                        width: 90%;
+                        overflow: hidden;
+                        margin: auto;
+                       
+                    }
+                    .content-bottom ul li{
+                        display: inline-block;
+                        margin: 1.5625% 3.125%;
+                    }
+                    .content-bottom img{width: 100px; padding-left: 20px; padding-top: 20px;}
+                   
+                    footer{
+                        padding: 5.208333333333333%;/*50px*/
+                        background: #222;
+                        color: #ccc;
+                        text-align: center;
+                    }
+
+                    .content-top{ padding: 50px 0;
+                                }
+
+
+            .top-con-txt h4{
+                font-weight: bold;
+                padding: 10px 0;
+            }
+
+             .top-con-txt p{float: left;}
+            .top-con-txt ul{padding-top: 50px;  float: left;}
+
+
+
+            .content-middle1 p{padding-bottom: 30px;}
+
+
+            .content-middle2 p{ padding-bottom: 30px;}
+
+            .con-txt p { padding: 0;}
+
+
+
+
+
+            footer{width: 100%; background: #ddd; padding: 50px 0;}
+   .footer{
+    width: 1070px;
+    margin: auto;
+    overflow: hidden;
+    color: #000;
+   
+   }
+.footer div{
+    width:calc(1040px / 4);
+    float: left;
+    margin-right: 10px;
+}
+   .footer1{
+    margin: auto;
+   }
+.footer div:last-child{
+    margin: 0;}
+    .footer h4{color: #333;padding: 10px;}
+
+    .footer p{padding-bottom: 20px;}
+
+
+             

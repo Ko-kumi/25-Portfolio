@@ -1,0 +1,35 @@
+const isTrgtArrv = (target) => {
+  const viewportHeight = $(window).height();
+  const targetTop = target.getBoundingClientRect().top;
+  if(targetTop <= viewportHeight){
+    return true;
+  }
+  return false;
+}
+
+const refrshAniRun = (targets, idx) => {
+  targets.each(function(){
+    if(isTrgtArrv(this)){
+      $(this).removeClass("paused");
+      idx++;
+    }
+    else{return false}
+  });
+}
+
+const scrllAniRun = (targets, idx) => {
+  if(isTrgtArrv(targets[idx])){
+    targets.eq(idx).removeClass("paused");
+    idx++;
+  }
+  return idx;
+}
+
+const fltingBtnOpen = () => {
+  const $viewportWeight = $(window).width();
+  const $fltingBtn = $viewportWeight >= 1280 ? $("._flting._pc") : $("._flting._mo");
+  const $nonFltingBtn = $viewportWeight >= 1280 ? $("._nonFlting._pc") : $("._nonFlting._mo");
+  const offset = $viewportWeight >= 1280 ? $(".fltingBtnoffset._pc").outerHeight(true) : $(".fltingBtnoffset._mo").outerHeight(true);
+  if($nonFltingBtn && $nonFltingBtn[0].getBoundingClientRect().top + offset < 0) {$fltingBtn.addClass('on')}
+  else {$fltingBtn.removeClass('on')}
+}

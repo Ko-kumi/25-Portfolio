@@ -1,0 +1,318 @@
+@charset "UTF-8";
+/* 폰트 임포트 */
+@import url('https://fonts.googleapis.com/css2?family=Caprasimo&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+/* 1. Body 및 전체 기본 설정 */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #ebe4e1; /* 배경색 */
+    color: #443a39; /* 기본 텍스트 색상 */
+}
+
+/* 스크롤 감지용 CSS 클래스 정의 */
+.header-hidden {
+    opacity: 0;
+    transform: translateY(-100%);
+    pointer-events: none;
+}
+.header-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* 2. 고정 헤더 (#main-header) 스타일 */
+#main-header {
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    background-color: #524d47; /* 헤더 배경: 진한 남색 */
+}
+
+/* 헤더 내부 텍스트 색상 및 호버 */
+#main-header h1, 
+#main-header nav a {
+    color: #b8c1c9; 
+}
+
+#main-header nav a:hover {
+    color: #FFD662; /* 호버 시 노란색 */
+}
+
+/* 3. Hero Section 스타일 (#hero-section) */
+#hero-section {
+    background-color: #ffffff; /* Hero 배경색 */
+    color: #3d2a2a; 
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); 
+}
+
+#hero-section p:first-of-type { /* Welcome to My Design 텍스트 */
+    color: #7a6a62; 
+}
+
+#hero-section .animate-bounce { /* 화살표 아이콘 */
+    color:#ff6262; 
+}
+
+/* Hero 섹션의 H2 (PORTFOLIO)에 Caprasimo 폰트 적용 */
+#hero-section h2 { 
+    font-family: 'Caprasimo', serif;
+}
+
+
+/* 4. About Section 스타일 */
+#about .about-content {
+    border: 1px solid #c8c0bb;
+    background-color: #fcfaf8;
+    padding: 2rem; 
+    border-radius: 0.75rem; 
+
+    display: flex; 
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+}
+
+/* 이미지 컨테이너 (첫 번째 div)*/
+#about .about-content > div:nth-child(1) {
+    max-width: 100%; 
+    margin: 0 auto 1.5rem; 
+    flex-shrink: 0;
+}
+
+/* 텍스트 컨테이너 (두 번째 div)의 스타일 */
+#about .about-content > div:nth-child(2) {
+    flex-grow: 1; 
+    text-align: left;
+    width: 100%;
+}
+
+#about .about-content img {
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    object-fit: cover;
+}
+
+
+/* 데스크톱 반응형 스타일 (md:flex-row) */
+@media (min-width: 768px) {
+    #about .about-content {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 2.5rem;
+    }
+    #about .about-content > div:nth-child(1) {
+        width: 30%;
+        max-width: none;
+        margin: 0;
+    }
+    #about .about-content > div:nth-child(2) {
+        width: 70%;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: left;
+    }
+}
+
+/* 5. 사이드 네비게이션 스타일 (#side-nav) */
+#side-nav {
+    position: sticky; 
+    top: 6rem; 
+    align-self: flex-start; 
+}
+
+#side-nav .side-box {
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background-color: #ffffff; 
+    border: 1px solid #c8c0bb;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+#side-nav .nav-link {
+    display: block;
+    padding: 0.5rem 0;
+    color: #524d47; 
+    font-weight: 500;
+    transition: color 0.2s;
+}
+#side-nav .nav-link:hover {
+    color: #FFD662; /* 호버 시 강조색 */
+}
+
+/* 6. Contact Section 스타일 */
+.contact-card {
+    background-color: #ffffff;
+    border: 3px solid #4d403c; 
+    padding: 2rem;
+    border-radius: 0.75rem;
+    text-align: center;
+    transition: background-color 0.3s, box-shadow 0.3s, color 0.3s; 
+}
+
+/* 공통 호버 스타일 */
+.contact-card:hover h4,
+.contact-card:hover p,
+.contact-card:hover a {
+    color: #ffffff !important; 
+}
+
+/* 카드별 호버 스타일 정의 */
+.card-sns:hover {
+    background-color: #5d7e63; /* 새로운 색상 (짙은 녹색 계열) */
+    box-shadow: 0 10px 15px -3px rgba(93, 126, 99, 0.4);
+}
+.card-email:hover {
+    background-color: #645049; 
+    box-shadow: 0 10px 15px -3px rgba(77, 64, 59, 0.4);
+}
+
+.card-design:hover {
+    background-color: #b48f79;
+    box-shadow: 0 10px 15px -3px rgba(53, 51, 44, 0.4);
+}
+
+.card-blog:hover {
+    background-color: #9b5f5f;
+    box-shadow: 0 10px 15px -3px rgba(82, 77, 71, 0.4);
+}
+
+/* 7. Footer 스타일 */
+footer {
+    background-color: #1f2937; /* bg-gray-800 */
+    color: #ffffff; /* text-white */
+    padding-top: 2rem; 
+    padding-bottom: 2rem; 
+    margin-top: 3rem; 
+}
+
+/* 8. 일반 디자인 섹션 카드 스타일 */
+.design-section-wrapper {
+    background-color: #ffffff; /* 기본 배경색 */
+    border-radius: 1.5rem; 
+    padding: 2.5rem;
+    box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1); 
+    border: 1px solid #e0e0e0; 
+}
+
+/* 강조선 스타일 */
+.design-section-wrapper .description-line {
+    width: 60px; 
+    height: 4px;
+    background-color: #7a6a62; 
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 2px;
+}
+
+
+.portfolio-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    background-color: #fcfaf8; 
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+    min-height: 180px; 
+}
+
+.portfolio-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* 아이콘과 제목 색상 */
+.card-icon {
+    color: #645049; 
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.card-title {
+    font-size: 1.125rem; 
+    font-weight: 700;
+    color: #443a39; 
+    margin-bottom: 0.25rem;
+}
+
+.card-subtitle {
+    font-size: 0.875rem; 
+    color: #6b7280;
+}/* Custom CSS 섹션에 추가 */
+
+/* 캐러셀 Prev/Next 아이콘의 기본 색상을 변경합니다. */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    /* 아이콘을 회색으로 변경 (본문색과 유사하게) */
+    filter: invert(24%) sepia(8%) saturate(1210%) hue-rotate(334deg) brightness(89%) contrast(89%); 
+    /* 참고: 이 필터 값은 흰색을 #443a39로 근사 변환하는 값입니다. */
+}
+
+/* 호버 시 색상을 강조색(FFD662)으로 변경 */
+.carousel-control-prev:hover .carousel-control-prev-icon,
+.carousel-control-next:hover .carousel-control-next-icon {
+    /* 아이콘을 노란색 계열로 변경 (FFD662와 유사하게) */
+    filter: invert(90%) sepia(35%) saturate(7500%) hue-rotate(339deg) brightness(101%) contrast(101%);
+}/* Custom CSS 섹션 (기존 스타일 태그 내부)에 추가 */
+
+/* 10. 영상 디자인 아코디언 스타일 */
+
+
+
+
+/* 탭 버튼 스타일 커스터마이징 */
+.portfolio-tab-button {
+    /* 기본 상태 (비활성화) */
+    background-color: white; /* bg-white */
+    color: rgb(141, 128, 128) !important; /* text-gray-700, 글씨색 */
+    border-color: #D1D5DB; /* border-gray-300 */
+}
+
+.portfolio-tab-button:hover {
+    /* 호버 상태 (비활성화 시) */
+    background-color: #776961; /* 밝은 베이지 (Tailwind amber-100) */
+    color: #ffffff!important; /* text-gray-700과 비슷한 짙은 회색을 유지 */
+    border-color: #776961 !important;
+}
+
+/* **강제 적용**을 위해 !important 사용 */
+.portfolio-tab-button.active {
+    /* 활성화 상태 */
+    background-color: #776961 !important; /* 진한 베이지 (Tailwind amber-500) */
+    color: white !important; /* 글씨색 (흰색) */
+    border-color: #776961 !important;
+}
+
+
+
+/* 아이콘 색상 관리 */
+/* UCC 아이콘: 기본 빨간색 유지 */
+.portfolio-tab-button i.fa-youtube {
+    color: #DC2626; /* text-red-600 */
+}
+/* UCC 아이콘: 활성화 시 흰색으로 변경 */
+.portfolio-tab-button.active i.fa-youtube {
+    color: white !important;
+}
+
+/* 틱톡 아이콘: 기본 검은색 유지 */
+.portfolio-tab-button i.fa-tiktok {
+    color: #000000; /* text-black */
+}
+/* 틱톡 아이콘: 활성화 시 흰색으로 변경 */
+.portfolio-tab-button.active i.fa-tiktok {
+    color: white !important;
+}
+
+/* 추가적인 활성화 시 스타일 (그림자, 두꺼운 테두리 등) */
+.portfolio-tab-button.active {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-lg */
+    border-width: 2px; /* border-2 */
+}

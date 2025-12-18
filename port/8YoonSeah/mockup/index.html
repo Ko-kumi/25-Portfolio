@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/fullpage.css">
+    <link rel="stylesheet" href="css/featherlight.css">
+<style>
+body{
+    font-family: arial,helvetica;
+}
+h1{
+    font-size: 6em;
+    font-size: calc(2em + 2vw);
+    margin:0;
+}
+.section{
+    color: #7E94B3;
+    text-align:center;
+}
+/* 배경 */
+.fp-section{
+    background-image: linear-gradient(128deg,#F3F3F3);
+}
+/* 메뉴 스타일 */
+#menu{
+  position:fixed;
+  top:20px;
+  right:40px;  /* 오른쪽 정렬 핵심 */
+  z-index:9999;
+  display:flex;
+  gap:14px;
+  margin:0; padding:0;
+}
+
+/* 리스트 공통 */
+#menu li{
+  list-style:none;
+}
+#menu li a:hover{
+    background: rgba(255,255,255, 0.8);
+}
+#menu li.active{
+    background: rgba(0,0,0, 0.5);
+}
+#menu li a{
+  display:block;
+  padding:10px 20px;
+  border-radius:50px;
+  text-decoration:none;
+  font-size:20px;
+  color:#333;
+}
+#menu li.active a{
+    color: #fff;
+}
+</style>
+</head>
+<body>
+<!-- Custom Menu Navigation -->
+<ul id="menu">
+    <li data-menuanchor="introduction"><a href="#2">자기소개</a></li>
+    <li data-menuanchor="content"><a href="#3">웹페이지</a></li>
+    <li data-menuanchor="content"><a href="#4">UI/UX</a></li>
+    <li data-menuanchor="footer"><a href="#5">디자인</a></li>
+</ul>
+
+<!-- fullPage.js HTML -->
+<div id="fullpage">
+    <div class="section">
+        <div class="intro">
+     <h1 class="portfolio-title">PORTFOLIO</h1>
+     <p class="portfolio-name">Yoon Sea</p>
+        </div>
+    
+    </div>
+    <div class="section">
+    <div class="intro-profile-container">
+        
+        <div class="left-col">
+            <div class="profile-image-box">
+                 <img src="image/my face.jpg" alt="" style="max-width: 100%; height: auto;">
+            </div>
+            <div class="profile-info-box">
+                <h2 class="name-ko">윤세아</h2>
+                <p class="name-en">YOONSEA</p>
+                <p class="dob">2007.07.10</p>
+                <div class="divider"></div>
+                <p class="contact-detail">010-2849-4547</p>
+                <p class="contact-detail">ysseah@naver.com</p>
+            </div>
+        </div>
+
+        <div class="right-col">
+            
+            <div class="detail-block education-block">
+                <h3 class="block-title">EDUCATION</h3>
+                <div class="info-item">
+                    <span class="date">2026.02</span>
+                    <span class="content">서울동구고등학교 디자인과 졸업 예정</span>
+                </div>
+            </div>
+
+            <div class="detail-block license-block">
+                <h3 class="block-title">LICENSE</h3>
+                <div class="info-item">
+                    <span class="date">2025.07</span>
+                    <span class="content">GTQI 일러스트 2급</span>
+                </div>
+                <div class="info-item">
+                    <span class="date">2024.10</span>
+                    <span class="content">GTQ 포토샵 1급</span>
+                </div>
+            </div>
+
+            <div class="detail-block skill-block">
+                <h3 class="block-title">SKILL</h3>
+                <div class="skill-icons">
+                    <img src="image/line-photoshop.png" alt="" style="width: 50px; height: 50px;">
+                    <img src="image/line-liustrator.png" alt="" style="width: 50px; height: 50px;">
+                    <img src="image/line-figma.png" alt="" style="width: 50px; height: 50px;">
+                    <img src="image/line-css3.png" alt="" style="width: 50px; height: 50px;">
+                    <img src="image/line-html5.png" alt="" style="width: 50px; height: 50px;">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- ✅ 두 개의 슬라이드가 한 섹션 안에만 있도록 정리 -->
+    <div class="section">
+
+        <div class="slide">
+  <div class="intro-container torriden">
+    <div class="intro-image">
+      <img src="image/torriden.png" alt="Torriden redesign">
+    </div>
+
+    <div class="intro-text">
+      <div class="project-title">
+        <h1 class="main-title">TORRIDEN <span class="sub-title">Redesign</span></h1>
+      </div>
+
+      <div class="project-info">
+        <div class="info-block">
+          <h3>Period</h3>
+          <p>개인작업&nbsp;&nbsp;2025.09.15.~2025.09.30</p>
+        </div>
+
+        <div class="info-block">
+          <h3>Tool</h3>
+          <p class="tool-icons">
+            <img src="image/photoshop.png" alt="Photoshop">
+            <img src="image/figma.png" alt="Figma">
+          </p>
+        </div>
+
+        <div class="info-block">
+          <h3>Concept</h3>
+          <p>
+            토리든의 맑고 청량한 이미지를 전달하기 위해 전체적으로 밝은 톤과  
+            여백 중심으로 디자인하였고, 심플한 UI구성을 통해  
+            브랜드의 깨끗한 감성을 느낄 수 있게 리디자인했습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="link-boxes">
+        <a href="torriden.html" target="_blank" class="link-btn">웹페이지</a>
+        <a href="https://www.figma.com/proto/cpFW71x4ZO2VKXvYNLeaz1/%EA%B0%9C%EC%9D%B8-%EA%B3%BC%EC%A0%9C?node-id=159-627&t=ofNPznIrZ3O3dQDz-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=159%3A627&show-proto-sidebar=1" target="_blank" class="link-btn">모바일</a>
+        <a href="image/윤세아_torriden(리디자인).pdf" target="_blank" class="link-btn">기획서</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+        <div class="slide">
+          <!-- ✅ COMPuzone SECTION -->
+<div class="section" id="compuzone">
+  <div class="intro-container compuzone">
+    <div class="intro-image">
+      <img src="image/compuzone.png" alt="Compuzone Redesign">
+    </div>
+
+    <div class="intro-text">
+      <div class="project-title">
+        <h1 class="main-title">
+          COMPUZONE <span class="sub-title">Redesign</span>
+        </h1>
+      </div>
+
+      <div class="project-info">
+        <div class="info-block">
+          <h3>Period</h3>
+          <p> 팀프로젝트&nbsp;&nbsp;2025.09.02.~2025.09.12</p>
+        </div>
+
+        <div class="info-block">
+          <h3>Tool</h3>
+          <p class="tool-icons">
+            <img src="image/photoshop.png" alt="Photoshop">
+            <img src="image/illustrator.png" alt="Illustrator">
+            <img src="image/figma.png" alt="Figma">
+          </p>
+        </div>
+
+        <div class="info-block">
+          <h3>Concept</h3>
+          <p>
+            복잡했던 기존 페이지의 구조를 정돈하고,  
+            <strong>제품 중심의 시선 유도</strong>와 <strong>정보 가독성 향상</strong>에 초점을 맞춘 리디자인입니다.  
+            안정적인 블루 톤과 그리드 기반 배치를 통해 신뢰감 있는 IT 쇼핑몰 이미지를 구현했습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="link-boxes">
+        <a href="https://www.figma.com/proto/jJxyXi9CwmmL6GJsbOd793/%EC%BB%B4%ED%93%A8%ED%84%B0-%ED%82%A4%EB%B3%B4%EB%93%9C?node-id=8-4&t=H8zDlzc6McB0LJfy-0&scaling=min-zoom&content-scaling=fixed&page-id=8%3A3&starting-point-node-id=1065%3A4373" target="_blank" class="link-btn">웹페이지</a>
+        <a href="https://www.figma.com/proto/jJxyXi9CwmmL6GJsbOd793/%EC%BB%B4%ED%93%A8%ED%84%B0-%ED%82%A4%EB%B3%B4%EB%93%9C?node-id=1065-4373&t=D9FbCOxa79l1oXaA-0&scaling=scale-down&content-scaling=fixed&page-id=8%3A3&starting-point-node-id=1065%3A4373&show-proto-sidebar=1" target="_blank" class="link-btn">모바일</a>
+        <a href="image/1조 (1)_합치기.pdf" target="_blank" class="link-btn">기획서</a>
+      </div>
+    </div>
+  </div>
+</div>
+        </div>
+
+    </div>
+
+    <!-- ✅ AERONEST SECTION -->
+<div class="section" id="aeronest">
+  <div class="intro-container aeronest">
+    <div class="intro-image">
+      <img src="image/aeronest.png" alt="Aeronest redesign" >
+    </div>
+
+    <div class="intro-text">
+      <div class="project-title">
+        <h1 class="main-title">
+          <span class="aero">AERO</span><span class="nest">NEST</span> <span class="sub-title">Redesign</span>
+        </h1>
+      </div>
+
+      <div class="project-info">
+        <div class="info-block">
+          <h3>Period</h3>
+          <p>팀프로젝트&nbsp;&nbsp;2025.08.22.~2025.09.01</p>
+        </div>
+
+        <div class="info-block">
+          <h3>Tool</h3>
+          <p class="tool-icons">
+            <img src="image/photoshop.png" alt="Photoshop">
+            <img src="image/illustrator.png" alt="Illustrator">
+            <img src="image/figma.png" alt="Figma">
+          </p>
+        </div>
+
+        <div class="info-block">
+          <h3>Concept</h3>
+          <p>
+            사용자가 목적지를 고민하는 과정에서 가볍고 편하게 고를 수 있는 여행 추천 경험을 전달하기 위해  
+            <strong>밝은 톤과 라이트한 여백 중심</strong>으로 전체 화면을 설계했습니다.  
+            항공 출발의 감성을 미니멀하게 담아낸 심플 UI를 통해  
+            빠르게 선택하고 바로 떠나는 느낌이 자연스럽게 느껴지는 온보딩 화면을 디자인했습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="link-boxes">
+        <a href="https://www.figma.com/proto/jJxyXi9CwmmL6GJsbOd793/%EC%BB%B4%ED%93%A8%ED%84%B0-%ED%82%A4%EB%B3%B4%EB%93%9C?node-id=1065-4373&t=mPj5jsof3taLrTG6-0&scaling=scale-down&content-scaling=fixed&page-id=8%3A3&starting-point-node-id=1065%3A4373&show-proto-sidebar=1" target="_blank" class="link-btn3">모바일</a>
+        <a href="image/aero.pdf" target="_blank" class="link-btn3">기획서</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <div class="section">
+
+    <!-- 첫 번째 디자인 슬라이드 -->
+    <div class="slide">
+    <div class="intro-container torriden">
+      <div class="intro-image">
+        <img src="image/kiring-card.png" alt="Design 01">
+      </div>
+
+      <div class="intro-text">
+        <div class="project-title">
+          <h1 class="main-title">YOON <span class="sub-title">Logo Design</span></h1>
+        </div>
+
+        <div class="project-info">
+          <div class="info-block">
+            <h3>Period</h3>
+            <p>개인작업&nbsp;&nbsp;2025.05.10.~2025.05.20</p>
+          </div>
+
+          <div class="info-block">
+            <h3>Tool</h3>
+            <p class="tool-icons">
+              <img src="image/photoshop.png" alt="Photoshop">
+              <img src="image/illustrator.png" alt="Illustrator">
+            </p>
+          </div>
+
+          <div class="info-block">
+            <h3>Concept</h3>
+            <p>
+              타이포그래피 중심의 레이아웃을 통해 메시지를 명확히 전달하고,  
+              여백과 대비를 활용하여 잡지형 에디토리얼의 세련된 분위기를 연출했습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="link-boxes">
+          <a href="#" target="_blank" class="link-btn">아트워크</a>
+          <a href="mockup/note.jpg" target="_blank" class="link-btn">목업</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <!-- 두 번째 디자인 슬라이드 -->
+    <div class="slide">
+      <h2>디자인 02</h2>
+      <img src="img/design2.jpg" alt="design2">
+      <p>두 번째 디자인 설명</p>
+    </div>
+
+    <!-- 세 번째 디자인 슬라이드 (원하면 추가) -->
+    <div class="slide">
+    <div class="intro-container torriden">
+      <div class="intro-image">
+        <img src="image/kiring.png" alt="Design 01" style=" padding-bottom: 150px;">
+      </div>
+
+      <div class="intro-text">
+        <div class="project-title">
+          <h1 class="main-title7">KIRING <span class="sub-title">Branding</span></h1>
+        </div>
+
+        <div class="project-info">
+          <div class="info-block">
+            <h3>Period</h3>
+            <p>팀프로젝트 &nbsp;&nbsp;2025.05.10.~2025.05.20</p>
+          </div>
+
+          <div class="info-block">
+            <h3>Tool</h3>
+            <p class="tool-icons">
+              <img src="image/photoshop.png" alt="Photoshop">
+              <img src="image/illustrator.png" alt="Illustrator">
+            </p>
+          </div>
+
+          <div class="info-block">
+            <h3>Concept</h3>
+            <p>
+              KIRING은 일상 속 소중한 가치를 잇는 Keyring의 기능과, '나'의 정체성을 담은 i의 결합으로 탄생했습니다.
+              이는 단순한 소품을 넘어, 오직 당신만이 가진 섬세하고 유니크한 취향과 개성을 세상에 표현하는 연결고리입니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="link-boxes">
+          <a href="#" target="_blank" class="link-btn">아트워크</a>
+          <a href="#" target="_blank" class="link-btn">목업</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</div>
+<!-- 본 페이지는 상업적 목적이 아닌 개인 포트폴리오용으로 제작되었습니다.-->
+<!-- fullPage.js -->
+ <script src="js/featherlight.js"></script>
+ <script src="js/jquery-3.7.1.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/3.1.1/fullpage.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  new fullpage('#fullpage', {
+    // anchors: 네가 쓰는 anchor 이름과 일치시키자 (선택)
+    anchors: ['intro','webpage','uiux','design'],
+
+    // 메뉴와 네비 관련
+    menu: '#menu',
+    navigation: true,         // 우측 점 네비 (선택)
+    slidesNavigation: true,   // 하단 슬라이드 점 보이기
+    slidesNavPosition: 'bottom',
+    controlArrows: true,      // 좌/우 화살표 켜기
+
+    // 전환 속도 / 이징 — 느리고 부드럽게
+    scrollingSpeed: 1000,      // 섹션 전환 속도 (ms) - 세로
+    css3: true,               // CSS3 트랜지션 사용
+    easingcss3: 'cubic-bezier(.25,.8,.25,1)', // 부드러운 easing
+    // fullPage에서 슬라이드 전환 시 내부 transition 시간
+    // (fullpage 3.x 에선 slideTransition 옵션이 따로 없으므로 css transition으로 제어)
+    
+    // 슬라이드 드래그(터치) 관련 안정화 옵션
+    dragAndMove: false,       // 드래그 동작을 사용하지 않음(원하면 true)
+    bigSectionsDestination: 'top',
+
+    // 반복 여부
+    loopHorizontal: false,
+    controlArrowsHTML: ['<div class="fp-controlArrow fp-prev"></div>','<div class="fp-controlArrow fp-next"></div>'],
+
+    // 이벤트(디버깅용) — 클릭 시 콘솔 확인 가능
+    onSlideLeave: function(section, origin, destination, direction){
+      // console.log('슬라이드 이동:', section, origin.index, destination.index, direction);
+    },
+    onLeave: function(origin, destination, direction){
+      // console.log('섹션 이동:', origin.index, destination.index, direction);
+    }
+  });
+  
+});
+
+
+
+</script>
+</body>
+</html>

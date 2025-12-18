@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character.exe - 공식 굿즈 상점</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        @import url('https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css');
+        @font-face {
+            font-family: 'Binggre';
+            src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/Binggrae.woff') format('woff');
+            font-weight: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --color-primary: #40bfff;         
+            --color-secondary: #FFFFFF;        
+            --color-text-dark: #333333;        
+            --color-background-light: #E0F7FF; 
+            --color-dot: #81D4FA;      
+            --color-text-border: #005a9e;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Binggre', 'Inter', sans-serif;
+            background-color: var(--color-background-light);
+            background-image: 
+                radial-gradient(circle at 10% 10%, var(--color-dot) 1px, transparent 0),
+                radial-gradient(circle at 30% 70%, var(--color-dot) 1px, transparent 0),
+                radial-gradient(circle at 50% 30%, var(--color-dot) 1px, transparent 0),
+                radial-gradient(circle at 70% 90%, var(--color-dot) 1px, transparent 0),
+                radial-gradient(circle at 90% 50%, var(--color-dot) 1px, transparent 0);
+            background-size: 20px 20px;
+            color: var(--color-text-dark);
+        }
+
+        .ui-panel-item {
+            background-color: rgba(255, 255, 255);
+            border: 4px solid var(--color-primary); 
+            border-radius: 0.75rem; 
+            box-shadow: 6px 6px 0 0 var(--color-primary, #40bfff);
+            transition: all 0.2s ease;
+        }
+        /* [수정] 상품 목록 아이템에 호버 시 커서 변경 */
+        .product-item.ui-panel-item:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 4px 4px 0 0 var(--color-primary, #40bfff);
+            cursor: pointer;
+        }
+        /* 버튼 위에 올라가면 다시 기본 커서 */
+        .product-item.ui-panel-item .ui-button:hover {
+            cursor: default;
+        }
+
+
+        /* chracter.html의 버튼 스타일 */
+        .ui-button {
+            font-family: 'GalmuriMono9', sans-serif;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            border: 3px solid var(--color-primary);
+            background-color: var(--color-secondary);
+            color: var(--color-primary);
+            font-weight: 600;
+            box-shadow: 4px 4px 0 0 var(--color-primary);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .ui-button:hover {
+            background-color: #f0faff;
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 0 var(--color-primary);
+        }
+
+        /* [추가] 구매하기 버튼 스타일 */
+        .ui-button-filled {
+            background-color: var(--color-primary);
+            color: var(--color-secondary);
+            border-color: var(--color-primary);
+        }
+        .ui-button-filled:hover {
+            background-color: var(--color-secondary);
+            color: var(--color-primary);
+        }
+
+
+        .scanline-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: linear-gradient(
+                rgba(255, 255, 255, 0) 50%,
+                rgba(0, 0, 0, 0.1) 50%,
+                rgba(0, 0, 0, 0.1) 52%,
+                rgba(255, 255, 255, 0) 52%
+            );
+            background-size: 100% 4px;
+            opacity: 0.3;
+            animation: scanline 10s linear infinite;
+        }
+        @keyframes scanline {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 100%; }
+        }
+
+        /* Galmuri 폰트 적용 */
+        .font-galmuri {
+            font-family: 'GalmuriMono9', sans-serif;
+        }
+
+        /* [추가] 스크롤 시 헤더 높이만큼 여백 */
+        section[id^="shop-"] {
+            padding-top: 80px; /* 헤더 높이(60px) + 여유(20px) */
+            margin-top: -60px; /* 헤더 높이만큼 당기기 */
+        }
+        
+        /* [추가] 모달 내부 스크롤바 스타일 */
+        #modal-content-wrapper::-webkit-scrollbar {
+            width: 10px;
+        }
+        #modal-content-wrapper::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.05);
+            border-radius: 5px;
+        }
+        /* 스크롤바 색상을 모달의 --color-primary (캐릭터 고유색)으로 설정 */
+        #modal-content-wrapper::-webkit-scrollbar-thumb {
+            background-color: var(--color-primary);
+            border-radius: 5px;
+        }
+
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="sticky top-0 z-50 shadow-lg">
+        <nav class="w-full h-[60px] bg-[var(--color-primary)] flex items-center justify-between px-4 md:px-8">
+            <a href="#" class="font-galmuri text-2xl font-bold text-white" style="text-shadow: 2px 2px 0 var(--color-text-border);">
+                Character.exe: GARAGE
+            </a>
+            
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#shop-shiromi" class="font-galmuri text-lg text-white hover:text-[var(--color-background-light)] transition-colors">SIROMI</a>
+                <a href="#shop-ivy" class="font-galmuri text-lg text-white hover:text-[var(--color-background-light)] transition-colors">IVY</a>
+                <a href="#shop-rosie" class="font-galmuri text-lg text-white hover:text-[var(--color-background-light)] transition-colors">ROSIE</a>
+                <a href="chracter.html" class="font-galmuri text-lg text-white hover:text-[var(--color-background-light)] transition-colors" title="게임으로 돌아가기">
+                    <i class="fa-solid fa-gamepad"></i>
+                </a>
+            </div>
+
+            <button id="cart-toggle-btn" class="relative text-white text-2xl" aria-label="Cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cart-count-badge" class="absolute -top-2 -right-3 bg-red-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white">
+                    0
+                </span>
+            </button>
+        </nav>
+    </header>
+
+    <main class="container mx-auto max-w-7xl px-4 py-8">
+
+        <section id="characters" class="mb-12">
+            <h2 class="font-galmuri text-3xl font-bold text-center mb-6">SHOP BY CHARACTER</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <a href="#shop-shiromi" class="character-filter-card relative rounded-lg overflow-hidden h-48 ui-panel-item p-0 cursor-pointer block">
+                    <img src="images/siromy.png" alt="시로미" class="w-full h-full object-cover opacity-80">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center">
+                        <span class="font-galmuri text-4xl font-bold text-white" style="text-shadow: 2px 2px 0 var(--color-primary);">시로미</span>
+                    </div>
+                </a>
+                <a href="#shop-ivy" class="character-filter-card relative rounded-lg overflow-hidden h-48 ui-panel-item p-0 cursor-pointer block" style="--color-primary: #ffbb1f;">
+                    <img src="images/ivy.png" alt="아이비" class="w-full h-full object-cover opacity-80 ">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center">
+                        <span class="font-galmuri text-4xl font-bold text-white" style="text-shadow: 2px 2px 0 #e8b200;">아이비</span>
+                    </div>
+                </a>
+                <a href="#shop-rosie" class="character-filter-card relative rounded-lg overflow-hidden h-48 ui-panel-item p-0 cursor-pointer block" style="--color-primary: #ff406d;">
+                    <img src="images/rosie.png" alt="로지" class="w-full h-full object-cover opacity-80">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center">
+                        <span class="font-galmuri text-4xl font-bold text-white" style="text-shadow: 2px 2px 0 #ff406d;">로지</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section id="shop-shiromi" style="margin-bottom: 100px; margin-top: 100px;">
+            <h2 class="font-galmuri text-3xl font-bold text-center mb-8 text-[var(--color-primary)]" style="text-shadow: 2px 2px 0 var(--color-text-border);">시로미 (SHIROMI)</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                
+                <div class="product-item ui-panel-item p-4 flex flex-col">
+                    <div class="relative w-full h-56 md:h-64 bg-[var(--color-background-light)] rounded-md overflow-hidden mb-3 border-2 border-[var(--color-primary)]">
+                        <img src="images/siromi-acst.jpg" alt="시로미 아크릴 스탠드" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-binggre text-xl font-semibold mb-1">시로미 아크릴 스탠드</h3>
+                    <p class="font-galmuri text-lg font-bold text-[var(--color-primary)] mb-3">₩18,000</p>
+                    <button class="ui-button mt-auto">
+                        <i class="fa-solid fa-cart-plus mr-2"></i> Add to Cart
+                    </button>
+                </div>
+                <div class="product-item ui-panel-item p-4 flex flex-col">
+                    <div class="relative w-full h-56 md:h-64 bg-[var(--color-background-light)] rounded-md overflow-hidden mb-3 border-2 border-[var(--color-primary)]">
+                        <img src="images/siromi-dot-keyring.jpg.jpg" alt="시로미 도트 아크릴 키링" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-binggre text-xl font-semibold mb-1">시로미 도트 아크릴 키링</h3>
+                    <p class="font-galmuri text-lg font-bold text-[var(--color-primary)] mb-3">₩15,000</p>
+                    <button class="ui-button mt-auto">
+                        <i class="fa-solid fa-cart-plus mr-2"></i> Add to Cart
+                    </button>
+                </div>
+                <div class="product-item ui-panel-item p-4 flex flex-col">
+                    <div class="relative w-full h-56 md:h-64 bg-[var(--color-background-light)] rounded-md overflow-hidden mb-3 border-2 border-[var(--color-primary)]">
+                        <img src="images/siromi_pin.jpg" alt="시로미 캔뱃지" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-binggre text-xl font-semibold mb-1">시로미 캔뱃지</h3>
+                    <p class="font-galmuri text-lg font-bold text-[var(--color-primary)] mb-3">₩5,000</p>
+                    <button class="ui-button mt-auto">
+                        <i class="fa-solid fa-cart-plus mr-2"></i> Add to Cart
+                    </button>
+                </div>
+                <div class="product-item ui-panel-item p-4 flex flex-col">
+                    <div class="relative w-full h-56 md:h-64 bg-[var(--color-background-light)] rounded-md overflow-hidden mb-3 border-2 border-[var(--color-primary)]">
+                        <img src="images/siromi-case.jpg" alt="시로미 케이스" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-binggre text-xl font-semibold mb-1">시로미 케이스</h3>
+                    <p class="font-galmuri text-lg font-bold text-[var(--color-primary)] mb-3">₩12,000</p>
+                    <button class="ui-button mt-auto">
+                        <i class="fa-solid fa-cart-plus mr-2"></i> Add to Cart
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="shop-ivy" class="mt-16" style="margin-bottom: 100px;">
+            <h2 class="font-galmuri text-3xl font-bold text-center mb-8 text-[#ffbb1f]" style="text-shadow: 2px 2px 0 #a67c00;">아이비 (IVY)</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                
+                <div class="product-item ui-panel-item p-4 flex flex-col" style="--color-primary: #ffbb1f; border-color: #ffbb1f; box-shadow: 6px 6px 0 0 #ffbb1f;">
+                    <div class="relative w-full h-56 md:h-64 bg-[#FFFBEB] rounded-md overflow-hidden mb-3 border-2 border-[#ffbb1f]">
+                        <img src="images/ivy-acst.jpg" alt="아이비 아크릴 스탠드" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-binggre text-xl font-semibold mb-1">아이비 아크릴 스탠드</h3>
+                    <p class="font-galmuri text-lg font-bold text-[#e8b200] mb-3">₩18,000</p>
+                    <button class="ui-button mt-auto border-[#ffbb1f] text-[#ffbb1f] shadow-[4px_4px_0_0_#ffbb1f] hover:shadow-[2px_2px_0_0_#ffbb1f]">
+                        <i class="fa-solid fa-cart-plus mr-2"></i> Add to Cart
+                    </button>
+                </div>
+                <div class="product-item ui-panel-item p-4 flex flex-col" style="--color-primary: #ffbb1f; border-color: #ffbb1f; box-shadow: 6px 6px 0 0 #ffbb1f;">
+                    <div class="relative w-full h-56 md:h-64 bg-[#FFFBEB] rounded-md overflow-hidden mb-3 border-2 border-[#ffbb1f]">
+                        <img src="images/ivy-dot-keyring.jpg.jpg" alt="아이비 도트 아크릴 키링" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-binggre text-xl font-semibold mb-1">아이비 도트 아크릴 키링</h3>
+                    <p class="font-galmuri text-lg font-bold text-[#e8b200] mb-3">₩15,000</p>
+                    <button class="ui-button mt-auto border-[#ffbb1f] text-[#ffbb1f] shadow-[4px_4px_0_0_#ffbb1f] hover:shadow-[2px_2px_0_0_#ffbb1f]">
+                        <i class="fa-solid fa-cart-plus mr-2"></i> Add to Cart
+                    </button>
+                </div>
+                <div class="product-item ui-panel-item p-4 flex flex-col" style="--color-primary: #ffbb1f; border-color: #ffbb1f; box-shadow: 6px 6px 0 0 #ffbb1f;">
+                    <div class="relative w-full h-56 md:h-64 bg-[#FFFBEB] rounded-md overflow-hidden mb-3 border-2 border-[#ffbb1f]">
+                        <img src="images/ivy_pin.jpg" alt="아이비 캔뱃지" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-binggre text-xl font-semibold mb-1">아이비 캔뱃지</h3>
+                    <p class="font-galmuri text-lg font-bold text-[#e8b200] mb-3">₩5,000</p>
+                    <button class="ui-button mt-auto border-[#ffbb1f] text-[#ffbb1f] shadow-[4px_4px_0_0_#ffbb1f] hover:shadow-[2px_2px_0_0_#ffbb1f]">
+                        <i class="fa-solid fa-cart-plus mr-2"></i> Add to Cart
+                    </button>
+                </div>
+                <div class="product-item ui-panel-item p-4 flex flex-col" style="--color-primary: #ffbb1f; border-color: #ffbb1f; box-shadow: 6px 6px 0 0 #ffbb1f;">
+                    <div class="relative w-full h-56 md:h-64 bg-[#FFFBEB] rounded-md overflow-hidden mb-3 border-2 border-[#ffbb1f]">
+                        <img src="images/ivy-case.jpg" alt="아이비 케이스" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-binggre text-xl font-semibold mb-1">아이비 케이스</h3>
+                    <p class="font-galmuri text-lg font-bold text-[#e8b200] mb-3">₩12,000</p>
+                    <button class="ui-button mt-auto border-[#ffbb1f] text-[#ffbb1f] shadow-[4px_4px_0_0_#ffbb1f] hover:shadow-[2px_2px_0_0_#ffbb1f]">
+                        <i class="fa-solid fa-cart-plus mr-2"></i> Add to Cart
+                    </button>
+                </div>
+
+            </div>
+        </section>
+        
+        <section id="shop-rosie" class="mt-16" style="margin-bottom: 50px;">
+            <h2 class="font-galmuri text-3xl font-bold text-center mb-8 text-[#ff406d]" style="text-shadow: 2px 2px 0 #a30026;">로지 (ROSIE)</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                
+                <div class="product-item ui-panel-item p-4 flex flex-col" style="--color-primary: #ff406d; border-color: #ff406d; box-shadow: 6px 6px 0 0 #ff406d;">
+                    <div class="relative w-full h-56 md:h-64 bg-[#FFF5F7] rounded-md overflow-hidden mb-3 border-2 border-[#ff406d]">
+                        <img src="images/rosie-acst.jpg" alt="로지 아크릴 스탠드" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-binggre text-xl font-semibold mb-1">로지 아크릴 스탠드</h3>
+                    <p class="font-galmuri text-lg font-bold text-[#ff406d] mb-3">₩18,000</p>
+                    <button class="ui-button mt-auto border-[#ff406d] text-[#ff406d] shadow-[4px_4px_0_0_#ff406d] hover:shadow-[2px_2px_0_0_#ff406d]">
+                        <i class="fa-solid fa-cart-plus mr-2"></i> Add to Cart
+                    </button>
+                </div>
+                <div class="product-item ui-panel-item p-4 flex flex-col" style="--color-primary: #ff406d; border-color: #ff406d; box-shadow: 6px 6px 0 0 #ff406d;">
+                    <div class="relative w-full h-56 md:h-64 bg-[#FFF5F7] rounded-md overflow-hidden mb-3 border-2 border-[#ff406d]">
+                        <img src="images/rosie-dot-keyring.jpg" alt="로지 도트 아크릴 키링" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-binggre text-xl font-semibold mb-1">로지 도트 아크릴 키링</h3>
+                    <p class="font-galmuri text-lg font-bold text-[#ff406d] mb-3">₩15,000</p>
+                    <button class="ui-button mt-auto border-[#ff406d] text-[#ff406d] shadow-[4px_4px_0_0_#ff406d] hover:shadow-[2px_2px_0_0_#ff406d]">
+                        <i class="fa-solid fa-cart-plus mr-2"></i> Add to Cart
+                    </button>
+                </div>
+                <div class="product-item ui-panel-item p-4 flex flex-col" style="--color-primary: #ff406d; border-color: #ff406d; box-shadow: 6px 6px 0 0 #ff406d;">
+                    <div class="relative w-full h-56 md:h-64 bg-[#FFF5F7] rounded-md overflow-hidden mb-3 border-2 border-[#ff406d]">
+                        <img src="images/rosie_pin.jpg" alt="로지 캔뱃지" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-binggre text-xl font-semibold mb-1">로지 핀뱃지 세트</h3>
+                    <p class="font-galmuri text-lg font-bold text-[#ff406d] mb-3">₩15,000</p>
+                    <button class="ui-button mt-auto border-[#ff406d] text-[#ff406d] shadow-[4px_4px_0_0_#ff406d] hover:shadow-[2px_2px_0_0_#ff406d]">
+                        <i class="fa-solid fa-cart-plus mr-2"></i> Add to Cart
+                    </button>
+                </div>
+                <div class="product-item ui-panel-item p-4 flex flex-col" style="--color-primary: #ff406d; border-color: #ff406d; box-shadow: 6px 6px 0 0 #ff406d;">
+                    <div class="relative w-full h-56 md:h-64 bg-[#FFF5F7] rounded-md overflow-hidden mb-3 border-2 border-[#ff406d]">
+                        <img src="images/rosie-case.jpg" alt="로지 케이스" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-binggre text-xl font-semibold mb-1">로지 케이스</h3>
+                    <p class="font-galmuri text-lg font-bold text-[#ff406d] mb-3">₩12,000</p>
+                    <button class="ui-button mt-auto border-[#ff406d] text-[#ff406d] shadow-[4px_4px_0_0_#ff406d] hover:shadow-[2px_2px_0_0_#ff406d]">
+                        <i class="fa-solid fa-cart-plus mr-2"></i> Add to Cart
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="w-full bg-[var(--color-primary)] mt-16 p-8">
+        <div class="container mx-auto max-w-7xl text-center text-white font-galmuri">
+            <p class="font-bold text-xl mb-4">Character.exe: GARAGE</p>
+            <div class="flex justify-center space-x-6 mb-4 text-2xl">
+                <a href="#" class="hover:text-[var(--color-dot)]"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="hover:text-[var(--color-dot)]"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-[var(--color-dot)]"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="text-sm space-x-4 mb-2">
+                <a href="#" class="hover:underline">이용약관</a>
+                <a href="#" class="hover:underline">개인정보처리방침</a>
+                <a href="#" class="hover:underline">문의하기</a>
+            </div>
+            <p class="text-xs opacity-70">&copy; 2024 Your Project Name. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+
+    <div id="product-modal-backdrop" class="fixed inset-0 bg-black bg-opacity-60 z-50 hidden items-center justify-center p-4">
+        
+        <div id="product-modal-panel" class="ui-panel-item relative max-w-lg w-full max-h-[90vh] flex flex-col">
+            
+            <button id="modal-close-btn" class="absolute -top-3 -right-3 z-10 w-10 h-10 rounded-full bg-white text-3xl text-gray-500 hover:text-red-500 border-4 border-[var(--color-primary)] flex items-center justify-center shadow-lg">
+                &times;
+            </button>
+
+            <div id="modal-content-wrapper" class="flex-grow overflow-y-auto p-6 pt-8">
+                
+                <div class="relative w-full h-64 md:h-80 bg-[var(--color-background-light)] rounded-md overflow-hidden mb-4 border-2 border-[var(--color-primary)]">
+                    <img id="modal-img" src="" alt="상품 이미지" class="w-full h-full object-cover">
+                </div>
+
+                <h3 id="modal-name" class="font-binggre text-2xl md:text-3xl font-semibold mb-2">상품명</h3>
+                
+                <p id="modal-price" class="font-galmuri text-2xl font-bold text-[var(--color-primary)] mb-4">₩0</p>
+                
+                <p id="modal-desc" class="font-binggre text-base mb-6">
+                    여기에 상품에 대한 간단한 설명이 들어갑니다. 픽셀 아트 컨셉의 특별한 굿즈입니다.
+                </p>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <button id="modal-add-cart-btn" class="ui-button text-base md:text-lg">
+                        <i class="fa-solid fa-cart-plus mr-2"></i> Add to Cart
+                    </button>
+                    <button id="modal-buy-btn" class="ui-button ui-button-filled text-base md:text-lg">
+                        <i class="fa-solid fa-wallet mr-2"></i> Buy Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="cart-backdrop" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden"></div>
+    <div id="cart-popup" class="fixed top-0 right-0 w-full max-w-md h-full bg-white z-[60] shadow-xl transition-transform duration-300 ease-in-out translate-x-full flex flex-col">
+        <div class="flex justify-between items-center p-4 border-b bg-gray-50">
+            <h2 class="font-galmuri text-2xl font-bold text-[var(--color-primary)]">장바구니</h2>
+            <button id="cart-close-btn" class="text-3xl text-gray-500 hover:text-red-500">&times;</button>
+        </div>
+        <div id="cart-items" class="flex-grow p-4 overflow-y-auto">
+            <p id="cart-empty-msg" class="text-center text-gray-500 pt-8">장바구니가 비어있습니다.</p>
+        </div>
+        <div class="p-4 border-t bg-gray-50">
+            <div class="flex justify-between items-center mb-4">
+                <span class="font-binggre text-xl">총 합계:</span>
+                <span id="cart-total" class="font-galmuri text-2xl font-bold">₩0</span>
+            </div>
+            <button class="ui-button w-full text-lg bg-[var(--color-primary)] text-white border-white shadow-[4px_4px_0_0_var(--color-text-border)] hover:shadow-[2px_2px_0_0_var(--color-text-border)]">
+                결제하기
+            </button>
+        </div>
+    </div>
+
+
+    <script>
+    // <![CDATA[
+
+        // (장바구니 팝업 로직 - 변경 없음)
+        const cartPopup = document.getElementById('cart-popup');
+        const cartBackdrop = document.getElementById('cart-backdrop');
+        const cartToggleBtn = document.getElementById('cart-toggle-btn');
+        const cartCloseBtn = document.getElementById('cart-close-btn');
+        const cartCountBadge = document.getElementById('cart-count-badge');
+        const allAddToCartButtons = document.querySelectorAll('.product-item .ui-button');
+        const cartEmptyMsg = document.getElementById('cart-empty-msg');
+
+        let cartItemCount = 0;
+
+        function openCart() {
+            cartPopup.style.transform = 'translateX(0)';
+            cartBackdrop.style.display = 'block';
+        }
+
+        function closeCart() {
+            cartPopup.style.transform = 'translateX(100%)';
+            cartBackdrop.style.display = 'none';
+        }
+        
+        function addToCart() {
+            cartItemCount++;
+            cartCountBadge.textContent = cartItemCount;
+            
+            if (cartEmptyMsg) {
+                cartEmptyMsg.style.display = 'none';
+            }
+        }
+
+
+        // ========================================================
+        // 파티클 효과 (Original)
+        // ========================================================
+        let colour="#40bfff"; 
+        var sparkles=50;
+        
+        var x=ox=400;
+        var y=oy=300;
+        var swide=800;
+        var shigh=600;
+        var sleft=sdown=0;
+        var tiny=new Array();
+        var star=new Array();
+        var starv=new Array();
+        var starx=new Array();
+        /* * [오타 수정] 
+         * (X) var stary=newArray(); 
+         * (O) var stary=new Array(); 
+         */
+        var stary=new Array(); 
+        var tinyx=new Array();
+        var tinyy=new Array();
+        var tinyv=new Array();
+
+        // [수정] window.onload - 파티클, 장바구니, 모달 로직 병합
+        window.onload=function() { 
+            if (document.getElementById) {
+                // 1. 파티클 초기화
+                var i, rats, rlef, rdow;
+                for (var i=0; i<sparkles; i++) {
+                    var rats=createDiv(3, 3);
+                    rats.style.visibility="hidden";
+                    rats.style.zIndex="999";
+                    document.body.appendChild(tiny[i]=rats);
+                    starv[i]=0;
+                    tinyv[i]=0;
+                    var rats=createDiv(5, 5);
+                    rats.style.backgroundColor="transparent";
+                    rats.style.visibility="hidden";
+                    rats.style.zIndex="999";
+                    var rlef=createDiv(1, 5);
+                    var rdow=createDiv(5, 1);
+                    rats.appendChild(rlef);
+                    rats.appendChild(rdow);
+                    rlef.style.top="2px";
+                    rlef.style.left="0px";
+                    rdow.style.top="0px";
+                    rdow.style.left="2px";
+                    document.body.appendChild(star[i]=rats);
+                }
+                set_width();
+                sparkle();
+
+                // 2. [수정] 장바구니 이벤트 리스너 초기화
+                if (cartToggleBtn) {
+                    cartToggleBtn.addEventListener('click', openCart);
+                }
+                if (cartCloseBtn) {
+                    cartCloseBtn.addEventListener('click', closeCart);
+                }
+                if (cartBackdrop) {
+                    cartBackdrop.addEventListener('click', closeCart);
+                }
+                allAddToCartButtons.forEach(button => {
+                    // [수정] 장바구니 버튼 클릭 시 이벤트 전파 중지
+                    button.addEventListener('click', (e) => {
+                        e.stopPropagation(); // 모달이 열리지 않도록 클릭 이벤트 차단
+                        addToCart();
+                    });
+                });
+
+                // 3. [추가] 상품 모달 팝업 로직
+                setupProductModal();
+            }
+        }
+        
+        // ========================================================
+        // [추가] 상품 모달 팝업 JS 로직
+        // ========================================================
+        function setupProductModal() {
+            const modalBackdrop = document.getElementById('product-modal-backdrop');
+            const modalPanel = document.getElementById('product-modal-panel');
+            const modalCloseBtn = document.getElementById('modal-close-btn');
+            
+            const modalImg = document.getElementById('modal-img');
+            const modalName = document.getElementById('modal-name');
+            const modalPrice = document.getElementById('modal-price');
+            const modalDesc = document.getElementById('modal-desc'); // 설명 요소
+            
+            const modalAddCartBtn = document.getElementById('modal-add-cart-btn');
+            const modalBuyBtn = document.getElementById('modal-buy-btn');
+
+            const allProductItems = document.querySelectorAll('.product-item');
+
+            // 전역 기본 컬러 (시로미용)
+            const defaultColor = getComputedStyle(document.documentElement).getPropertyValue('--color-primary').trim();
+
+            function openModal(itemElement) {
+                // 1. 데이터 추출
+                const img = itemElement.querySelector('img').src;
+                const name = itemElement.querySelector('h3').textContent;
+                const price = itemElement.querySelector('p.font-galmuri').textContent;
+                // [요구사항 4] 간단한 설명 (임시 텍스트)
+                const description = `${name}입니다. 좋아하는 캐릭터로 제작된 특별한 굿즈를 만나보세요.`;
+
+                // 2. 캐릭터 컬러 추출 (요구사항 1)
+                // 아이비/로지: 인라인 스타일에서 --color-primary 값을 가져옴
+                // 시로미: 인라인 스타일이 없으므로 전역 기본 컬러 사용
+                const charColor = itemElement.style.getPropertyValue('--color-primary') || defaultColor;
+
+                // 3. 모달에 데이터 채우기 (요구사항 4)
+                modalImg.src = img;
+                modalImg.alt = name;
+                modalName.textContent = name;
+                modalPrice.textContent = price;
+                modalDesc.textContent = description;
+
+                // 4. 모달에 테마 적용 (요구사항 1, 2, 3)
+                // 모달 패널 자체에 CSS 변수(--color-primary)를 설정하여 자식 요소들이 상속받게 함
+                modalPanel.style.setProperty('--color-primary', charColor);
+                modalPanel.style.setProperty('border-color', charColor);
+                modalPanel.style.setProperty('box-shadow', `6px 6px 0 0 ${charColor}`);
+                
+                // 가격표, 닫기 버튼 테두리 색상
+                modalPrice.style.color = charColor;
+                modalCloseBtn.style.borderColor = charColor;
+
+                // 이미지 테두리 색상
+                modalImg.parentElement.style.borderColor = charColor;
+
+                // 버튼 색상
+                modalAddCartBtn.style.borderColor = charColor;
+                modalAddCartBtn.style.color = charColor;
+                modalAddCartBtn.style.boxShadow = `4px 4px 0 0 ${charColor}`;
+                
+                modalBuyBtn.style.borderColor = charColor;
+                modalBuyBtn.style.boxShadow = `4px 4px 0 0 ${charColor}`;
+
+                // 5. 모달 보이기
+                modalBackdrop.style.display = 'flex';
+            }
+
+            function closeModal() {
+                modalBackdrop.style.display = 'none';
+                
+                // [중요] 다음 모달을 위해 적용했던 인라인 스타일 초기화
+                modalPanel.style.cssText = '';
+                modalPrice.style.cssText = '';
+                modalCloseBtn.style.cssText = '';
+                modalImg.parentElement.style.cssText = '';
+                modalAddCartBtn.style.cssText = '';
+                modalBuyBtn.style.cssText = '';
+            }
+
+            // 상품 아이템 카드 전체에 클릭 이벤트 추가
+            allProductItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    openModal(item);
+                });
+            });
+
+            // 닫기 버튼
+            modalCloseBtn.addEventListener('click', closeModal);
+
+            // 뒷배경 클릭 시 닫기
+            modalBackdrop.addEventListener('click', (e) => {
+                if (e.target === modalBackdrop) {
+                    closeModal();
+                }
+            });
+
+            // 모달 내부 버튼 클릭 시 이벤트 전파 중지 (모달이 닫히지 않게)
+            modalAddCartBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                addToCart(); // 장바구니 로직 실행
+                alert(`${modalName.textContent}을(를) 장바구니에 담았습니다.`);
+            });
+
+            modalBuyBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                alert(`${modalName.textContent}을(를) 바로 구매합니다. (결제 로직 필요)`);
+            });
+        }
+
+
+        // (이하 파티클 로직 - 변경 없음)
+        function sparkle() {
+            var c;
+            if (Math.abs(x-ox)>1 || Math.abs(y-oy)>1) {
+                ox=x;
+                oy=y;
+                for (c=0; c<sparkles; c++) if (!starv[c]) {
+                    star[c].style.left=(starx[c]=x)+"px";
+                    star[c].style.top=(stary[c]=y+1)+"px";
+                    star[c].style.clip="rect(0px, 5px, 5px, 0px)";
+                    star[c].childNodes[0].style.backgroundColor=star[c].childNodes[1].style.backgroundColor=(colour=="random")?newColour():colour;
+                    star[c].style.visibility="visible";
+                    starv[c]=50;
+                    break;
+                }
+            }
+            for (c=0; c<sparkles; c++) {
+                if (starv[c]) update_star(c);
+                if (tinyv[c]) update_tiny(c);
+            }
+            setTimeout("sparkle()", 40);
+        }
+
+        function update_star(i) {
+            if (--starv[i]==25) star[i].style.clip="rect(1px, 4px, 4px, 1px)";
+            if (starv[i]) {
+                stary[i]+=1+Math.random()*3;
+                starx[i]+=(i%5-2)/5;
+                if (stary[i]<shigh+sdown) {
+                    star[i].style.top=stary[i]+"px";
+                    star[i].style.left=starx[i]+"px";
+                }
+                else {
+                    star[i].style.visibility="hidden";
+                    starv[i]=0;
+                    return;
+                }
+            }
+            else {
+                tinyv[i]=50;
+                tiny[i].style.top=(tinyy[i]=stary[i])+"px";
+                tiny[i].style.left=(tinyx[i]=starx[i])+"px";
+                tiny[i].style.width="2px";
+                tiny[i].style.height="2px";
+                tiny[i].style.backgroundColor=star[i].childNodes[0].style.backgroundColor;
+                star[i].style.visibility="hidden";
+                tiny[i].style.visibility="visible"
+            }
+        }
+
+        function update_tiny(i) {
+            if (--tinyv[i]==25) {
+                tiny[i].style.width="1px";
+                tiny[i].style.height="1px";
+            }
+            if (tinyv[i]) {
+                tinyy[i]+=1+Math.random()*3;
+                tinyx[i]+=(i%5-2)/5;
+                if (tinyy[i]<shigh+sdown) {
+                    tiny[i].style.top=tinyy[i]+"px";
+                    tiny[i].style.left=tinyx[i]+"px";
+                }
+                else {
+                    tiny[i].style.visibility="hidden";
+                    tinyv[i]=0;
+                    return;
+                }
+            }
+            else tiny[i].style.visibility="hidden";
+        }
+
+        document.onmousemove=mouse;
+        function mouse(e) {
+            if (e) {
+                y=e.pageY;
+                x=e.pageX;
+            }
+            else {
+                set_scroll();
+                y=event.y+sdown;
+                x=event.x+sleft;
+            }
+        }
+
+        window.onscroll=set_scroll;
+        function set_scroll() {
+            if (typeof(self.pageYOffset)=='number') {
+                sdown=self.pageYOffset;
+                sleft=self.pageXOffset;
+            }
+            else if (document.body && (document.body.scrollTop || document.body.scrollLeft)) {
+                sdown=document.body.scrollTop;
+                sleft=document.body.scrollLeft;
+            }
+            else if (document.documentElement && (document.documentElement.scrollTop || document.documentElement.scrollLeft)) {
+                sleft=document.documentElement.scrollLeft;
+                sdown=document.documentElement.scrollTop;
+            }
+            else {
+                sdown=0;
+                sleft=0;
+            }
+        }
+
+        window.onresize=set_width;
+        function set_width() {
+            var sw_min=999999;
+            var sh_min=999999;
+            if (document.documentElement && document.documentElement.clientWidth) {
+                if (document.documentElement.clientWidth>0) sw_min=document.documentElement.clientWidth;
+                if (document.documentElement.clientHeight>0) sh_min=document.documentElement.clientHeight;
+            }
+            if (typeof(self.innerWidth)=='number' && self.innerWidth) {
+                if (self.innerWidth>0 && self.innerWidth<sw_min) sw_min=self.innerWidth;
+                if (self.innerHeight>0 && self.innerHeight<sh_min) sh_min=self.innerHeight;
+            }
+            if (document.body.clientWidth) {
+                if (document.body.clientWidth>0 && document.body.clientWidth<sw_min) sw_min=document.body.clientWidth;
+                if (document.body.clientHeight>0 && document.body.clientHeight<sh_min) sh_min=document.body.clientHeight;
+            }
+            if (sw_min==999999 || sh_min==999999) {
+                sw_min=800;
+                sh_min=600;
+            }
+            swide=sw_min;
+            shigh=sh_min;
+        }
+
+        function createDiv(height, width) {
+            var div=document.createElement("div");
+            div.style.position="absolute";
+            div.style.height=height+"px";
+            div.style.width=width+"px";
+            div.style.overflow="hidden";
+            return (div);
+        }
+
+        function newColour() {
+            var c=new Array();
+            c[0]=255;
+            c[1]=Math.floor(Math.random()*256);
+            c[2]=Math.floor(Math.random()*(256-c[1]/2));
+            c.sort(function(){return (0.5 - Math.random());});
+            return ("rgb("+c[0]+", "+c[1]+", "+c[2]+")");
+        }
+    // ]]>
+    </script>
+
+</body>
+</html>

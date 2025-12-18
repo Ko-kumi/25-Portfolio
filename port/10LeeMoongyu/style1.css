@@ -1,0 +1,248 @@
+@charset "UTF-8";
+
+        *{margin: 0;padding: 0;}
+        a{
+            text-decoration: none;
+            color: #333;}
+
+
+       ul{list-style: none;}     
+
+
+       header{
+        background: url(../imuges/big\ img.jpg);
+        width: 100%;
+        height: 700px;
+          background-repeat:no-repeat;
+        background-size: cover;
+        background-position: center;
+        width: 100%;
+        height: 600px;
+       
+       }
+
+       .logo{
+        position: absolute;
+        color: #fff;
+        top: 15px;
+        left: 150px;
+       }
+       .nav{
+        width: 100%;
+        background: #000;
+        height: 80px;
+       }
+       .nav ul{
+        height: inherit;
+        width: 80%;
+        margin: auto;
+       
+       }
+       .nav ul li{
+         display: inline-block;
+         float: right;
+         height: 40px;
+         line-height: 40px;
+         margin-top: 20px;
+        }
+       .nav ul li a{
+        color: #fff;
+         display: block;
+        height: inherit;
+        line-height: 40px;
+        padding: 0 20px;
+       }
+
+       .nav ul li a:hover{
+        background: #fff;
+        color: blue;
+        
+
+       }
+
+
+       .title-sub{
+        text-align: center;
+        padding-top: 150px;
+        font-size: 2.3rem;
+        color: beige;
+       }
+       
+
+
+       section{
+        width: 100%;
+        margin: 100px 0;
+       }
+
+         section h3{
+            text-align: center;
+            font-size: 2.1rem;
+         }
+
+        .bar .section-title{
+        width: 1070px;
+        height: inherit;/*80px*/
+         text-align: center;
+        line-height: 80px;
+        margin-top: 100px;
+
+    }
+
+
+    .bar .section-title ul{
+        overflow: hidden;
+    }
+
+
+    .bar .section-title ul li{
+        width: 50%;
+        float: left;
+        font-size: 2.1rem;
+
+    }
+
+
+
+    .article{width: 1070px;
+        margin: 100px auto;
+        border-bottom: 3px solid #333;
+        margin-top: 10px;
+        margin-bottom: 100px;
+       
+        }
+   
+
+   .section{
+    width: 1070px;
+    margin: auto;
+    
+   }
+
+   .section-title2 h3{padding-bottom:  20px;}
+
+
+    .section h3{padding-bottom: 20px;}
+
+    
+    .article img{
+        width: 350px;
+    }    
+
+
+    .article .list-pic{
+        width: inherit;
+        margin-bottom: 30px;
+    }
+
+
+    .article .list-pic ul{overflow: hidden;}
+
+
+    .article .list-pic ul li{
+        float: left;
+        margin-right: 10px;
+    }
+
+      .article .list-pic ul li:last-child{
+        margin: 0;
+      }
+
+    .list-pic2 ul{overflow: hidden;}
+
+
+    .list-pic2 ul li{
+        width: 530px;
+        float: left;
+    }
+
+    .list-pic2 img{width:520px ;}
+
+     .list-pic2 ul li:last-child{
+        float: right;
+     }
+
+  .list-pic img{
+    width: 340px;
+
+  }
+
+
+
+  .title-sub3{
+    margin: 100px 0;
+  }
+
+
+  .article2{
+    border-bottom: 3px solid #333;
+    padding-bottom: 100px;
+  }
+
+
+  .article3{
+    width: 1070px;
+    height: 80px;
+  
+   margin-top: 50px;
+  }
+
+
+
+
+
+  .article3 ul li{
+    width: calc(1070px/4);
+    float: left;
+    text-align: center;
+    border-right: 2px solid #333;
+    border-bottom: 2px solid #333;
+    box-sizing: border-box;
+    line-height: 50px;
+  }
+
+   .article3 ul li:last-child{
+    border-right: 0;
+   }
+
+footer{width: 100%; background: #ddd; padding: 50px 0;}
+   .footer{
+    width: 1070px;
+    margin: auto;
+    overflow: hidden;
+    color: #000;
+   
+   }
+.footer div{
+    width:calc(1040px / 4);
+    float: left;
+    margin-right: 10px;
+}
+   .footer1{
+    margin: auto;
+   }
+.footer div:last-child{
+    margin: 0;}
+    .footer h4{color: #333;padding: 10px;}
+
+    .footer p{padding-bottom: 20px;}
+
+
+     .left-btn,
+     .right-btn{
+      width: 80px;
+      height: 80px;
+      background: #ddd;
+      color: #000;
+      text-align: center;
+      line-height: 80px;
+      position: absolute;
+      font-size: 2.5rem;
+    }
+
+
+    .left-btn{top: 330px; left: 100px;}
+    .right-btn{top: 330px; right: 100px;}
+   
+
+    .left-btn:hover,.right-btn:hover{background: #000; color: #fff;}

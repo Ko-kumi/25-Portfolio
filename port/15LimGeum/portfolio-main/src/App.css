@@ -1,0 +1,67 @@
+:root {
+  --bg-color: #fff;
+  --text-color: #212529;
+  --bg-color-rgb: 255, 255, 255;
+  --text-color-rgb: 33, 37, 41;
+}
+
+.App.dark {
+  --bg-color: #212529;
+  --text-color: #fff;
+  --bg-color-rgb: 33, 37, 41;
+  --text-color-rgb: 255, 255, 255;
+}
+
+body {
+  padding-top: 56px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+section {
+  padding: 60px 0;
+}
+
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.card {
+  transition: transform 0.2s;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  border: 1px solid rgba(var(--text-color-rgb), 0.125);
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.bg-dark {
+  background-color: #000 !important;
+}
+
+.bg-light {
+  background-color: #f8f9fa !important;
+}
+
+.text-white {
+  color: #fff !important;
+}
+
+.App.dark .bg-light {
+  background-color: #343a40 !important;
+}
+
+.App.dark .text-dark {
+  color: #fff !important;
+}
+
+.App.dark .card {
+    border: 1px solid rgba(255, 255, 255, 0.125);
+}

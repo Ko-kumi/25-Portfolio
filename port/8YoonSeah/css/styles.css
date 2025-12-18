@@ -1,0 +1,647 @@
+/* 기본 설정 및 리셋 */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    line-height: 1.6;
+    background-color: #fff;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.content-section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+/* --- 1. 헤더 (Header) --- */
+.main-header {
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.main-nav ul {
+    display: flex;
+    gap: 30px;
+    font-size: 18px;
+}
+
+.header-icons {
+    display: flex;
+    gap: 15px;
+    font-size: 18px;
+}
+
+/* --- 2.1 메인 배너 (Main Banner) - 최종 수정 반영: 이미지 가로 확장 --- */
+.main-banner {
+    /* ... (기존 스타일 유지) ... */
+    height: 600px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin: 0 0 40px 0; 
+}
+
+/* 왼쪽 텍스트 영역 */
+.banner-text {
+    position: absolute;
+    /* 💡 텍스트를 왼쪽으로 더 붙이고 영역을 좁힘 (10% -> 5%) */
+    left: 15%; 
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: left;
+    z-index: 10;
+    /* 💡 텍스트가 이미지에 가려지지 않도록 너비 제한 */
+    max-width: 300px; 
+}
+
+.banner-text h2 {
+    font-size: 48px;
+    margin: 0 0 10px 0;
+}
+
+.banner-text p {
+    font-size: 16px;
+    margin: 5px 0;
+}
+
+.banner-text .view-detail-btn {
+    padding: 8px 15px;
+    border: 1px solid #333;
+    background-color: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+/* 오른쪽 이미지 컨테이너 */
+.banner-img-container {
+    /* 이미지가 배너 영역을 꽉 채우도록 설정 */
+    width: 100%; 
+    height: 100%; 
+    max-width: none;
+    
+    /* Flexbox 정렬에 영향을 받지 않도록 absolute 또는 right 정렬 고려 */
+    /* 현재 Flexbox 구조에서는 텍스트 영역이 왼쪽 공간을 차지하므로, 
+       이미지가 텍스트 옆 남은 공간을 채우도록 하기 위해 아래와 같이 설정합니다.
+       텍스트가 absolute로 배치되어 있으므로, 이미지는 남은 공간을 채우기 쉽습니다.
+    */
+}
+
+/* 실제 이미지 태그 스타일 */
+.banner-img-container .banner-img {
+    width: 100%;
+    height: 100%;
+    /* 이미지가 컨테이너를 꽉 채우도록 설정 */
+    object-fit: cover; 
+    display: block;
+}
+
+/* --- 2.2 추천 상품 (Recommended Product) --- */
+.recommended-products h2,
+.promotion h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 20px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.product-card {
+    text-align: l;
+}
+
+/* 이미지가 없는 경우를 대비한 플레이스홀더 스타일 */
+.product-img {
+    background-color: #eee;
+    height: 250px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+    color: #666;
+    
+    /* 💡 이미지 태그를 사용할 경우 */
+    width: 100%;
+    object-fit: cover;
+}
+
+.price-info {
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.discount {
+    color: #e60023;
+    margin-right: 10px;
+}
+
+/* --- 2.3 프로모션 (Promotion) --- */
+.promotion-container {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+}
+
+.promotion-main {
+    display: flex;
+    gap: 30px;
+    /* 두 요소를 나란히 배치하고 높이를 기준으로 정렬합니다. */
+    align-items: flex-start;
+    /* 💡 섹션의 기준 높이를 설정 (큰 이미지 높이 기준) */
+    height: 350px; 
+}
+
+.promo-img-large {
+    /* 이전에 제거했던 배경색 속성 없음 */
+    flex: 1;
+    height: 100%; /* 부모 (.promotion-main) 높이 전체 사용 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #666;
+}
+
+/* HTML에서 <img> 태그에 인라인 스타일을 적용했으므로, 
+   여기에 별도 스타일이 없어도 됩니다. (필요 시 아래 추가)
+.promo-img-large img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+*/
+
+.promo-details {
+    flex: 1;
+    padding: 0;
+    
+    /* 💡 내부 요소를 정렬하기 위한 Flexbox 설정 */
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* .promotion-main의 높이를 따라가도록 설정 */
+    /* 💡 내부 콘텐츠를 위아래로 분산/정렬합니다. */
+    justify-content: space-between; 
+    line-height: 100%;
+}
+
+.promo-details h3 {
+    font-size: 24px;
+    margin-top: 0;
+}
+
+.promo-details p{
+    font-size: 12px;
+    padding-top: 2px;
+    margin-top: 5px;
+}
+
+/* 썸네일 바로 위에 있는 "Product Composition" 텍스트 */
+.promo-details p:last-of-type {
+    margin-top: 20px; 
+    margin-bottom: 5px; 
+}
+
+.promo-thumbs {
+    display: flex;
+    gap: 10px;
+    /* justify-content: space-between에 의해 자동으로 하단에 위치 */
+    margin-top: 0; 
+    margin-bottom: 0;
+    padding-top: 20px; 
+    border-top: 1px solid #ccc;
+}
+
+.thumb-img {
+    /* 이전에 제거했던 배경색 속성 없음 */
+    width: 80px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #666;
+    border: 1px solid #eee; /* 썸네일 테두리 추가 */
+}
+
+/* --- 2.4 DIVE IN 섹션 (최종 레이아웃 반영 및 스타일 격리) --- */
+.divein-section {
+    max-width: 1400px;
+    margin: 80px auto;
+    padding: 0 20px;
+}
+
+/* 좌측 세로 탭과 우측 콘텐츠를 감싸는 컨테이너 */
+.divein-content-area-vertical {
+    display: flex;
+    max-width: 1200px; 
+    margin: 0 auto;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* 1. 왼쪽 텍스트 및 세로 탭 영역 */
+.divein-left-vertical {
+    flex-shrink: 0;
+    width: 250px; /* 텍스트와 탭 영역 확보 */
+    padding-top: 10px;
+}
+
+/* 헤더 텍스트 영역 */
+.divein-header-text {
+    margin-bottom: 40px;
+}
+
+.divein-header-text .collection-title {
+    font-size: 14px;
+    color: #999;
+    margin: 0;
+}
+
+.divein-header-text .divein-title {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 5px 0 10px 0;
+}
+
+.divein-header-text .title-underline {
+    width: 20px;
+    height: 2px;
+    background-color: #333;
+    margin-bottom: 15px;
+}
+
+.divein-header-text .divein-description {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.4;
+}
+
+/* 세로 탭 버튼 영역 */
+.divein-tabs-vertical {
+    display: flex;
+    flex-direction: column;
+}
+
+.divein-tabs-vertical .tab-button {
+    width: 100%;
+    padding: 15px 20px;
+    margin: 0; 
+    border: 1px solid #ccc;
+    border-bottom: none; /* 하단 경계선 제거 */
+    text-align: left;
+    background-color: #fff;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.divein-tabs-vertical .tab-button:last-child {
+    border-bottom: 1px solid #ccc; /* 마지막 버튼에만 하단 경계선 추가 */
+}
+
+/* 활성화된 버튼 스타일 */
+.divein-tabs-vertical .tab-button.active {
+    background-color: #f7f7f7; /* 배경색 변경 */
+    font-weight: bold;
+    border: 1px solid #333; /* 활성화된 테두리 */
+    z-index: 1; /* 다른 버튼 위에 보이도록 */
+    position: relative;
+}
+.divein-tabs-vertical .tab-button.active + .tab-button {
+    border-top: 1px solid #333; /* 다음 버튼의 윗선도 맞춤 */
+}
+
+
+/* 2. 오른쪽 상품 목록 컨테이너 */
+.divein-right-content-modified {
+    flex-grow: 1;
+    max-width: 950px; /* 폭 조정 */
+}
+
+/* 탭 콘텐츠 (상품 그리드) 스타일 */
+.divein-right-content-modified .tab-content { display: none; }
+.divein-right-content-modified .tab-content.active { display: block; }
+
+/* 💡 DIVEIN 섹션의 그리드 스타일 (이 클래스만 적용) */
+.divein-right-content-modified .product-grid-vertical {
+    display: flex; 
+    gap: 15px; /* 상품 간격 조정 */
+    align-items: flex-start; 
+}
+
+.divein-right-content-modified .product-card {
+    flex: 1; 
+    text-align: center; 
+    min-width: 200px; 
+    position: relative;
+    /* 텍스트/가격 영역의 배경색을 밝은 회색으로 칠해 이미지와 분리 */
+    background-color: #f7f7f7; 
+}
+.produt-img2{
+    height: 2000px;
+}
+
+/* 💡 이미지 태그에 적용되는 스타일 */
+.divein-right-content-modified .product-card .product-img {
+    width: 100%; 
+    object-fit: cover; 
+    /* 이미지 높이를 너비와 같게 설정하여 정사각형 비율을 맞춤 */
+    height: 200px; 
+    background-color: #eee;
+    margin-bottom: 0; /* 텍스트에 붙임 */
+}
+
+/* 큰 이미지 카드 높이와 배경색 조정 */
+.divein-right-content-modified .product-card .product-img.large {
+    height: 400px; /* 큰 이미지는 높이 두 배 */
+    background-color: #d8d8d8;
+}
+
+/* 상품 설명 */
+.divein-right-content-modified .product-card .product-desc {
+    font-size: 13px;
+    color: #333;
+    margin: 15px 0 5px 0; /* 위아래 여백 추가 */
+    padding: 0 10px;
+    min-height: 30px;
+}
+
+/* 가격 정보 상세 스타일 */
+.divein-right-content-modified .product-card .price-info {
+    font-size: 16px;
+    margin-top: 5px;
+    margin-bottom: 15px; /* 하단 여백 추가 */
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+}
+
+/* 가격 정보 내부 스타일 */
+.divein-right-content-modified .product-card .price-info > * {
+    margin: 2px 0;
+}
+
+.divein-right-content-modified .product-card .price-info .discount {
+    color: #e60023;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.divein-right-content-modified .product-card .price-info del {
+    color: #999;
+    font-weight: normal;
+    font-size: 12px;
+}
+
+/* 장바구니 아이콘 위치 조정 */
+.divein-right-content-modified .product-card .cart-icon {
+    position: absolute;
+    bottom: 15px; 
+    right: 15px; 
+    font-size: 18px;
+    color: #999;
+}
+
+/* --- 3. 푸터 (Footer) --- */
+.main-footer {
+    background-color: #333948;
+    color: white;
+    padding: 40px 0;
+    font-size: 12px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer-logo {
+    font-size: 18px;
+    font-weight: bold;
+    align-self: flex-start;
+}
+
+.footer-links {
+    display: flex;
+    gap: 50px;
+    flex: 2;
+    padding-left: 50px; 
+}
+
+.footer-links h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.footer-links li {
+    margin-bottom: 5px;
+}
+
+.footer-misc {
+    flex: 1;
+    text-align: right;
+}
+
+.footer-misc input {
+    padding: 10px;
+    border: none;
+    width: 150px;
+}
+
+.footer-misc button {
+    padding: 10px;
+    background-color: white;
+    color: #333948;
+    border: none;
+    cursor: pointer;
+}
+
+
+/* --- 2.2 추천 상품 (Recommended Product) - 최종 카드 레이아웃 반영 --- */
+
+.recommended-products h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 20px;
+}
+
+/* 탭 버튼 컨테이너 스타일 */
+.product-tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+/* 탭 버튼 개별 스타일 (이전과 동일) */
+.rec-tab-button {
+    padding: 10px 20px;
+    margin: 0 5px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.rec-tab-button.active {
+    font-weight: bold;
+    color: #333;
+    border: 1px solid #333;
+    border-radius: 5px;
+}
+
+.rec-tab-button:not(.active) {
+    border-color: #eee;
+    color: #999;
+}
+
+/* 탭 콘텐츠 공통 스타일 */
+.recommended-products .tab-content {
+    display: none;
+}
+
+.recommended-products .tab-content.active {
+    display: block;
+}
+
+/* 상품 그리드 (4열 유지) */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px; /* 상품 간격 조정 */
+}
+
+/* 상품 카드 컨테이너 */
+.product-card {
+    text-align: left; /* 전체 텍스트를 왼쪽 정렬로 변경 */
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 10px; /* 하단 공간 확보 */
+}
+/* 이미지 및 찜 아이콘 감싸는 래퍼 */
+.product-img-wrap {
+    position: relative;
+    margin-bottom: 10px;
+    overflow: hidden; /* 이미지가 튀어나오지 않도록 */
+}
+
+/* 실제 이미지 태그 스타일 */
+.product-img {
+    width: 100%;
+    height: 300px; /* 높이 조정 (이미지처럼 세로로 긴 형태) */
+    object-fit: cover;
+    display: block;
+    background-color: transparent !important;
+}
+
+/* 찜 아이콘 (하트) 스타일 - ::before를 사용하여 아이콘 삽입 및 상태 관리 */
+.heart-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 20px;
+    cursor: pointer;
+    color: #fff; /* 기본 아이콘 색상 (배경이 밝으면 투명 또는 흰색) */
+    text-shadow: 0 0 5px rgba(0,0,0,0.3);
+    padding: 2px; /* 클릭 영역 확보 */
+}
+
+/* 1. 기본 상태: 빈 하트 (🤍) */
+.heart-icon::before {
+    content: "\2661"; /* 유니코드 U+2661 (빈 하트) */
+    color: #000000; /* 아이콘 색상: 흰색 */
+    /* 폰트 종류에 따라 아이콘이 다르게 보일 수 있습니다. */
+}
+
+/* 2. 클릭된 상태: 채워진 하트 (❤️) */
+.heart-icon.liked::before {
+    content: "\2764"; /* 유니코드 U+2764 (채워진 하트) */
+    color: #ff4757; /* 아이콘 색상: 빨간색 */
+}
+
+/* 상품 설명 스타일 */
+.product-desc-rec {
+    font-size: 13px;
+    color: #333;
+    margin: 0 0 10px 0;
+    line-height: 1.4;
+    min-height: 35px; /* 텍스트 2줄을 위한 최소 높이 */
+    text-align: left;
+}
+
+/* 가격 및 장바구니 컨테이너 (Flexbox로 좌우 정렬) */
+.price-and-cart {
+    margin-top: auto; /* 카드를 맨 아래로 밀어냄 */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end; /* 가격 정보를 아래로 정렬 */
+    width: 100%;
+}
+
+/* 가격 정보 그룹 */
+.price-info-rec {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+}
+
+/* 할인율 */
+.price-info-rec .discount {
+    color: #e60023;
+    font-weight: bold;
+    font-size: 16px; 
+}
+
+/* 최종 가격 */
+.price-info-rec .final-price {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* 원래 가격 */
+.price-info-rec .original-price {
+    color: #999;
+    font-size: 12px;
+    font-weight: normal;
+    text-decoration: line-through;
+}
+
+/* 장바구니 아이콘 스타일 */
+.cart-icon-rec {
+    font-size: 20px;
+    color: #333;
+    cursor: pointer;
+}

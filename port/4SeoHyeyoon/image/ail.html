@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vintage Treasures</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* 기본 스타일 및 폰트 */
+:root {
+    --color-dark-brown: #4B3A2A; /* 헤더, 푸터, 진한 텍스트 기반 (차분한 다크코코아) */
+    --color-medium-brown: #7D746B; /* 부드러운 보조 텍스트 / 서브 강조 */
+    --color-accent-gold: #8B5A2B; /* 버튼 메인 포인트 (카라멜 브라운) */
+    --color-light-beige: #FAF6EE; /* 전체 배경 기본톤 */
+    --color-story-bg: #E5D8C3; /* Story 섹션 / 카드 배경의 따뜻한 베이지 */
+    --color-text-primary: #4B3A2A; /* 본문 & 헤드라인 기본 글자 컬러 */
+}
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Lora', serif;
+    background-color: var(--color-light-beige);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3 {
+    font-family: 'Old Standard TT', serif;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 2.5em;
+    padding: 40px 0 20px;
+}
+
+/* --- 버튼 스타일 --- */
+.btn {
+    padding: 12px 25px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+    transition: background-color 0.3s, opacity 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary, .btn-show-all, .btn-add-cart, .btn-subscribe, .btn-learn-more {
+    background-color: var(--color-accent-gold);
+    color: white;
+}
+.btn-primary:hover, .btn-show-all:hover, .btn-add-cart:hover, .btn-subscribe:hover, .btn-learn-more:hover {
+    background-color: var(--color-medium-brown);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+}
+.btn-secondary:hover {
+    opacity: 0.8;
+}
+
+/* --- 헤더 및 내비게이션 --- */
+.main-header {
+    background-color: var(--color-dark-brown);
+    color: white;
+    padding: 15px 0;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Old Standard TT', serif;
+    font-size: 1.5em;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+/* --- Hero 섹션 --- */
+.hero-section {
+    background:url(image/header.jpg) center/cover no-repeat var(--color-dark-brown);
+    padding: 150px 20px;
+    color: white;
+    text-align: center;
+    position: relative;
+
+    /* 배경 이미지와 텍스트의 대비를 위한 오버레이 */
+    box-shadow: inset 0 0 0 1000px rgba(0, 0, 0, 0.4); 
+}
+
+.hero-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.hero-content h1 {
+    font-size: 3.5em;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+}
+
+.hero-buttons a {
+    margin: 0 10px;
+}
+
+/* --- Featured Treasures 섹션 (상품) --- */
+.featured-treasures {
+    text-align: center;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* 반응형 3열 */
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.product-card {
+    background-color: white;
+    border: 1px solid #d7ccc8;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    position: relative;
+}
+
+.product-image-placeholder {
+    height: 200px;
+    background-color: #eee;
+    margin-bottom: 15px;
+    /* 이미지 대체 */
+    background: url('product-placeholder.jpg') center/cover no-repeat; 
+    border-radius: 2px;
+}
+
+.sale-tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--color-accent-gold);
+    color: white;
+    padding: 5px 10px;
+    font-size: 0.8em;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.product-desc {
+    font-style: italic;
+    color: #666;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+}
+
+.product-price {
+    font-weight: bold;
+    color: var(--color-accent-gold);
+    font-size: 1.2em;
+    margin-bottom: 15px;
+}
+
+.btn-add-cart {
+    width: 100%;
+}
+
+/* --- Our Story 섹션 --- */
+.our-story-section {
+    background-color: var(--color-story-bg);
+    padding: 80px 0;
+}
+
+.story-flex {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+
+.story-content {
+    flex: 1;
+    text-align: left;
+}
+
+.story-content h2 {
+    text-align: left;
+    padding: 0;
+    margin-bottom: 10px;
+}
+
+.story-content p {
+    margin-bottom: 30px;
+}
+
+.story-image-container {
+    flex: 1;
+}
+
+.story-image-placeholder {
+    height: 400px;
+    background: url('image/vintage.jpg') center/cover no-repeat;
+}
+
+.story-stats {
+    display: flex;
+    gap: 50px;
+    margin-bottom: 30px;
+}
+
+.stat-item span {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: var(--color-accent-gold);
+    display: block;
+}
+
+.stat-item p {
+    font-size: 1em;
+    color: var(--color-text-primary);
+    margin: 0;
+}
+
+/* --- Testimonials 섹션 --- */
+.testimonials-section {
+    text-align: center;
+}
+
+.testimonial-card {
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 40px 20px;
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    position: relative;
+    border-radius: 4px;
+}
+
+.quote {
+    font-style: italic;
+    font-size: 1.1em;
+    margin-bottom: 15px;
+}
+
+.customer-name {
+    font-weight: bold;
+    color: var(--color-medium-brown);
+}
+
+.testimonial-nav span {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background-color: #ccc;
+    border-radius: 50%;
+    margin: 0 5px;
+    cursor: pointer;
+}
+.testimonial-nav span:first-child {
+    background-color: var(--color-accent-gold);
+}
+
+/* --- Community 섹션 --- */
+.community-section {
+    background-color: var(--color-dark-brown);
+    color: white;
+    text-align: center;
+    padding: 60px 0;
+}
+
+.community-content h2 {
+    color: white;
+}
+
+.community-content p {
+    margin-bottom: 30px;
+    font-size: 1.1em;
+}
+
+.signup-form input[type="email"] {
+    padding: 12px 20px;
+    width: 300px;
+    max-width: 80%;
+    border: none;
+    border-radius: 2px;
+    margin-right: 10px;
+    font-size: 1em;
+}
+
+/* --- 푸터 --- */
+.main-footer {
+    background-color: var(--color-dark-brown);
+    color: white;
+    padding: 40px 0 10px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+    gap: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 30px;
+    margin-bottom: 10px;
+}
+
+.footer-col h4 {
+    color: white;
+    text-align: left;
+    font-size: 1.2em;
+    margin-bottom: 15px;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9em;
+}
+
+.footer-col ul a:hover {
+    color: white;
+}
+
+.logo-col .logo {
+    margin-bottom: 20px;
+}
+
+.social-links a {
+    color: white;
+    font-size: 1.2em;
+    margin-right: 15px;
+    opacity: 0.8;
+}
+
+.footer-bottom {
+    text-align: center;
+    font-size: 0.8em;
+    padding-top: 10px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* --- 반응형 디자인 (모바일 최적화) --- */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+    }
+    .nav-links {
+        margin-top: 10px;
+        gap: 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5em;
+    }
+
+    .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .story-flex {
+        flex-direction: column-reverse; /* 이미지-텍스트 순서를 모바일에서 조정 */
+        text-align: center;
+    }
+    
+    .story-content, .story-image-container {
+        width: 100%;
+        text-align: center;
+    }
+
+    .story-content h2 {
+        text-align: center;
+    }
+
+    .story-stats {
+        justify-content: center;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr 1fr; /* 모바일에서 2열 */
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr; /* 모바일에서 2x2 레이아웃 */
+    }
+    
+    .logo-col {
+        grid-column: span 2; /* 로고 컬럼은 2칸 차지 */
+        text-align: center;
+    }
+
+    .signup-form input[type="email"] {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-grid {
+        grid-template-columns: 1fr; /* 초소형 모바일에서 1열 */
+    }
+}
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <nav class="container navbar">
+            <div class="logo">Vintage Treasures</div>
+            <ul class="nav-links">
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#Policy">Policy</a></li>
+                <li><a href="#About">About</a></li>
+                <li><a href="#Contact">Contact</a></li>
+                <li><a href="#5"><i class="fas fa-shopping-bag"></i></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-content container">
+            <h1>Discover Timeless Vintage Treasures</h1>
+            <p>We handpick aged, storied pieces that add character and history to your life. They aren't just objects, they're stories.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary">Explore Our Shop</a>
+                <a href="#" class="btn btn-secondary">Learn the Story</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="shop" class="featured-treasures section-padding">
+        <div class="container">
+            <h2>Featured Treasures</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image-placeholder">
+                        <img src="image/imgai1.jpg" alt="">
+                    </div>
+                    <h3>Antique Pocket Compass</h3>
+                    <p class="product-desc">antique leather bound compass</p>
+                    <p class="product-price">$189.99</p>
+                    <button class="btn btn-add-cart">Add to cart</button>
+                    <span class="sale-tag">Sale</span>
+                </div>
+                <div class="product-card">
+                    <div class="product-image-placeholder">
+                        <img src="image/imgai2..jpg" alt="" width="200px">
+                    </div>                   
+                    <h3>Antique Leather Journal</h3>
+                    <p class="product-desc">antique leather journal</p>
+                    <p class="product-price">$32.99</p>
+                    <button class="btn btn-add-cart">Add to cart</button>
+                    <span class="sale-tag">Sale</span>
+                </div>
+                <div class="product-card">
+                    <div class="product-image-placeholder">
+                        <img src="image/imaai3..jpg" alt="" width="200px">
+                    </div>
+                    <h3>Art Deco Table Lamp</h3>
+                    <p class="product-desc">art deco glass top table lamp</p>
+                    <p class="product-price">$54.99</p>
+                    <button class="btn btn-add-cart">Add to cart</button>
+                    <span class="sale-tag">Sale</span>
+                </div>
+                <div class="product-card">
+                    <div class="product-image-placeholder">
+                        <img src="image/imgai4.jpg" alt="">
+                    </div>
+                    <h3>Victorian Pocket Watch</h3>
+                    <p class="product-desc">beautiful victorian pocket watch</p>
+                    <p class="product-price">$124.99</p>
+                    <button class="btn btn-add-cart">Add to cart</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-image-placeholder">
+                        <img src="image/imgai5.jpg" alt="">
+                    </div>
+                    <h3>RARE Antique Gramophone</h3>
+                    <p class="product-desc">RARE antique gramophone</p>
+                    <p class="product-price">$453.27</p>
+                    <button class="btn btn-add-cart">Add to cart</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-image-placeholder">
+                        <img src="image/imgai6.jpg" alt="">
+                    </div>
+                    <h3>Antique Tea Set</h3>
+                    <p class="product-desc">beautiful antique tea set</p>
+                    <p class="product-price">$98.99</p>
+                    <button class="btn btn-add-cart">Add to cart</button>
+                </div>
+            </div>
+            <a href="#" class="btn btn-show-all">View All Products</a>
+        </div>
+    </section>
+
+    <section id="Policy" class="our-story-section">
+        <div class="container story-flex">
+            <div class="story-content">
+                <h2>Our Story of Timeless Beauty</h2>
+                <p>Our story starts with a passion for history and craftsmanship. We scour the globe to find exceptional items that have stood the test of time, giving them a second life and a new story in your home. Every treasure is carefully inspected, authenticated, and restored where necessary to ensure its quality for generations to come. We believe that true beauty is found in the traces of time.</p>
+                <div class="story-stats">
+                    <div class="stat-item">
+                        <span>500+</span>
+                        <p>Happy Clients</p>
+                    </div>
+                    <div class="stat-item">
+                        <span>98%</span>
+                        <p>Positive Feedback</p>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-learn-more">Learn Our Story</a>
+            </div>
+            <div class="story-image-container">
+                <div class="story-image-placeholder"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="About" class="testimonials-section section-padding">
+        <div class="container">
+            <h2>What Our Customers Say</h2>
+            <div class="testimonial-card">
+                <p class="quote">"The quality and authenticity of their vintage pieces is unmatched. They truly are treasures! Our home feels so much more refined with the pieces we found here. Highly recommend to any collector."</p>
+                <p class="customer-name">- Jane Doe</p>
+            </div>
+            <div class="testimonial-nav">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </section>
+ 
+    <section id="Contact" class="community-section">
+        <div class="container community-content">
+            <h2>Join Our Vintage Community</h2>
+            <p>Sign up to our newsletter for exclusive finds and styling tips.</p>
+            <form class="signup-form">
+                <input type="email" placeholder="Enter your email address">
+                <button type="submit" class="btn btn-subscribe">Subscribe to Us!</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col logo-col">
+                <div class="logo">Vintage Treasures</div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#">All Products</a></li>
+                    <li><a href="#">Furniture</a></li>
+                    <li><a href="#">Jewelry</a></li>
+                    <li><a href="#">Collectibles</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Shipping</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>Email: info@vintagetreasures.com</p>
+                <p>Phone: (123) 456-7890</p>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>© 2024 Vintage Treasures. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "Lim Geum",
+  "role": "Frontend Developer | React Specialist",
+  "aboutMe": "About Me",
+  "aboutMeText": "I am a passionate frontend developer with a love for creating beautiful and intuitive user interfaces. I have experience with a variety of web technologies, including React, TypeScript, and Node.js.",
+  "skills": "Skills",
+  "projects": "Projects",
+  "project1Name": "Ubi",
+  "project1Desc": "RSNS that connects reality and virtuality (iOS Application)",
+  "project2Name": "kkutuhelper",
+  "project2Desc": "Word recommendation overlay for a word chain game.",
+  "viewProject": "View Project",
+  "achievements": "Achievements / Licenses",
+  "achievement1": "2025.07.04 Information Processing Technician",
+  "achievement2": "Ultralight Vehicle Pilot License Class 3",
+  "achievement3": "2024.10.12 TOPCIT Level 3 (400 points)",
+  "achievement4": "2021.05. Chungcheongbuk-do Information Olympiad Finals",
+  "achievement5": "2021.10 Chungcheongbuk-do SW Idea Contest, Bronze Prize",
+  "achievement6": "2022.10 Chungcheongbuk-do SW Idea Contest, Bronze Prize",
+  "achievement7": "2023.12.19 In-school Algorithm Contest, Bronze Prize",
+  "about": "About",
+  "contact": "Contact"
+}

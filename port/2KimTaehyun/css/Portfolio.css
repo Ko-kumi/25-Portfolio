@@ -1,0 +1,884 @@
+@charset "UTF-8";
+
+    @import url('https://fonts.googleapis.com/css2?family=Italiana&display=swap');
+    @import url('http://fonts.googleapis.com/earlyaccess/nanumgothic.css');
+    @import url('https://fonts.googleapis.com/css2?family=Italiana&family=Momo+Trust+Display&display=swap');
+    body {
+        scroll-behavior: smooth;
+    }
+
+    .italiana-regular {
+        font-family: "Italiana", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+    }
+    .momo-trust-display-regular {
+        font-family: "Momo Trust Display", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'Escoredream';
+        src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-1Thin.woff') format('woff');
+        font-weight: 100;
+        font-display: swap;
+    }
+    @font-face {
+        font-family: 'Aggravo';
+        src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/SBAggroL.woff') format('woff');
+        font-weight: 300;
+        font-display: swap;
+    }
+
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body .title{
+        color: white; 
+    }
+
+    .title {
+        width: 100%;
+        height: 100vh;
+        background: url(../img/Title.png) no-repeat top / cover;
+        position: relative;
+    }
+    .pofoltitle { /* PortFolio*/
+        position: absolute;
+        font-size: 9em;
+        left: 130px;
+        top: 30px;
+        font-family: "Italiana", sans-serif;
+    }
+    .pofoltitle span {
+        font-size: 1.7em;
+    }
+    .titlecon { /* About me ~ Etc design*/
+        position: absolute;
+        font-size: 3.7em;
+        left: 130px;
+        top: 400px;
+        font-family: "Italiana", sans-serif;
+        line-height: 70px;
+    }
+
+    .Aboutme {
+        height: 100vh;
+        position: relative;
+    }
+    .myphoto {
+        position: absolute;
+        width: 400px;
+        height: 500px;
+        border: 1px solid black;
+        text-align: center;
+        top: 50px;
+        left: 300px;
+        background: url(../img/content/face.jpg) no-repeat center / cover;
+    }
+    .Abouttxt {
+        width: 50%;
+        position: absolute;
+        top: 50px;
+        left: 750px;
+        font-family: 'Aggravo';
+    }
+    .Abouttxt h1 {
+        font-weight: 900;
+    }
+    .Abouttxt span {
+        word-spacing: 5pt;
+        font-size: 15px;
+    }
+    .Abouttxt span:nth-child(1) {
+        font-size: 17pt;
+        font-weight: 900;
+    }
+    .Abouttxt .LISENSE {
+        position: absolute;
+        top: 375px;
+    }
+    .Abouttxt .SKILL {
+        position: absolute;
+        top: 375px;
+        left: 350px;
+    }
+    .Abouttxt .designskill {
+        position: absolute;
+        top: 415px;
+        left: 370px;
+    }
+    .Abouttxt .movieskill {
+        position: absolute;
+        top: 415px;
+        left: 550px;
+    }
+    .Abouttxt .webskill {
+        position: absolute;
+        top: 415px;
+        left: 750px;
+    }
+    .designskill span:first-child,
+    .movieskill span:first-child,
+    .webskill span:first-child
+    {
+        font-size: 15pt;
+    }
+    .purple {
+        width: 100%;
+        height: 220px;
+        background: #19024C;
+        position: absolute;
+        bottom: 0px;
+    }
+    .purple .skills {
+        width: 40%;
+        height: 100%;
+        float: right;
+        /* background: #000; */
+        margin-right: 10%;
+    }
+    .purple .skills ul {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        padding: 0;
+    }
+    .skills li {
+        float: left;
+        display: block;
+        width: 150px;
+        height: 150px;
+        margin-top: 35px;
+        /* background: white; */
+        border: 1px solid white;
+        border-radius: 50%;
+        margin-right: 10px;
+    }
+    .skills li:nth-child(1) {
+        margin-left: 69px;
+        background: url(../img/content/photoshopicon.png) no-repeat center / contain;
+    }
+    .skills li:nth-child(2) {
+        background: url(../img/content/illustratoriconv2.png) no-repeat center / contain;
+    }
+    .skills li:nth-child(3) {
+        background: url(../img/content/premiereproicon.png) no-repeat center / contain;
+    }
+    .skills li:nth-child(4) {
+        margin-right: 0;
+        background: url(../img/content/aftereffecticon.png) no-repeat center / contain;
+    }
+/* ------------------------ */
+/* ------------------------ */
+
+    .Webpage {
+        width: 100%;
+        height: 100vh;
+        background: url(../img/Web/Web\ page.title.png) no-repeat bottom / cover;
+    }
+    .pagetitle {
+        font-size: 5em;
+        color: white;
+        font-family: "Italiana", sans-serif;
+        position: absolute;
+        top: 60px;
+        left: 180px;
+    }
+/* ------------------------ */
+        .feather-title {
+            padding: 10px 0;
+            color: white;
+            font-family: "Italiana", sans-serif;
+        }
+        .bigwrap {
+            width: 90%;
+            margin: auto;
+            text-align: center;
+            border: 3px solid black;
+            background: rgba(255, 255, 0255, 0.15);
+            margin-top: 200px;
+        }
+        .item p {
+            font-size: 13pt;
+            font-weight: 900;
+            color: white;
+            font-family: 'Escoredream';
+            padding-top: 50px;
+        }
+        .pofol2 p {
+            color: black;
+        }
+        .port {
+            width: 100%;
+            margin: auto;
+        }
+
+        .wrap {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            margin: auto;
+        }
+        .item {
+            width: 34%;
+            height: 594px;
+
+            margin: auto;
+            overflow: hidden;
+        }
+        .pofol3 p {
+            color: #000;
+        }
+/**/
+        .pofol1txt {
+            background: rgba(0, 119, 255, 0.85);
+            height: 594px;
+            font-family: "Momo Trust Display", sans-serif;
+            text-align: left;
+        }
+        .pofol1txt h2:first-child {
+            margin-top: 140px;
+        }
+        .pofol1txt h2 {
+            font-size: 20pt;
+        }
+        .pofol1txt h3 {
+            margin: 10px;
+            font-family: 'Escoredream';
+            font-weight: 900;
+            font-size: 10pt;
+            color: white;
+            line-height: 12pt;
+        }
+        .pofol1txt p {
+            padding: 15px;
+            font-size: 10pt;
+            padding-top: 0;
+        }
+
+        .pofol2txt {
+            background: rgba(245, 245, 220, 0.85);
+            height: 594px;
+            font-family: "Momo Trust Display", sans-serif;
+            text-align: left;
+        }
+        .pofol2txt h2:first-child {
+            margin-top: 140px;
+        }
+        .pofol2txt h2 {
+            font-size: 20pt;
+        }
+        .pofol2txt h3 {
+            margin: 10px;
+            font-family: 'Escoredream';
+            font-weight: 900;
+            font-size: 10pt;
+            line-height: 12pt;
+        }
+        .pofol2txt p {
+            color: #000;
+            font-size: 10pt;
+            padding: 15px;
+            padding-top: 0;
+        }
+
+        .pofol3txt {
+            background: rgba(255, 204, 95, 0.85);
+            height: 594px;
+            font-family: "Momo Trust Display", sans-serif;
+            text-align: left;
+        }
+        .pofol3txt h2:first-child {
+            margin-top: 140px;
+        }
+        .pofol3txt h2 {
+            font-size: 20pt;
+        }
+        .pofol3txt h3 {
+            margin: 10px;
+            font-family: 'Escoredream';
+            font-weight: 900;
+            font-size: 10pt;
+            line-height: 12pt;
+        }
+        .pofol3txt p {
+            font-size: 10pt;
+            padding: 15px;
+            padding-top: 0;
+            color: #000;
+        }
+/**/
+        .item.thum .photo {
+            width: 70%;
+            height: 350px;
+
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 50px auto 10px;
+        }
+        .item.thum .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            box-shadow: 0 0 10px rgba(0, 0, 0, .5);
+            transition: 1s;
+        }
+        .item.thum .photo:hover img {
+            object-position: bottom;
+        }
+        .pofol1 {
+            background: rgba(0, 119, 255, 0.85);
+            width: 33%;
+        }
+        .pofol2 {
+            background: rgba(245, 245, 220, 0.85);
+        }   
+        .pofol3 {
+            background: rgba(255, 204, 95, 0.85);
+            width: 33%;
+        }
+        .port-folio {
+            margin: 20px 0;
+        }
+        .btnf {
+            background: #333;
+            color: white;
+            padding: 5px 27.5px;
+            border-radius: 10px;
+            font-family: "Momo Trust Display", sans-serif;
+            text-decoration: none;
+        }
+        .btnf.pc {
+            background: navy;
+        }
+        .btnf.pc:hover {
+            background: white;
+            color: navy;
+            border: 1px solid navy;
+        }
+        .btnf.mobile:hover {
+            background: white;
+            color: #333;
+            border: 1px solid #333;
+        }
+
+        .featherlight .featherlight-content {
+            margin-left: 0;
+            min-height: 100%;
+            width: 90%;
+            height: 50%;
+        }
+        .featherlight iframe {
+            border: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .featherlight-close-icon {
+            position: absolute;
+            z-index: 999999999;
+            margin-top: 30px;
+            top: 20px;
+            left: 20px;
+            width: 25px;
+            cursor: pointer;
+            text-align: center;
+            line-height: 25px;
+            background: #000;
+            color: white;
+            border: 0;
+            outline: none;
+            font-size: 20px;
+        }
+/* ------------------------ */
+/* ------------------------ */
+
+    .UIUX {
+        width: 100%;
+        height: 100vh;
+        background: url(../img/UI.UX/UIUX.title.png) no-repeat bottom / cover;
+    }
+/* ------------------------ */
+        .card-wrap{
+            width: 70%;
+            margin:150px auto;
+            overflow: hidden;
+        }
+        
+        .tabt {
+            margin-top: 30px;
+            display: flex;
+        }
+
+        .tabt button {
+            display: block;
+            background-color: inherit;
+            color: rgba(0, 119, 255, 0.5);
+            padding: 0 30px;
+            width: 150px;
+            line-height: 50px;
+            border: 1px solid #cccc;
+            border-bottom: 0;
+            outline: none;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Momo Trust Display", sans-serif;
+        }
+        .tabt button:first-child {
+            margin-left: 30px;
+        }
+
+        .tabt button:hover {
+            background-color: #ddd;
+            color: rgba(0, 119, 255, 1);
+        }
+
+        .tabt button.active {
+            background-color: rgba(0, 119, 255, 0.5);
+            color: white;
+            font-weight: bold;
+        }
+
+        .tabtcontent {
+            float: left;
+            padding: 20px;
+            border: 1px solid #ccc;
+            width: 1060px;
+            width: 100%;
+            height:650px;
+            overflow: hidden;
+            background: rgba(0, 119, 255, 0.164);
+            color: white;
+            transition: .5s;
+        }
+        .tabtcontent p, .tabtcontent h3 {
+            font-family: 'Escoredream';
+        }
+        .tabtcontent p {
+            font-size: 14pt;
+        }
+
+        .port-folio {
+            line-height: 40px;
+        }
+/* ------------------------ */
+    .UIUXtabimgbox {
+        float: left;
+        width: 45%;
+        height: 600px;
+        margin-right: 3%;
+    }
+    .UIUXtabtxt {
+        padding-top: 50px;
+        padding-left: 20px;
+        margin-left: 20px;
+        color: white;
+        font-family: "Italiana", sans-serif;
+    }
+    .UIUXtabtxt a {
+        color: white;
+    }
+    .UIUXtabtxt h3 {
+        font-size: 14pt;
+    }
+    .UIUXtabimg1 {
+        background: url(../mockup/mockup_result/UIUX01.png) no-repeat center / contain;
+    }
+    .UIUXtabimg2 {
+        background: url(../mockup/mockup_result/UIUX02.png) no-repeat center / contain;
+    }
+    .colorcon {
+        float: left;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        margin-right: 10px;
+    }
+    .ccon1 {
+        background: #FDB36B;
+    }
+    .ccon2 {
+        background: #ffffff;
+    }
+    .ccon3 {
+        background: #9FDAFF;
+    }
+
+    .ccon4 {
+        background: #000000;
+        border: 1px solid white;
+        box-sizing: border-box;
+    }
+    .ccon5 {
+        background: #212121;
+        border: 1px solid white;
+        box-sizing: border-box;
+    }
+    .ccon6 {
+        background: #ffffff;
+    }
+
+/* ------------------------ */
+/* ------------------------ */
+
+    .Movie {
+        width: 100%;
+        height: 100vh;
+        background: url(../img/Movie/Movie.title.png) no-repeat bottom / cover;
+    }
+/* ------------------------ */
+    .tabcontent p, .tabcontent h3 {
+        font-family: 'Escoredream';
+    }
+    .tabcontent h2, .tabcontent h3 {
+        padding-bottom: 10px;
+    }
+    .tabcontent p {
+        font-size: 16pt;
+    }
+    .tabcontent h3 {
+        font-size: 20pt;
+    }
+    .tab-con {
+        width: 70%;
+        margin:200px auto 0;
+        overflow: hidden;
+    }
+    .tab {
+        width:100%;
+        margin: 0 auto;
+        height:650px;
+    }
+    .tabnav {
+        font-size:0; 
+    }
+    .tabnav li {
+        display: inline-block;  
+        width: 150px;
+        height: 34px;
+        text-align:center;
+    }
+    .tabnav li a:before {
+        content:""; 
+        position:absolute; 
+        left:0;
+        top:0px; 
+        width:100%; 
+    }
+    .tabnav li a.active:before { 
+        background:blue;
+    }
+
+    .tabnav li a {
+        position:relative; 
+        display:block; 
+        background: #f8f8f8; 
+        color: #000; 
+        padding:0 30px; 
+        line-height:50px; 
+        text-decoration:none; 
+        font-size: 1rem;
+        font-family: "Momo Trust Display", sans-serif;
+        border: 1px solid #ccc;
+        border-bottom: 0;
+    }
+    .tabnav li a:nth-child(2) {
+        border-left: 0;
+        border-right: 0;
+    }
+    .tabnav li a:hover,
+    .tabnav li a.active
+    {
+        background: rgba(255, 255, 0255, 0.15);
+        color:white; 
+    }
+    .tabcontent {
+        width: 100%;
+        padding: 20px; 
+        height: 600px; 
+        border: 1px solid #ccc;
+        background: rgba(255, 255, 0255, 0.15);
+    }
+    .tab01, .tab02, .tab03 {
+        width: 100%;
+    }
+    .tabimgbox {
+        float: left;
+        width: 45%;
+        height: 560px;
+        margin-right: 3%;
+    }
+    .tabtxt {
+        padding-top: 50px;
+        padding-left: 20px;
+        margin-left: 20px;
+        color: white;
+        font-family: "Italiana", sans-serif;
+    }
+    .tabtxt a {
+        z-index: 99999;
+        color: white;
+    }
+    .tabtxt h3 {
+        font-size: 15pt;
+    }
+    .tabtxt2 {
+        margin-top: 100px;
+    }
+    .tabtxt3 {
+        margin-top: 133px;
+    }
+    .tabtxt4 {
+        margin-top: 133px;
+    }
+
+    .Movietabimg1 {
+        background: url(../img/Movie/worldsbeautifulestending1.png) no-repeat center / cover;
+    }
+    .Movietabimg2 {
+        background: url(../img/Movie/deadpoetsociety.jpg) no-repeat center / cover;
+    }
+    .Movietabimg3 {
+        background: url(../img/Movie/directerwhoiwanttokill.png) no-repeat center / cover;
+    }
+/* ------------------------ */
+/* ------------------------ */
+
+    .Etc {
+        background: url(../img/Etc_design/Etc_design.title.png) no-repeat bottom / cover;
+    }
+    .mycon {
+        width: 100%;
+        height: 100vh;
+    }
+    .titleetc {
+        text-align: center;
+        padding: 400px;
+        font-family: "Italiana", sans-serif;
+        color: white;
+        font-size: 6em;
+    }
+    .etccontent {
+        width: 77.2%;
+        height: 100vh;
+        /* border: 1px solid white; */
+        margin: auto;
+        position: relative;
+    }
+    .mainimg1 {
+        position: absolute;
+        top: 100px;
+        width: 700px;
+        height: 700px;
+        background: url(../mockup/mockup_result/moonpy_original.jpg) no-repeat center / cover ;
+        z-index: 99;
+    }
+    .imgbox1 {
+        position: absolute;
+        bottom: 153px;
+        right: 146px;
+        width: 300px;
+        height: 300px;
+        overflow: hidden;
+    }
+    .etcimg1 {
+        position: absolute;
+        background: url(../mockup/mockup_result/moonpy_mockup_can.png) no-repeat center / cover;
+        width: 300px;
+        height: 300px;
+        transition: .5s;
+    }
+    .etcimg1:hover {
+        scale: 1.4;
+    }
+    .imgbox2 {
+        position: absolute;
+        bottom: 153px;
+        right: 472px;
+        width: 300px;
+        height: 300px;
+        overflow: hidden;
+    }
+    .etcimg2 {
+        position: absolute;
+        background: url(../mockup/mockup_result/moonpy_mockup_griptok.png) no-repeat center / cover;
+        width: 300px;
+        height: 300px;
+        transition: .5s;
+    }
+    .etcimg2:hover {
+        scale: 1.5;
+    }
+    
+    .etctxt {
+        position: absolute;
+        width: 49%;
+        top: 100px;
+        right: 46px;
+        color: black;
+        font-family: 'Escoredream';
+        background: rgba(255, 255, 255, .5);
+        background: black;
+        color: white;
+        padding: 20px;
+        padding-left: 30px;
+    }
+    .etctxt h4 {
+        font-size: 16pt;
+    }
+
+    .etccolor  {
+        position: absolute;
+        padding: 20px 0;
+        top: 386px;
+        left: 710px;
+        color: white;
+        background: #000;
+        font-weight: 900;
+        font-size: 16px;
+        width: 21%;
+        font-family: 'Escoredream';
+        padding-left: 30px;
+    }
+    .etccolor span {
+        font-size: 15pt;
+    }
+
+    .mainimg2 {
+        position: absolute;
+        top: 100px;
+        width: 700px;
+        height: 700px;
+        background: url(../img/content/moonpy.png) no-repeat center / cover ;
+        z-index: 99;
+    }
+    .emoti {
+        position: absolute;
+        padding: 20px 0;
+        top: 350px;
+        left: 710px;
+        color: white;
+        background: #000;
+        font-weight: 900;
+        font-size: 16px;
+        width: 21%;
+        font-family: 'Escoredream';
+        padding-left: 30px;
+    }
+    .emoti span {
+        font-size: 15pt;
+    }
+    .imgbox3 {
+        position: absolute;
+        bottom: 120px;
+        right: 372px;
+        width: 400px;
+        height: 400px;
+        overflow: hidden;
+    }
+    .etcimg3 {
+        position: absolute;
+        background: url(../img/content/moonpy_emoiticon.png) no-repeat center / contain;
+        width: 400px;
+        height: 400px;
+        transition: .5s;
+    }
+
+    .mainimg3 {
+        background: url(../img/content/Image_fx.jpg) no-repeat center / contain;
+        position: absolute;
+        top: 0px;
+        width: 800px;
+        height: 437px;
+        top: 200px;
+        left: 0px;
+        z-index: 99;
+    }
+    .etctxt2 {
+        position: absolute;
+        width: 42%;
+        top: 200px;
+        right: 46px;
+        color: black;
+        font-family: 'Escoredream';
+        background: rgba(255, 255, 255, .5);
+        background: black;
+        color: white;
+        padding: 20px;
+        padding-left: 30px;
+    }
+    .etctxt h4 {
+        font-size: 16pt;
+    }
+    .etccolor2 {
+        position: absolute;
+        padding: 20px 0;
+        top: 436px;
+        right: 310px;
+        color: white;
+        background: #7A0E1A;
+        font-weight: 900;
+        font-size: 16px;
+        width: 24%;
+        font-family: 'Escoredream';
+        padding-left: 30px;
+    }
+    .etccolor2 span {
+        font-size: 15pt;
+        color: white;
+    }
+    /* .etccolor2 span:nth-child(1) {
+        color: #9B1626;
+    }
+    .etccolor2 span:nth-child(2) {
+        color: #B42030;
+    }
+    .etccolor2 span:nth-child(3) {
+        color: #7A0E1A;
+    } */
+    .etctxt22 {
+        position: absolute;
+        padding: 20px 0;
+        top: 549px;
+        right: 474px;
+        color: white;
+        background: black;
+        font-weight: 900;
+        font-size: 16px;
+        width: 13%;
+        font-family: 'Escoredream';
+        padding-left: 30px;
+    }
+    .etctxt22 span {
+        font-style: 15pt;
+    }
+
+/* ----------------------- */ 
+
+    .Ending {
+        background: #000;
+        position: relative;
+    }
+    .Ending p {
+        position: absolute;
+        color: white;
+        font-family: "Italiana", sans-serif;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+    }
+    .Ending p span {
+        font-size: 2em;
+    }
+    .Ending p span:nth-child(1) {
+        font-size: 7em;
+    }
+    

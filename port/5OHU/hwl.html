@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HWINEX | 프리미엄 홈퍼니싱</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* Inter 폰트 사용 */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-stone-900">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Top Bar: Logo, Search, Icons -->
+            <div class="flex justify-between items-center py-4 border-b border-gray-100">
+                
+                <!-- Icons (Left: Placeholder for future features) -->
+                <div class="flex items-center space-x-4 text-stone-600">
+                    <i class="fas fa-bars text-xl cursor-pointer hover:text-stone-900 md:hidden"></i>
+                    <i class="fas fa-search text-xl cursor-pointer hover:text-stone-900 hidden md:block"></i>
+                </div>
+
+                <!-- Logo (Center) -->
+                <div class="flex-grow text-center">
+                    <h1 class="text-4xl font-extrabold tracking-widest text-stone-700">HWINEX</h1>
+                </div>
+
+                <!-- Utility Icons (Right) -->
+                <div class="flex items-center space-x-6 text-xl text-stone-600">
+                    <i class="far fa-user cursor-pointer hover:text-stone-900"></i>
+                    <i class="fas fa-shopping-cart cursor-pointer hover:text-stone-900"></i>
+                </div>
+            </div>
+
+            <!-- Main Navigation Menu -->
+            <nav class="hidden md:flex justify-center space-x-12 py-3 text-sm font-medium text-stone-700">
+                <a href="#" class="hover:text-amber-600 transition duration-150 py-2">ALL PRODUCTS</a>
+                <a href="#" class="hover:text-amber-600 transition duration-150 py-2">PACKAGES</a>
+                <a href="#" class="hover:text-amber-600 transition duration-150 py-2">EVENTS & SALE</a>
+                <a href="#" class="hover:text-amber-600 transition duration-150 py-2">MY PAGE</a>
+                <a href="#" class="hover:text-amber-600 transition duration-150 py-2">KIDS & ROOM</a>
+                <a href="#" class="hover:text-amber-600 transition duration-150 py-2">ADULTS & LIVING</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- Main Hero Banner -->
+        <section id="hero-banner" class="rounded-xl overflow-hidden shadow-xl mb-16">
+            <div class="relative h-96 bg-cover bg-center" style="background-image: url('https://placehold.co/1200x400/998877/ffffff?text=New+Collection+Banner');">
+                <div class="absolute inset-0 bg-black bg-opacity-30 flex flex-col justify-center items-center text-center p-8">
+                    <p class="text-xl sm:text-2xl text-amber-300 font-semibold mb-2 tracking-wider">PREMIUM HOME FURNISHING</p>
+                    <h2 class="text-4xl sm:text-6xl font-bold text-white mb-6">시대를 초월하는 디자인</h2>
+                    <a href="#" class="bg-white text-stone-800 hover:bg-amber-500 hover:text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-300">
+                        콜렉션 전체 보기
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- HIT MENU (Best Sellers) -->
+        <section id="hit-menu" class="text-center mb-20">
+            <h2 class="text-3xl font-extrabold mb-10 text-stone-800">✨ HIT MENU</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Item 1: 클래식 의자 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 p-6">
+                    <img src="https://placehold.co/600x400/8d857d/ffffff?text=클래식+의자" alt="클래식 의자" class="w-full h-auto rounded-lg mb-4 object-cover aspect-[4/3]"/>
+                    <p class="text-xl font-semibold mb-1">클래식 의자</p>
+                    <p class="text-lg text-amber-600 font-bold">450,000원</p>
+                    <a href="#" class="text-sm text-stone-500 hover:text-stone-900 mt-2 block">자세히 보기 &rarr;</a>
+                </div>
+
+                <!-- Item 2: 모던한 책상 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 p-6">
+                    <img src="https://placehold.co/600x400/7a7066/ffffff?text=모던한+책상" alt="모던한 책상" class="w-full h-auto rounded-lg mb-4 object-cover aspect-[4/3]"/>
+                    <p class="text-xl font-semibold mb-1">모던한 책상</p>
+                    <p class="text-lg text-amber-600 font-bold">1,200,000원</p>
+                    <a href="#" class="text-sm text-stone-500 hover:text-stone-900 mt-2 block">자세히 보기 &rarr;</a>
+                </div>
+
+                <!-- Item 3: 모더니즘 서랍 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 p-6">
+                    <img src="https://placehold.co/600x400/6b635c/ffffff?text=모더니즘+서랍" alt="모더니즘 서랍" class="w-full h-auto rounded-lg mb-4 object-cover aspect-[4/3]"/>
+                    <p class="text-xl font-semibold mb-1">모더니즘 서랍</p>
+                    <p class="text-lg text-amber-600 font-bold">880,000원</p>
+                    <a href="#" class="text-sm text-stone-500 hover:text-stone-900 mt-2 block">자세히 보기 &rarr;</a>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- Promotion Banner -->
+        <section id="promotion" class="mb-20">
+            <div class="bg-stone-700 text-white rounded-xl p-10 text-center shadow-xl">
+                <h2 class="text-3xl font-extrabold mb-2">PROMOTION</h2>
+                <p class="text-lg mb-6">오직 이번 주에만! 신상 가구 최대 30% 할인 혜택을 놓치지 마세요.</p>
+                <a href="#" class="bg-amber-500 text-white hover:bg-amber-400 font-bold py-3 px-8 rounded-full transition duration-300">
+                    할인 상품 보러가기
+                </a>
+            </div>
+        </section>
+
+        <!-- NEW ARRIVAL (4x4 Grid) -->
+        <section id="new-arrivals" class="text-center">
+            <h2 class="text-3xl font-extrabold mb-10 text-stone-800">🌟 NEW ARRIVAL</h2>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+                
+                <!-- 상품 16개 루프 시작 -->
+                
+                <!-- Item 1: 슬림 싱글 소파 -->
+                <div class="bg-white rounded-xl shadow-md p-3 hover:shadow-lg transition duration-200">
+                    <img src="https://placehold.co/400x400/D9C8B5/44403C?text=소파+1" alt="슬림 싱글 소파" class="w-full rounded-lg mb-3 object-cover aspect-square"/>
+                    <p class="text-base font-medium">슬림 싱글 소파</p>
+                    <p class="text-sm text-stone-500">280,000원</p>
+                </div>
+
+                <!-- Item 2: 원목 탁자세트 -->
+                <div class="bg-white rounded-xl shadow-md p-3 hover:shadow-lg transition duration-200">
+                    <img src="https://placehold.co/400x400/C8A98F/44403C?text=탁자+2" alt="원목 탁자세트" class="w-full rounded-lg mb-3 object-cover aspect-square"/>
+                    <p class="text-base font-medium">원목 탁자세트</p>
+                    <p class="text-sm text-stone-500">420,000원</p>
+                </div>
+
+                <!-- Item 3: 양모 뜨개 의자 -->
+                <div class="bg-white rounded-xl shadow-md p-3 hover:shadow-lg transition duration-200">
+                    <img src="https://placehold.co/400x400/9C897B/44403C?text=의자+3" alt="양모 뜨개 의자" class="w-full rounded-lg mb-3 object-cover aspect-square"/>
+                    <p class="text-base font-medium">양모 뜨개 의자</p>
+                    <p class="text-sm text-stone-500">180,000원</p>
+                </div>
+                
+                <!-- Item 4: 헤링본 수납장 -->
+                <div class="bg-white rounded-xl shadow-md p-3 hover:shadow-lg transition duration-200">
+                    <img src="https://placehold.co/400x400/8A7969/44403C?text=수납장+4" alt="헤링본 수납장" class="w-full rounded-lg mb-3 object-cover aspect-square"/>
+                    <p class="text-base font-medium">헤링본 수납장</p>
+                    <p class="text-sm text-stone-500">950,000원</p>
+                </div>
+                
+                <!-- Item 5-16: 나머지 상품 Placeholder -->
+                <!-- 8개 상품 (모던 스타일) -->
+                <div class="bg-white rounded-xl shadow-md p-3 hover:shadow-lg transition duration-200">
+                    <img src="https://placehold.co/400x400/D9BCA7/44403C?text=신상+5" alt="아이템 이름 5" class="w-full rounded-lg mb-3 object-cover aspect-square"/>
+                    <p class="text-base font-medium">아이템 이름 5</p>
+                    <p class="text-sm text-stone-500">120,000원</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-3 hover:shadow-lg transition duration-200">
+                    <img src="https://placehold.co/400x400/B29F8F/44403C?text=신상+6" alt="아이템 이름 6" class="w-full rounded-lg mb-3 object-cover aspect-square"/>
+                    <p class="text-base font-medium">아이템 이름 6</p>
+                    <p class="text-sm text-stone-500">350,000원</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-3 hover:shadow-lg transition duration-200">
+                    <img src="https://placehold.co/400x400/948375/44403C?text=신상+7" alt="아이템 이름 7" class="w-full rounded-lg mb-3 object-cover aspect-square"/>
+                    <p class="text-base font-medium">아이템 이름 7</p>
+                    <p class="text-sm text-stone-500">79,000원</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-3 hover:shadow-lg transition duration-200">
+                    <img src="https://placehold.co/400x400/7F7061/44403C?text=신상+8" alt="아이템 이름 8" class="w-full rounded-lg mb-3 object-cover aspect-square"/>
+                    <p class="text-base font-medium">아이템 이름 8</p>
+                    <p class="text-sm text-stone-500">199,000원</p>
+                </div>
+                <!-- 8개 상품 (클래식 스타일) -->
+                <div class="bg-white rounded-xl shadow-md p-3 hover:shadow-lg transition duration-200">
+                    <img src="https://placehold.co/400x400/5E564F/44403C?text=신상+9" alt="아이템 이름 9" class="w-full rounded-lg mb-3 object-cover aspect-square"/>
+                    <p class="text-base font-medium">아이템 이름 9</p>
+                    <p class="text-sm text-stone-500">320,000원</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-3 hover:shadow-lg transition duration-200">
+                    <img src="https://placehold.co/400x400/4D4741/44403C?text=신상+10" alt="아이템 이름 10" class="w-full rounded-lg mb-3 object-cover aspect-square"/>
+                    <p class="text-base font-medium">아이템 이름 10</p>
+                    <p class="text-sm text-stone-500">65,000원</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-3 hover:shadow-lg transition duration-200">
+                    <img src="https://placehold.co/400x400/3A3633/44403C?text=신상+11" alt="아이템 이름 11" class="w-full rounded-lg mb-3 object-cover aspect-square"/>
+                    <p class="text-base font-medium">아이템 이름 11</p>
+                    <p class="text-sm text-stone-500">1,500,000원</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-3 hover:shadow-lg transition duration-200">
+                    <img src="https://placehold.co/400x400/292524/44403C?text=신상+12" alt="아이템 이름 12" class="w-full rounded-lg mb-3 object-cover aspect-square"/>
+                    <p class="text-base font-medium">아이템 이름 12</p>
+                    <p class="text-sm text-stone-500">22,000원</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-3 hover:shadow-lg transition duration-200">
+                    <img src="https://placehold.co/400x400/F0DDC5/44403C?text=신상+13" alt="아이템 이름 13" class="w-full rounded-lg mb-3 object-cover aspect-square"/>
+                    <p class="text-base font-medium">아이템 이름 13</p>
+                    <p class="text-sm text-stone-500">89,000원</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-3 hover:shadow-lg transition duration-200">
+                    <img src="https://placehold.co/400x400/E5CBB7/44403C?text=신상+14" alt="아이템 이름 14" class="w-full rounded-lg mb-3 object-cover aspect-square"/>
+                    <p class="text-base font-medium">아이템 이름 14</p>
+                    <p class="text-sm text-stone-500">450,000원</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-3 hover:shadow-lg transition duration-200">
+                    <img src="https://placehold.co/400x400/DBC0A7/44403C?text=신상+15" alt="아이템 이름 15" class="w-full rounded-lg mb-3 object-cover aspect-square"/>
+                    <p class="text-base font-medium">아이템 이름 15</p>
+                    <p class="text-sm text-stone-500">1,800,000원</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-3 hover:shadow-lg transition duration-200">
+                    <img src="https://placehold.co/400x400/D0B597/44403C?text=신상+16" alt="아이템 이름 16" class="w-full rounded-lg mb-3 object-cover aspect-square"/>
+                    <p class="text-base font-medium">아이템 이름 16</p>
+                    <p class="text-sm text-stone-500">399,000원</p>
+                </div>
+                <!-- 상품 16개 루프 끝 -->
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-800 text-stone-300 mt-20 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-sm">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h4 class="font-bold text-lg text-white mb-3">HWINEX</h4>
+                    <p>대표: 오휘 (oh hwi)</p>
+                    <p>사업자 등록번호: 123-45-67890</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg text-white mb-3">고객센터</h4>
+                    <p>문의: 02-1234-5678</p>
+                    <p>운영시간: 평일 10:00 - 17:00</p>
+                    <p>이메일: contact@hwinex.com</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg text-white mb-3">INFO</h4>
+                    <a href="#" class="block hover:text-white transition">이용약관</a>
+                    <a href="#" class="block hover:text-white transition">개인정보처리방침</a>
+                    <a href="#" class="block hover:text-white transition">공지사항</a>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg text-white mb-3">소셜 미디어</h4>
+                    <div class="flex space-x-4 text-xl mt-2">
+                        <a href="#" class="hover:text-amber-500 transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-amber-500 transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="hover:text-amber-500 transition"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-stone-700 pt-6 text-center">
+                <p>&copy; 2025 HWINEX. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

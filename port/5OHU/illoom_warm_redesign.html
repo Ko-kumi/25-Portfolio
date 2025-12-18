@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>일룸(iloom) | 따뜻한 라이프스타일 가구</title>
+    <link rel="icon" type="html/png" href="/html/일룸파비콘.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+
+</head>
+<body class="bg-amber-50 text-stone-800 antialiased">
+
+    <header class="bg-white shadow-lg sticky top-0 z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                
+                <div class="flex-grow text-left md:text-center md:flex-grow-0">
+                    <a href="#" id="logo-link" class="inline-block" onclick="showView('main')">
+                        <h1 class="text-3xl md:text-4xl font-extrabold tracking-wider text-primary hover:text-orange-900 transition duration-150">iloom</h1>
+                    </a>
+                </div>
+
+                <div class="flex items-center space-x-6 text-xl text-stone-500 ml-auto">
+                    <div class="hidden md:block relative">
+                        <input type="text" placeholder="통합 검색" class="py-2 pl-4 pr-10 border border-stone-200 rounded-full text-sm focus:ring-primary focus:border-primary transition duration-150">
+                        <i class="fas fa-search absolute right-3 top-1/2 transform -translate-y-1/2 text-stone-400 text-base nav-link"></i>
+                    </div>
+                    <i class="fas fa-search cursor-pointer nav-link md:hidden"></i>
+                    <i class="far fa-user cursor-pointer nav-link"></i>
+                    <i class="fas fa-shopping-cart cursor-pointer nav-link" onclick="showView('cart')"></i>
+                    <i class="fas fa-bars text-xl cursor-pointer nav-link md:hidden"></i>
+                </div>
+            </div>
+
+  <nav class="hidden md:flex justify-center space-x-8 py-3 text-sm font-semibold border-t border-b border-stone-200 bg-white shadow-sm">
+    
+    <a href="#" class="nav-link py-2 px-3 text-stone-600 hover:text-stone-900 transition duration-150 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-transparent" 
+       id="nav-all" 
+       onclick="showView('main'); resetNavHighlights(); document.getElementById('nav-all').classList.add('active-nav')">
+        ALL CATEGORIES
+    </a>
+
+    <a href="#" class="nav-link py-2 px-3 text-stone-600 hover:text-stone-900 transition duration-150 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-transparent" 
+       id="nav-living" 
+       onclick="showView('living'); highlightNav('living')">
+        LIVING
+    </a>
+
+    <a href="#" class="nav-link py-2 px-3 text-stone-600 hover:text-stone-900 transition duration-150 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-transparent" 
+       id="nav-bedding" 
+       onclick="highlightNav('bedding')">
+        BEDDING
+    </a>
+
+    <a href="#" class="nav-link py-2 px-3 text-stone-600 hover:text-stone-900 transition duration-150 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-transparent" 
+       id="nav-kids" 
+       onclick="highlightNav('kids')">
+        KIDS & TEENS
+    </a>
+
+    <a href="#" class="nav-link py-2 px-3 text-stone-600 hover:text-stone-900 transition duration-150 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-transparent" 
+       id="nav-study" 
+       onclick="highlightNav('study')">
+        STUDY & OFFICE
+    </a>
+    
+    <a href="#" id="nav-magazine" 
+       class="nav-link py-2 px-3 text-stone-600 hover:text-stone-900 transition duration-150 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-transparent" 
+       onclick="showView('magazine'); highlightNav('magazine')">
+        MAGAZINE
+    </a>
+    
+    <a href="#" id="nav-review-link" 
+       class="nav-link py-2 px-3 text-stone-600 hover:text-stone-900 transition duration-150 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-transparent" 
+       onclick="showView('review'); highlightNav('review')">
+        BEST REVIEW
+    </a>
+</nav>
+
+<style>
+/* 활성화된 (active) 네비게이션 링크 스타일 */
+.active-nav {
+    color: #5c4b41 !important; /* text-stone-900 */
+    font-weight: 700 !important;
+    position: relative;
+}
+
+.active-nav::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px !important; /* 밑줄 두께 */
+    background-color: #d1ab99 !important; /* 예시 Primary Blue */
+    transition: none !important;
+}
+
+/* 호버 시 텍스트 색상 변경 효과만 유지 */
+.nav-link:hover {
+    color: #8f4216; /* text-stone-900 */
+}
+</style>
+        </div>
+    </header>
+
+    <div id="cart-alert" class="hidden opacity-0 bg-green-600 text-white font-bold py-3 px-8 rounded-lg shadow-2xl flex items-center space-x-3">
+        <i class="fas fa-check-circle text-2xl"></i>
+        <span>상품이 장바구니에 담겼습니다!</span>
+    </div>
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <div id="main-view">
+            
+<section id="hero-banner" class="rounded-2xl overflow-hidden hero-shadow mb-16">
+    <div class="relative h-96 bg-cover bg-center" style="background-image: url('https://placehold.co/1200x400/9A3412/FFFBEB?text=따뜻한+휴식공간,+일룸');">
+        <div class="absolute inset-0 bg-primary bg-opacity-50 flex flex-col justify-center items-center text-center p-8">
+            <p class="text-xl sm:text-3xl text-amber-200 font-medium mb-3 tracking-widest">COZY & RELAX</p>
+            
+            <div class="bg-cover bg-center rounded-lg p-6 mb-6 transform -translate-y-2
+                         w-full max-w-lg md:max-w-xl
+                         flex flex-col justify-center items-center" 
+                    style="background-image: url('거실장\ 리뷰.jpg');">
+                <div class="bg-black bg-opacity-30 rounded-lg p-4">
+                    <h2 class="text-3xl sm:text-5xl font-bold text-white leading-tight">온기가 머무는<br>편안하고 따뜻한 일상</h2>
+                </div>
+            </div>
+            
+            <a href="#" id="go-to-review" class="bg-amber-600 text-white hover:bg-amber-700 font-bold py-3 px-8 rounded-full shadow-xl transition duration-300 flex items-center" onclick="showView('review')">
+                <i class="fas fa-blanket text-xl mr-3"></i> 
+                #나만의_아늑한_공간 기획전 보기
+            </a>
+        </div>
+    </div>
+</section>
+
+            <section id="event-banner" class="bg-amber-100 rounded-xl p-6 md:p-10 mb-16 shadow-lg border-l-8 border-primary flex flex-col md:flex-row items-center justify-between">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <i class="fas fa-bullhorn text-4xl text-primary mr-5 hidden sm:block"></i>
+                    <div>
+                        <p class="text-xs font-bold text-primary tracking-widest uppercase">Special Event</p>
+                        <h3 class="text-2xl md:text-3xl font-extrabold text-stone-900 leading-snug">
+                             따뜻한 겨울 준비 이벤트
+                        </h3>
+                        <p class="text-sm text-stone-600 mt-1">
+                            기간 한정! 주요 가구 최대 **30% 할인** 및 사은품 증정.
+                        </p>
+                    </div>
+                </div>
+                <a href="#" class="mt-4 md:mt-0 bg-primary text-white hover:bg-primary-dark font-bold py-3 px-6 rounded-full shadow-md transition duration-300 whitespace-nowrap">
+                    이벤트 자세히 보기
+                </a>
+            </section>
+
+          <section id="lifestyle-focus" class="text-center mb-20">
+    <h2 class="text-3xl font-extrabold mb-12 text-stone-800"> 공간별 맞춤 제안</h2>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <a href="#" class="group block overflow-hidden rounded-xl shadow-lg category-card" onclick="showView('living'); highlightNav('living')">
+            <div class="relative">
+                <img src="리빙룸.jpg" alt="거실 가구" class="w-full h-48 object-cover category-card-image"/>
+                </div>
+            <div class="p-4 bg-white">
+                <p class="text-xl font-semibold text-stone-800 category-title">Living Room</p>
+                <p class="text-sm text-stone-500">포근함이 가득한 휴식</p>
+            </div>
+        </a>
+
+        <a href="#" class="group block overflow-hidden rounded-xl shadow-lg category-card">
+            <div class="relative">
+                <img src="스터디룸.jpg" alt="서재/오피스 가구" class="w-full h-48 object-cover category-card-image"/>
+                </div>
+            <div class="p-4 bg-white">
+                <p class="text-xl font-semibold text-stone-800 category-title">Study & Office</p>
+                <p class="text-sm text-stone-500">집중을 위한 원목 가구</p>
+            </div>
+        </a>
+
+        <a href="#" class="group block overflow-hidden rounded-xl shadow-lg category-card">
+            <div class="relative">
+                <img src="키즈룸(메인).jpg" alt="키즈룸 가구" class="w-full h-48 object-cover category-card-image"/>
+                </div>
+            <div class="p-4 bg-white">
+                <p class="text-xl font-semibold text-stone-800 category-title">Kids & Teens</p>
+                <p class="text-sm text-stone-500">내추럴한 아이 방</p>
+            </div>
+        </a>
+
+        <a href="#" class="group block overflow-hidden rounded-xl shadow-lg category-card">
+            <div class="relative">
+                <img src="다이닝룸.jpg" alt="다이닝 가구" class="w-full h-48 object-cover category-card-image"/>
+                </div>
+            <div class="p-4 bg-white">
+                <p class="text-xl font-semibold text-stone-800 category-title">Dining Room</p>
+                <p class="text-sm text-stone-500">따뜻한 원목 식탁</p>
+            </div>
+        </a>
+    </div>
+</section>
+
+            <section id="featured-product" class="bg-stone-100 rounded-2xl p-8 md:p-12 mb-20 shadow-xl featured-shadow">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="md:w-1/2 text-left">
+                        <span class="text-sm font-bold text-primary mb-2 block tracking-widest">FEATURED SERIES</span>
+                        <h3 class="text-4xl font-extrabold text-stone-900 mb-4 leading-snug">자연의 색을 담은<br>모듈형 수납 Volley</h3>
+                        <p class="text-stone-600 mb-6 text-lg">따뜻한 톤의 원목 마감으로 어떤 공간에도 편안하게 스며드는 볼리(Volley) 시스템입니다. 당신의 라이프스타일에 맞춰 자유롭게 구성해보세요.</p>
+                        <a href="#" class="inline-block bg-primary text-white hover:bg-primary-dark font-semibold py-3 px-6 rounded-full shadow-lg transition duration-300">
+                            시리즈 전체보기
+                        </a>
+                    </div>
+                    <div class="md:w-1/2">
+                         <img src="모듈형수납2.jpg" alt="따뜻한 톤의 모듈형 수납 시스템" class="w-full rounded-xl shadow-2xl"/>
+                    </div>
+                </div>
+            </section>
+
+
+            <section id="new-arrivals" class="text-center">
+                <h2 class="text-3xl font-extrabold mb-10 text-stone-800"> NEW ARRIVAL</h2>
+                
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+                    
+                    <div class="bg-white rounded-xl shadow-lg p-4 product-card cursor-pointer" onclick="showView('detail')">
+                        <img src="내추럴거실오크장.jpg" alt="웜톤 소파 1" class="w-full rounded-lg mb-3 object-cover aspect-square border border-amber-100"/>
+                        <p class="text-base font-medium text-stone-900">내추럴 오크 거실장</p>
+                        <p class="text-sm font-bold text-primary mt-1">459,000원</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-4 product-card">
+                        <img src="암체어.jpg" alt="웜톤 의자 2" class="w-full rounded-lg mb-3 object-cover aspect-square border border-amber-100"/>
+                        <p class="text-base font-medium text-stone-900">벨벳 커버 암체어</p>
+                        <p class="text-sm font-bold text-primary mt-1">219,000원</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-4 product-card">
+                        <img src="원목침대.jpg" alt="웜톤 침대 3" class="w-full rounded-lg mb-3 object-cover aspect-square border border-amber-100"/>
+                        <p class="text-base font-medium text-stone-900">따뜻한 원목 프레임 침대</p>
+                        <p class="text-sm font-bold text-primary mt-1">1,120,000원</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-4 product-card">
+                        <img src="빈티지라운드테이블.jpg" alt="웜톤 테이블 4" class="w-full rounded-lg mb-3 object-cover aspect-square border border-amber-100"/>
+                        <p class="text-base font-medium text-stone-900">빈티지 라운드 테이블</p>
+                        <p class="text-sm font-bold text-primary mt-1">350,000원</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-4 product-card">
+                        <img src="우드패턴수납캐비넷.jpg" alt="웜톤 수납장 5" class="w-full rounded-lg mb-3 object-cover aspect-square border border-amber-100"/>
+                        <p class="text-base font-medium text-stone-900">우드 패턴 수납 캐비닛</p>
+                        <p class="text-sm font-bold text-primary mt-1">680,000원</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-4 product-card">
+                        <img src="원목스탠딩책상.jpg" alt="웜톤 책상 6" class="w-full rounded-lg mb-3 object-cover aspect-square border border-amber-100"/>
+                        <p class="text-base font-medium text-stone-900">높이조절 원목 스탠딩 책상</p>
+                        <p class="text-sm font-bold text-primary mt-1">1,050,000원</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-4 product-card">
+                        <img src="따듯한 벽걸이 선반.jpg" alt="웜톤 선반 7" class="w-full rounded-lg mb-3 object-cover aspect-square border border-amber-100"/>
+                        <p class="text-base font-medium text-stone-900">따스한 벽걸이 선반</p>
+                        <p class="text-sm font-bold text-primary mt-1">85,000원</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-4 product-card">
+                        <img src="베이비 오가닉 흔들의자.jpg" alt="웜톤 아기 가구 8" class="w-full rounded-lg mb-3 object-cover aspect-square border border-amber-100"/>
+                        <p class="text-base font-medium text-stone-900">오가닉 베이비 흔들의자</p>
+                        <p class="text-sm font-bold text-primary mt-1">299,000원</p>
+                    </div>
+                    
+                </div>
+            </section>
+        </div>
+        
+        
+        <div id="detail-view" class="hidden-view">
+            <nav class="text-sm text-stone-500 mb-6 flex items-center space-x-2">
+                <a href="#" onclick="showView('main')" class="hover:text-primary">홈</a>
+                <span><i class="fas fa-chevron-right text-xs mx-1"></i></span>
+                <a href="#" onclick="showView('living'); highlightNav('living')" class="hover:text-primary">LIVING</a>
+                <span><i class="fas fa-chevron-right text-xs mx-1"></i></span>
+                <span class="font-semibold text-stone-800">내추럴 오크 거실장</span>
+            </nav>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-16">
+                
+                <div>
+                    <img id="main-product-image" src="내추럴거실오크장.jpg" alt="내추럴 오크 거실장" class="w-full h-auto rounded-xl shadow-lg mb-4"/>
+                    <div class="grid grid-cols-4 gap-3">
+                        <img src="내추럴거실오크장.jpg" alt="썸네일 1" class="w-full h-24 object-cover rounded-md cursor-pointer border-2 border-primary" onclick="changeMainImage(this.src)"/>
+                        <img src="거실오크장.jpg" alt="썸네일 2" class="w-full h-24 object-cover rounded-md cursor-pointer border-2 border-transparent hover:border-primary transition" onclick="changeMainImage(this.src)"/>
+            
+                    </div>
+                </div>
+
+                
+                <div class="lg:sticky lg:top-28 self-start">
+                    <h1 class="text-4xl font-extrabold text-stone-900 mb-3">내추럴 오크 거실장</h1>
+                    <p class="text-lg text-stone-600 mb-6">따뜻한 오크 원목으로 제작된 미니멀 디자인 거실장. 어떤 공간에도 자연스럽게 어우러집니다.</p>
+
+                    <div class="flex items-center mb-5">
+                        <div class="text-yellow-400 text-xl">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="text-stone-500 ml-2">(128개 리뷰)</span>
+                    </div>
+
+                    <div class="mb-6 border-b border-stone-200 pb-6">
+                        <p class="text-3xl font-bold text-primary mb-2">459,000원</p>
+                        <p class="text-sm text-stone-500">재고: <span class="text-green-600 font-semibold">충분</span></p>
+                        <p class="text-sm text-stone-500">배송: 전국 무료 배송 (제주/도서산간 제외)</p>
+                    </div>
+
+                    <div class="mb-8">
+                        <label for="quantity" class="block text-stone-700 font-semibold mb-2">수량</label>
+                        <div class="flex items-center border border-stone-300 rounded-md w-32">
+                            <button class="w-10 h-10 flex items-center justify-center text-stone-600 hover:bg-stone-100 rounded-l-md transition">-</button>
+                            <input type="text" value="1" class="w-12 text-center border-x border-stone-300 outline-none text-stone-800 text-lg font-medium"/>
+                            <button class="w-10 h-10 flex items-center justify-center text-stone-600 hover:bg-stone-100 rounded-r-md transition">+</button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <button class="flex-1 bg-primary text-white hover:bg-primary-dark font-bold py-4 px-6 rounded-full shadow-lg transition duration-300" onclick="addToCart()">
+                            장바구니 담기
+                        </button>
+                        <button class="flex-1 bg-stone-700 text-white hover:bg-stone-800 font-bold py-4 px-6 rounded-full shadow-lg transition duration-300">
+                            바로 구매
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="mb-16">
+                <div class="flex border-b border-stone-300 mb-8">
+                    <button class="tab-button py-3 px-6 text-lg text-stone-600 border-b-2 border-transparent hover:border-primary hover:text-primary transition active" id="product-info-tab" onclick="openDetailTab(event, 'product-info')">제품 상세</button>
+                    <button class="tab-button py-3 px-6 text-lg text-stone-600 border-b-2 border-transparent hover:border-primary hover:text-primary transition" onclick="openDetailTab(event, 'delivery-info')">배송/교환/환불</button>
+                    <button class="tab-button py-3 px-6 text-lg text-stone-600 border-b-2 border-transparent hover:border-primary hover:text-primary transition" onclick="openDetailTab(event, 'reviews-qa')">리뷰 및 Q&A</button>
+                </div>
+
+                
+                <div id="product-info" class="tab-content">
+                    <h3 class="text-2xl font-bold text-stone-800 mb-6"> 자연의 숨결을 담은 디자인</h3>
+                    <p class="text-stone-700 leading-relaxed mb-8">
+                        '내추럴 오크 거실장'은 견고한 오크 원목으로 제작되어 따뜻하고 안정감 있는 분위기를 선사합니다. 
+                        섬세한 나뭇결과 은은한 색감은 어떤 인테리어에도 자연스럽게 어울리며, 시간이 지날수록 더욱 깊어지는 멋을 느낄 수 있습니다. 
+                        미니멀한 디자인은 공간을 더욱 넓고 깔끔하게 연출해주며, 실용적인 수납 공간은 거실을 정돈된 상태로 유지하는 데 도움을 줍니다.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <img src="거실장 디테일1.jpg" alt="거실장 디테일 이미지" class="w-full rounded-lg shadow-md"/>
+                        <img src="거실장 리뷰.jpg" alt="거실장 수납 디테일" class="w-full rounded-lg shadow-md"/>
+                    </div>
+                    <ul class="list-disc list-inside text-stone-700 space-y-2 mb-8">
+                        <li>**소재:** 최상급 오크 원목, 친환경 PU 도장</li>
+                        <li>**색상:** 내추럴 오크</li>
+                        <li>**사이즈:** W 1800 x D 400 x H 450 (mm)</li>
+                        <li>**특징:** 소프트 클로징 서랍, 높이 조절 발굽, 견고한 하드웨어</li>
+                    </ul>
+                    <img src="거실장 상세설명.jpg" alt="거실장 라이프스타일 이미지" class="w-full rounded-lg shadow-lg mb-8"/>
+                </div>
+
+                
+                <div id="delivery-info" class="tab-content hidden">
+                    <h3 class="text-2xl font-bold text-stone-800 mb-6">빠르고 안전한 배송 & 서비스</h3>
+                    <p class="text-stone-700 leading-relaxed mb-4">
+                        일룸은 고객님의 소중한 가구를 안전하고 신속하게 배송해 드립니다. 
+                        전문 설치 기사가 방문하여 제품 설치까지 완벽하게 진행해 드리므로 걱정 없이 받아보실 수 있습니다.
+                    </p>
+                    <ul class="list-disc list-inside text-stone-700 space-y-2 mb-8">
+                        <li>**배송 기간:** 주문 후 3~7 영업일 이내 (지역 및 재고 상황에 따라 변동될 수 있습니다.)</li>
+                        <li>**배송 비용:** 전국 무료 배송 (제주 및 도서산간 지역은 추가 요금이 발생할 수 있습니다.)</li>
+                        <li>**교환/환불:** 상품 수령 후 7일 이내 가능하며, 제품 하자가 아닌 고객 변심의 경우 왕복 배송비가 발생할 수 있습니다. 자세한 내용은 고객센터로 문의해주세요.</li>
+                    </ul>
+                    <p class="text-sm text-stone-500">※ 조립/설치 상품의 경우, 개봉 후에는 교환/환불이 어려울 수 있습니다.</p>
+                </div>
+
+                
+                <div id="reviews-qa" class="tab-content hidden">
+                    <h3 class="text-2xl font-bold text-stone-800 mb-6"> 고객 리뷰 & 궁금한 점</h3>
+                    <div class="bg-stone-50 p-6 rounded-lg mb-6">
+                        <div class="flex items-center mb-3">
+                            <div class="text-yellow-400 text-xl"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <span class="font-semibold text-stone-800 ml-3">최고의 선택이었어요!</span>
+                        </div>
+                        <p class="text-stone-700 mb-2">원목의 질감과 색상이 정말 고급스럽고, 거실 분위기가 한층 따뜻해졌습니다. 수납 공간도 넉넉해서 만족해요!</p>
+                        <p class="text-sm text-stone-500">by 행복한우리집 (2024.03.15)</p>
+                    </div>
+                     <div class="bg-stone-50 p-6 rounded-lg mb-6">
+                        <div class="flex items-center mb-3">
+                            <div class="text-yellow-400 text-xl"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                            <span class="font-semibold text-stone-800 ml-3">생각보다 더 예뻐요</span>
+                        </div>
+                        <p class="text-stone-700 mb-2">사진보다 실물이 훨씬 예쁩니다. 설치도 빠르고 친절하게 해주셨어요. 감사해요.</p>
+                        <p class="text-sm text-stone-500">by 미니멀라이프 (2024.03.10)</p>
+                    </div>
+                    <button class="bg-primary text-white hover:bg-primary-dark font-semibold py-2 px-5 rounded-full shadow-md transition duration-300">
+                        리뷰 전체 보기 (128)
+                    </button>
+
+                    <h4 class="text-xl font-bold text-stone-800 mt-10 mb-4"> 상품 문의</h4>
+                    <p class="text-stone-700 mb-4">상품에 대해 궁금한 점이 있으시면 언제든지 문의해주세요.</p>
+                    <button class="bg-stone-200 text-stone-800 hover:bg-stone-300 font-semibold py-2 px-5 rounded-full shadow-md transition duration-300">
+                        문의하기
+                    </button>
+                </div>
+            </div>
+
+            
+            <section id="related-products" class="text-center mb-20">
+                <h2 class="text-3xl font-extrabold mb-10 text-stone-800">함께하면 좋은 가구 🔗</h2>
+                
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+                    
+                    <div class="bg-white rounded-xl shadow-lg p-4 product-card">
+                        <img src="암체어.jpg" alt="관련 상품 1" class="w-full rounded-lg mb-3 object-cover aspect-square border border-amber-100"/>
+                        <p class="text-base font-medium text-stone-900">벨벳 커버 암체어</p>
+                        <p class="text-sm font-bold text-primary mt-1">219,000원</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-4 product-card">
+                        <img src="빈티지라운드테이블.jpg" alt="관련 상품 2" class="w-full rounded-lg mb-3 object-cover aspect-square border border-amber-100"/>
+                        <p class="text-base font-medium text-stone-900">빈티지 라운드 테이블</p>
+                        <p class="text-sm font-bold text-primary mt-1">350,000원</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-4 product-card">
+                        <img src="따듯한 벽걸이 선반.jpg" alt="관련 상품 3" class="w-full rounded-lg mb-3 object-cover aspect-square border border-amber-100"/>
+                        <p class="text-base font-medium text-stone-900">따스한 벽걸이 선반</p>
+                        <p class="text-sm font-bold text-primary mt-1">85,000원</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-4 product-card">
+                        <img src="코튼 러그.jpg" alt="관련 상품 4" class="w-full rounded-lg mb-3 object-cover aspect-square border border-amber-100"/>
+                        <p class="text-base font-medium text-stone-900">코튼 러그</p>
+                        <p class="text-sm font-bold text-primary mt-1">99,000원</p>
+                    </div>
+                    
+                </div>
+            </section>
+        </div>
+
+        
+        <div id="cart-view" class="hidden-view">
+            <section class="text-center mb-12">
+                <h2 class="text-4xl font-extrabold text-stone-900 mb-4"> 나의 장바구니</h2>
+                <p class="text-xl text-stone-600">따뜻한 공간을 위한 일룸의 가구들을 확인해 보세요.</p>
+            </section>
+            
+            <div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-2xl border-t-4 border-primary">
+                
+                <div class="flex items-center space-x-4 border-b pb-4 mb-4">
+                    <img src="내추럴거실오크장.jpg" alt="장바구니 상품" class="w-24 h-24 object-cover rounded-md"/>
+                    <div class="flex-1 text-left">
+                        <h3 class="text-xl font-semibold text-stone-800">내추럴 오크 거실장</h3>
+                        <p class="text-sm text-stone-500">수량: 1개</p>
+                        <p class="text-lg font-bold text-primary mt-1">459,000원</p>
+                    </div>
+                    <button class="text-stone-400 hover:text-red-500 transition"><i class="fas fa-trash-alt"></i></button>
+                </div>
+                
+                <div class="text-right pt-4">
+                    <p class="text-xl font-semibold text-stone-700 mb-3">총 상품 금액: <span class="text-2xl font-extrabold text-primary">459,000원</span></p>
+                    <p class="text-sm text-stone-500">배송비: 무료</p>
+                </div>
+
+                <div class="mt-8 flex justify-end space-x-4">
+                    <a href="#" class="inline-block bg-stone-200 text-stone-800 hover:bg-stone-300 font-semibold py-3 px-6 rounded-full shadow-md transition duration-300" onclick="showView('main')">
+                        쇼핑 계속하기
+                    </a>
+                    <a href="#" class="inline-block bg-primary text-white hover:bg-primary-dark font-bold py-3 px-8 rounded-full shadow-md transition duration-300">
+                        전체 상품 주문하기
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+ <div id="living-view" class="hidden-view">
+            
+            <section id="living-banner" class="rounded-2xl overflow-hidden hero-shadow mb-12">
+                <div class="relative h-64 bg-cover bg-center" style="background-image: url('www.iloom.com_product_list.do_categoryNo=3.jpg');">
+                    <div class="absolute inset-0 bg-primary bg-opacity-70 flex flex-col justify-center items-center text-center">
+                        <h2 class="text-5xl font-extrabold text-white tracking-wider">LIVING ROOM</h2>
+                        <p class="text-xl text-white mt-2">포근함이 가득한 휴식과 일상의 공간</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="mb-8 border-b border-stone-300 pb-3">
+                <div class="flex flex-wrap gap-x-6 gap-y-2 text-base text-stone-600">
+                    <a href="#" class="sub-category-link active">전체보기 (128)</a>
+                    <a href="#" class="sub-category-link">소파/의자 (45)</a>
+                    <a href="#" class="sub-category-link">거실장/수납장 (30)</a>
+                    <a href="#" class="sub-category-link">테이블/선반 (28)</a>
+                    <a href="#" class="sub-category-link">기타 액세서리 (25)</a>
+                </div>
+            </section>
+            <div class="flex justify-between items-center mb-8">
+                <p class="text-lg font-semibold text-stone-800">총 128개 상품</p>
+                <div class="flex items-center space-x-2 text-sm text-stone-600">
+                    <span>정렬:</span>
+                    <select class="border border-stone-300 rounded-md py-1 px-2 focus:ring-primary focus:border-primary">
+                        <option>추천순</option>
+                        <option>신상품순</option>
+                        <option>인기순</option>
+                        <option>가격 낮은순</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+                
+                <div class="bg-white rounded-xl shadow-lg p-4 product-card cursor-pointer" onclick="showView('detail')">
+                    <img src="sopa.png" alt="내추럴 패브릭 소파" class="w-full rounded-lg mb-3 object-cover aspect-square border border-amber-100"/>
+                    <p class="text-base font-medium text-stone-900">내추럴 패브릭 모듈 소파</p>
+                    <p class="text-sm font-bold text-primary mt-1">1,890,000원</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-4 product-card cursor-pointer" onclick="showView('detail')">
+                    <img src="내추럴거실오크장.jpg" alt="내추럴 오크 거실장" class="w-full rounded-lg mb-3 object-cover aspect-square border border-amber-100"/>
+                    <p class="text-base font-medium text-stone-900">내추럴 오크 거실장</p>
+                    <p class="text-sm font-bold text-primary mt-1">459,000원</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-4 product-card">
+                    <img src="암체어.jpg" alt="원목 암체어" class="w-full rounded-lg mb-3 object-cover aspect-square border border-amber-100"/>
+                    <p class="text-base font-medium text-stone-900">벨벳 커버 암체어</p>
+                    <p class="text-sm font-bold text-primary mt-1">219,000원</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-4 product-card">
+                    <img src="빈티지라운드테이블.jpg" alt="라운드 테이블" class="w-full rounded-lg mb-3 object-cover aspect-square border border-amber-100"/>
+                    <p class="text-base font-medium text-stone-900">빈티지 라운드 테이블</p>
+                    <p class="text-sm font-bold text-primary mt-1">350,000원</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-4 product-card">
+                    <img src="코튼 러그.jpg" alt="코튼 러그" class="w-full rounded-lg mb-3 object-cover aspect-square border border-amber-100"/>
+                    <p class="text-base font-medium text-stone-900">오가닉 코튼 러그</p>
+                    <p class="text-sm font-bold text-primary mt-1">99,000원</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-4 product-card">
+                    <img src="벽걸이 선반1.jpg" alt="벽걸이 선반" class="w-full rounded-lg mb-3 object-cover aspect-square border border-amber-100"/>
+                    <p class="text-base font-medium text-stone-900">벽걸이 선반</p>
+                    <p class="text-sm font-bold text-primary mt-1">85,000원</p>
+                </div>
+                 <div class="bg-white rounded-xl shadow-lg p-4 product-card">
+                    <img src="사이드테이블.jpg" alt="사이드 캐비닛" class="w-full rounded-lg mb-3 object-cover aspect-square border border-amber-100"/>
+                    <p class="text-base font-medium text-stone-900">사이드 테이블</p>
+                    <p class="text-sm font-bold text-primary mt-1">520,000원</p>
+                </div>
+                 <div class="bg-white rounded-xl shadow-lg p-4 product-card">
+                    <img src="플로어 램프.jpg" alt="플로어 램프" class="w-full rounded-lg mb-3 object-cover aspect-square border border-amber-100"/>
+                    <p class="text-base font-medium text-stone-900">내추럴 플로어 램프</p>
+                    <p class="text-sm font-bold text-primary mt-1">159,000원</p>
+                </div>
+            </div>
+            
+            <div class="flex justify-center mt-12 space-x-2">
+                <a href="#" class="px-4 py-2 text-stone-500 hover:text-primary">이전</a>
+                <a href="#" class="px-4 py-2 bg-primary text-white rounded-full font-bold">1</a>
+                <a href="#" class="px-4 py-2 text-stone-500 hover:text-primary">2</a>
+                <a href="#" class="px-4 py-2 text-stone-500 hover:text-primary">3</a>
+                <a href="#" class="px-4 py-2 text-stone-500 hover:text-primary">다음</a>
+            </div>
+
+        </div>
+        <div id="review-view" class="hidden-view">
+            <section class="text-center mb-12">
+                <h2 class="text-4xl font-extrabold text-stone-900 mb-3">#나만의_아늑한_공간 고객 리뷰 📸</h2>
+                <p class="text-xl text-stone-600">일룸 가구와 함께 만든 따뜻한 고객님들의 공간을 글과 사진으로 만나보세요.</p>
+                <a href="#" class="inline-block mt-4 bg-primary text-white hover:bg-primary-dark font-semibold py-2 px-5 rounded-full shadow-md transition duration-300">
+                    나만의 공간 자랑하기
+                </a>
+            </section>
+
+            <hr class="border-t border-stone-300 mb-10">
+            
+            <section id="user-reviews">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden review-card">
+                        <img src="sopa.png" alt="사용자 리뷰 사진 1" class="w-full h-64 object-cover"/>
+                        <div class="p-5">
+                            <p class="text-sm text-primary font-bold mb-2">@따뜻한우리집</p>
+                            <h3 class="text-xl font-semibold text-stone-900 mb-3">따스한 햇살 가득한 거실, 일룸 소파 덕분이에요!</h3>
+                            <p class="text-stone-600 line-clamp-3">이사하면서 큰맘 먹고 일룸 소파를 들였는데, 촉감도 부드럽고 색상도 따뜻해서 집 전체 분위기가 포근해졌어요. 주말마다 소파에서 힐링 중입니다!</p>
+                            <div class="flex justify-between items-center mt-4 text-sm text-stone-500">
+                                <span><i class="fas fa-heart text-red-500 mr-1"></i> 1,200</span>
+                                <span><i class="fas fa-comment mr-1"></i> 45</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden review-card">
+                        <img src="원탁.jpg" alt="사용자 리뷰 사진 2" class="w-full h-64 object-cover"/>
+                        <div class="p-5">
+                            <p class="text-sm text-primary font-bold mb-2">@집중하는시간</p>
+                            <h3 class="text-xl font-semibold text-stone-900 mb-3">재택근무의 질을 높여준 원목 책상</h3>
+                            <p class="text-stone-600 line-clamp-3">묵직하고 견고한 원목 책상 덕분에 오랫동안 앉아있어도 피로감이 덜해요. 모듈형이라 수납도 편리하고, 서재 분위기가 훨씬 아늑해졌습니다. 강추!</p>
+                            <div class="flex justify-between items-center mt-4 text-sm text-stone-500">
+                                <span><i class="fas fa-heart text-red-500 mr-1"></i> 890</span>
+                                <span><i class="fas fa-comment mr-1"></i> 22</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden review-card">
+                        <img src="키즈룸4.jpg" alt="사용자 리뷰 사진 3" class="w-full h-64 object-cover"/>
+                        <div class="p-5">
+                            <p class="text-sm text-primary font-bold mb-2">@성장기울아가</p>
+                            <h3 class="text-xl font-semibold text-stone-900 mb-3">아이 스스로 정리하는 습관, 키즈룸 가구!</h3>
+                            <p class="text-stone-600 line-clamp-3">안전하고 따뜻한 색감의 키즈룸 가구로 바꿔줬어요. 아이도 자기 방을 더 좋아하고, 스스로 장난감을 정리하는 모습에 감동입니다~~</p>
+                            <div class="flex justify-between items-center mt-4 text-sm text-stone-500">
+                                <span><i class="fas fa-heart text-red-500 mr-1"></i> 550</span>
+                                <span><i class="fas fa-comment mr-1"></i> 15</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center mt-12 space-x-2">
+                    <a href="#" class="px-4 py-2 text-stone-500 hover:text-primary">이전</a>
+                    <a href="#" class="px-4 py-2 bg-primary text-white rounded-full font-bold">1</a>
+                    <a href="#" class="px-4 py-2 text-stone-500 hover:text-primary">2</a>
+                    <a href="#" class="px-4 py-2 text-stone-500 hover:text-primary">3</a>
+                    <a href="#" class="px-4 py-2 text-stone-500 hover:text-primary">다음</a>
+                </div>
+
+            </section>
+        </div>
+    </main><section id="magazine-section" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <h2 class="text-4xl font-extrabold text-stone-800 mb-10 text-center">
+             ILUME Magazine
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <a href="#" class="group block bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300">
+                <div class="overflow-hidden">
+                    <img src="메거진1.jpg" alt="포근한 거실 인테리어" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500"/>
+                </div>
+                <div class="p-6">
+                    <p class="text-sm font-semibold text-primary-500 uppercase mb-2">LIFESTYLE GUIDE</p>
+                    <h3 class="text-xl font-bold text-stone-800 mb-3 group-hover:text-primary-600 transition duration-300">
+                        온전한 휴식의 공간, 거실 라이프 스타일 제안
+                    </h3>
+                    <p class="text-stone-600 text-base line-clamp-3">
+                        따뜻한 원목 가구와 부드러운 패브릭 소파로 연출한, 지친 하루를 달래줄 포근하고 안락한 거실 인테리어 팁을 만나보세요.
+                    </p>
+                    <span class="mt-4 inline-block text-sm text-stone-500 hover:text-stone-800 transition duration-300">
+                        자세히 보기 &rarr;
+                    </span>
+                </div>
+            </a>
+
+            <a href="#" class="group block bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300">
+                <div class="overflow-hidden">
+                    <img src="매거진3.jpg" alt="집중력을 높이는 서재" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500"/>
+                </div>
+                <div class="p-6">
+                    <p class="text-sm font-semibold text-primary-500 uppercase mb-2">HOME OFFICE</p>
+                    <h3 class="text-xl font-bold text-stone-800 mb-3 group-hover:text-primary-600 transition duration-300">
+                        재택 근무를 위한 완벽한 서재 환경 구축 가이드
+                    </h3>
+                    <p class="text-stone-600 text-base line-clamp-3">
+                        집중력을 높이는 조명과 인체 공학적 디자인의 책상, 의자로 효율적인 업무 공간을 만드는 노하우를 소개합니다.
+                    </p>
+                    <span class="mt-4 inline-block text-sm text-stone-500 hover:text-stone-800 transition duration-300">
+                        자세히 보기 &rarr;
+                    </span>
+                </div>
+            </a>
+
+            <a href="#" class="group block bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300">
+                <div class="overflow-hidden">
+                    <img src="메거진2.jpg" alt="성장하는 아이 방" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500"/>
+                </div>
+                <div class="p-6">
+                    <p class="text-sm font-semibold text-primary-500 uppercase mb-2">KIDS & TEENS</p>
+                    <h3 class="text-xl font-bold text-stone-800 mb-3 group-hover:text-primary-600 transition duration-300">
+                        아이의 성장에 맞춘 가변형 키즈룸 인테리어
+                    </h3>
+                    <p class="text-stone-600 text-base line-clamp-3">
+                        아이가 자랄수록 변화하는 니즈에 맞춰 자유롭게 변형할 수 있는 똑똑한 일룸 키즈 가구 활용법을 확인해 보세요.
+                    </p>
+                    <span class="mt-4 inline-block text-sm text-stone-500 hover:text-stone-800 transition duration-300">
+                        자세히 보기 &rarr;
+                    </span>
+                </div>
+            </a>
+
+        </div>
+
+        <div class="text-center mt-12">
+            <a href="#" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full text-white bg-stone-800 hover:bg-stone-700 transition duration-300 shadow-md">
+                전체 매거진 보기
+            </a>
+        </div>
+    </div>
+</section>
+
+    <footer class="bg-stone-100 text-stone-500 mt-20 py-10 border-t border-stone-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-sm">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h4 class="font-bold text-lg text-stone-800 mb-3">iloom</h4>
+                    <a href="#" class="block nav-link transition">브랜드 스토리</a>
+                    <a href="#" class="block nav-link transition">채용 정보</a>
+                    <a href="#" class="block nav-link transition">매장 찾기</a>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg text-stone-800 mb-3">고객 지원</h4>
+                    <p>문의: 1577-0123</p>
+                    <p>운영시간: 평일 09:00 - 18:00</p>
+                    <a href="#" class="block nav-link transition">자주 묻는 질문</a>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg text-stone-800 mb-3">법적 고지</h4>
+                    <a href="#" class="block nav-link transition">이용약관</a>
+                    <a href="#" class="block nav-link transition">개인정보처리방침</a>
+                    <a href="#" class="block nav-link transition">판매자 정보 확인</a>
+                </div>
+<div>
+                    <h4 class="font-bold text-lg text-stone-800 mb-3">Follow Us</h4>
+                    <div class="flex space-x-4 text-2xl mt-2 items-center">
+                        <a href="#" class="nav-link transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="nav-link transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="fab fa-youtube nav-link transition"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-stone-300 pt-6 text-center">
+                <p>&copy; 2025 iloom. All rights reserved.</p>
+                <p class="mt-2 text-xs">본 페이지는 일룸의 리디자인 컨셉으로 제작되었습니다. 상업적 목적이 아닌 개인 포트폴리오용으로 제작되었습니다.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function resetNavHighlights() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active-nav');
+            });
+            // 리뷰 링크의 특수 스타일 제거
+            document.getElementById('nav-review-link').classList.remove('text-primary', 'font-extrabold', 'border-b-2', 'border-primary');
+        }
+
+        // 특정 내비게이션 링크를 하이라이트하고 메인 뷰로 이동/유지하는 함수
+        function highlightNav(categoryId) {
+            // 기존 하이라이트 초기화
+            resetNavHighlights();
+
+            // 메인 카테고리 링크 하이라이트
+            const targetNav = document.getElementById(`nav-${categoryId}`);
+            if (targetNav) {
+                targetNav.classList.add('active-nav');
+            }
+            
+            // 페이지 상단으로 스크롤 이동
+            window.scrollTo({
+                top: 0, 
+                behavior: 'smooth'
+            });
+        }
+        
+        function showView(viewName) {
+            const mainView = document.getElementById('main-view');
+            const reviewView = document.getElementById('review-view');
+            const detailView = document.getElementById('detail-view'); 
+            const cartView = document.getElementById('cart-view');
+            const livingView = document.getElementById('living-view'); // 리빙 뷰 요소 추가
+            const mainNavReview = document.getElementById('nav-review-link');
+
+            // 모든 뷰를 일단 숨김
+            mainView.classList.add('hidden-view');
+            reviewView.classList.add('hidden-view');
+            detailView.classList.add('hidden-view'); 
+            cartView.classList.add('hidden-view');
+            livingView.classList.add('hidden-view'); // 리빙 뷰 숨김
+
+            // 네비게이션 하이라이트 초기화
+            // 'main'으로 돌아가도 하이라이트가 유지되는 경우가 있어, showView에서 초기화 처리
+            // highlightNav가 호출될 때 다시 하이라이트 처리됨
+            resetNavHighlights(); 
+
+            if (viewName === 'main') {
+                mainView.classList.remove('hidden-view');
+                document.getElementById('nav-all').classList.add('active-nav'); // ALL CATEGORIES 기본 선택
+            } else if (viewName === 'review') {
+                reviewView.classList.remove('hidden-view');
+                // 리뷰 페이지로 갔을 때, 상단 내비게이션의 BEST REVIEW 링크 스타일 추가
+                mainNavReview.classList.add('text-primary', 'font-extrabold', 'border-b-2', 'border-primary');
+                window.scrollTo(0, 0); 
+            } else if (viewName === 'detail') { 
+                detailView.classList.remove('hidden-view');
+                const defaultTabButton = document.getElementById('product-info-tab');
+                if (defaultTabButton) {
+                    openDetailTab({ currentTarget: defaultTabButton }, 'product-info'); 
+                }
+                window.scrollTo(0, 0); 
+            } else if (viewName === 'cart') { 
+                cartView.classList.remove('hidden-view');
+                window.scrollTo(0, 0);
+            } else if (viewName === 'living') { // 리빙 뷰 표시 로직 추가
+                livingView.classList.remove('hidden-view');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // 상세페이지 이미지 변경 함수 (이전과 동일)
+        function changeMainImage(src) {
+            document.getElementById('main-product-image').src = src;
+
+            const thumbnails = document.querySelectorAll('#detail-view .grid-cols-4 img');
+            thumbnails.forEach(thumb => {
+                if (thumb.src === src) {
+                    thumb.classList.add('border-primary');
+                    thumb.classList.remove('border-transparent');
+                } else {
+                    thumb.classList.remove('border-primary');
+                    thumb.classList.add('border-transparent');
+                }
+            });
+        }
+
+        // 상세페이지 탭 변경 함수 (이전과 동일)
+        function openDetailTab(evt, tabName) {
+            let i, tabcontent, tablinks;
+
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.add("hidden");
+            }
+
+            tablinks = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+
+            document.getElementById(tabName).classList.remove("hidden");
+            evt.currentTarget.classList.add("active");
+        }
+
+        // 장바구니 알림 기능 (이전과 동일)
+        function addToCart() {
+            const alertElement = document.getElementById('cart-alert');
+            
+            alertElement.classList.remove('hidden');
+            setTimeout(() => {
+                alertElement.classList.add('opacity-100');
+            }, 10); 
+
+            setTimeout(() => {
+                alertElement.classList.remove('opacity-100');
+                setTimeout(() => {
+                    alertElement.classList.add('hidden');
+                }, 300); 
+            }, 1500);
+        }
+
+        // 초기 로드 시 '제품 상세' 탭이 기본으로 선택되도록 함
+        document.addEventListener('DOMContentLoaded', () => {
+            const defaultTabButton = document.getElementById('product-info-tab');
+            if (defaultTabButton) {
+                openDetailTab({ currentTarget: defaultTabButton }, 'product-info'); 
+            }
+            // 초기 로드 시 메인 뷰의 ALL CATEGORIES를 하이라이트
+            const navAll = document.getElementById('nav-all');
+            if(navAll) {
+                navAll.classList.add('active-nav');
+            }
+        });
+
+    </script>
+
+</body>
+</html>

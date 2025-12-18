@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background: bisque;
+        }
+        .mockup {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .m-mockup {
+            width: 768px;
+            height: 740px;
+            position: relative;
+            background: #ccc;
+            border-radius: 30px;
+        }
+        .m-mockup::before {
+            content: "";
+            width: 93%;
+            height: 96.5%;
+            background: #fff;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 30px;
+        }
+        .iframe-url {
+            border: 1px solid #ccc;
+            width: 708px;
+            height: 580px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+        }
+        .home-btn {
+            border: 1px solid #ccc;
+            width: 40px;
+            height: 40px;
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 50%;
+        }
+        .home-btn::before {
+            content: "";
+            width: 50px;
+            height: 50px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 5px black inset;
+                    /* x y 크기 색상    위치 */
+            border-radius: 50%;
+        }
+        .camera {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 360px;
+            height: 50px;
+        }
+        .camera span {
+            position: absolute;
+            background: #ccc;
+        }
+        .camera span:nth-child(1) {
+            width: 70px;
+            height: 5px;
+            border-radius: 10px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .camera span:nth-child(2) {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            top: 15%;
+            left: 50%;
+            transform: translatex(-50%);
+        }
+        .camera span:nth-child(3) {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            top: 50%;
+            left: 130px;
+            transform: translatey(-50%);
+        }
+        .volume {
+            position: absolute;
+            width: 10px;
+            height: 150px;
+            top: 80px;
+            right: calc(100% - 1px);
+        }
+        .volume span {
+            background: #aaa;
+            position: absolute;
+            width: 100%;
+            height: 30px;
+            border-radius: 5px 0 0 5px;
+        }
+        .volume span:nth-child(1) {
+            top: 0;
+            height: 20px;
+        }
+        .volume span:nth-child(2) {
+            bottom: 38px;
+        }
+        .volume span:nth-child(3) {
+            bottom: 0;
+        }
+        .power {
+            position: absolute;
+            left: 100%;
+            width: 10px;
+            height: 30px;
+            top: 80px;
+        }
+        .power span {
+            background: #bbb;
+            position: absolute;
+            width: 100%;
+            height: 30px;
+            border-radius: 0 5px 5px 0;
+        }
+
+
+
+    </style>
+</head>
+<body>
+    <div class="mockup">
+        <div class="m-mockup">
+            <div class="iframe-url">
+                <iframe src="Meier.html" frameborder="0"></iframe>
+            </div>
+            <div class="home-btn"></div>
+            <div class="camera">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="volume">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="power">
+                <span></span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

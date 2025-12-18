@@ -1,0 +1,145 @@
+
+@charset "UTF-8";
+        /*___________초기화___________*/
+        *{margin: 0; padding: 0;}
+        ul{list-style: none;}
+        a{
+            text-decoration: none;
+            color: #1f1f1f;
+            display: block;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        /*___________공통___________*/
+        header, nav, section, footer{
+            width: 100%;
+        }
+        .hit-menu, .main-menu, .product{
+            width: 990px;
+            margin: 0 auto;
+        }
+        /*___________헤더___________*/
+        header{
+            width: 100%;
+        }
+        header .gnb{
+            width: 100%;
+            height: 40px;
+            background: #a50808;
+        }
+        header .gnb ul{
+            width: ;
+        }
+        header .gnb ul li{
+            display: inline;
+            float: left;
+            text-align: center;
+
+        }
+        header .gnb ul li a{
+            width: calc(999px/8);
+            text-transform: capitalize;
+        }
+        .logo{
+            width: 100%;
+            text-align: center;
+            background: #e2e2e2;
+        }
+        .logo h1{
+            padding: 100px 0;
+        }
+        .hit-menu{
+            height: 30px;
+            background: #a50808;
+        }
+        .hit-menu ul{
+
+        }
+        .hit-menu ul li{
+            display: inline;
+            float: right;
+            line-height: 30px;
+            margin-left: 10px;
+        }
+        .hit-menu ul li a{
+            width: 80px;
+            height: 30px;
+            border: 1px solid #e2e2e2;
+            font-size: 0.8em;
+        }
+        .hit-menu ul li a:hover{
+            background: #1f1f1f;
+            color: #e2e2e2;
+        }
+        nav{
+            height: 50px;
+            border-top: 1px solid #a50808;
+            border-bottom: 1px solid #a50808;
+            margin: 0px 20px;
+        }
+        nav ul{
+            width: 990px;
+            margin: 0 auto;
+            height: inherit;
+        }
+        nav ul li{
+            display: inline;
+            float: left;
+            text-align: center;
+            line-height: 50px;
+
+        }
+        nav ul li a{
+            width: calc(990px/8);
+            height: inherit;
+            font-size: 0.9em;
+        }
+        nav ul li a:hover{
+            background: #1f1f1f;
+            color: #e2e2e2;
+        }
+        /*___________섹션___________*/
+        .main-banner{
+            overflow: hidden;
+            height: 300px;
+        }
+        .main-banner div{
+            float: left;
+            border: 1px solid #a50808;
+            height: inherit;
+            box-sizing: border-box;
+            line-height: 300px;
+        }
+        .main-banner div:first-child{
+            width: 700px;
+        }
+        .main-banner div:last-child{
+            width: 280px;
+            float: right;
+        }
+        .product{
+            height: 300px;
+            margin-top: 30px;
+        }
+        .product ul{
+            height: inherit;
+            overflow: hidden;
+        }
+        .product ul li{
+            width: 240px;
+            height: inherit;
+            border: 1px solid #a50808;
+            box-sizing: border-box;
+            text-align: center;
+            line-height: 300px;
+            float: left;
+            margin-right: 10px;
+        }
+        .product ul li:last-child{
+            margin: 0;
+        }
+        footer{
+            border-top: 1px solid #a50808;
+            margin-top: 30px;
+            padding: 50px 0;
+            text-align: center;
+        }

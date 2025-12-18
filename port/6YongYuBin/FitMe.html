@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FITME - 옷 쇼핑몰</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Piedra&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS 초기화 및 기본 설정 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif; 
+            color: #212121; 
+        }
+
+        body {
+            background-color: #ffffff; 
+            font-size: 14px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        /* 공통 컨테이너: 중앙 정렬 및 최대 너비 설정 */
+        .content-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px; /* 좌우 여백 */
+        }
+        
+        h2 {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+            color: #212121;
+        }
+
+        section {
+            padding: 60px 0; 
+        }
+
+        /* === 1. 헤더 스타일 === */
+        .main-header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #d9d9d9;
+            padding: 10px 0;
+        }
+        
+        .header-top-bar {
+            display: flex;
+            justify-content: flex-end; 
+            align-items: center;
+            font-size: 11px;
+            padding-bottom: 5px;
+        }
+        
+        .user-name {
+            margin-right: 15px;
+        }
+        
+        .search-wrap input {
+            border: 1px solid #d9d9d9;
+            padding: 4px 8px;
+            font-size: 11px;
+        }
+
+        .header-bottom-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0 15px;
+        }
+
+        .logo {
+            font-family: 'Piedra', cursive;
+            font-size: 32px;
+            letter-spacing: 3px;
+            color: #212121;
+        }
+
+        .main-nav ul {
+            display: flex;
+        }
+
+        .main-nav li {
+            margin-left: 40px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        
+        /* === 2. 메인 비주얼 (배너) 스타일 === */
+        .main-visual {
+            padding: 0;
+            max-width: none;
+            display: flex;
+            height: 400px; 
+        }
+
+        .slide-item {
+            flex-grow: 1; 
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        
+        .slide-item img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        /* === 3. 랭킹 섹션 스타일 === */
+        .ranking-content-wrap {
+            display: flex;
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .rank-menu {
+            flex-basis: 280px; 
+            padding-top: 5px; 
+        }
+
+        .rank-menu-list li {
+            padding: 8px 0; 
+            font-size: 14px;
+            border-bottom: 1px solid #eee; 
+            cursor: pointer;
+        }
+        
+        .rank-menu-list li.active {
+            font-weight: 700;
+            color: #212121;
+        }
+        
+        .rank-products-display {
+            flex-grow: 1; 
+            display: flex;
+            gap: 15px;
+        }
+        
+        .main-rank {
+            flex-basis: 58%; 
+        }
+        
+        .rank-sub-products {
+            flex-basis: 42%;
+            display: flex;
+            flex-wrap: wrap; 
+            gap: 15px;
+        }
+
+        .sub-rank {
+            flex-basis: calc(50% - 7.5px); 
+        }
+        
+        .rank-product-card img {
+            height: 100%; /* 이미지가 카드의 높이를 채우도록 설정 */
+        }
+
+
+        /* === 4. 상품 리스트 (공통) 스타일 === */
+        .product-list {
+            display: flex;
+            flex-wrap: wrap; 
+            gap: 15px; 
+            justify-content: flex-start;
+        }
+
+        .product-card {
+            flex-basis: calc(100% / 6 - 12.5px);
+            overflow: hidden;
+        }
+        
+        .product-card img {
+            height: 180px; 
+        }
+
+        .product-info {
+            padding: 8px 0;
+            text-align: left;
+        }
+
+        .brand {
+            font-size: 11px;
+            color: #212121;
+            font-weight: 300;
+        }
+        
+        .name {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #212121;
+            font-size: 11px;
+            margin-top: 4px;
+            opacity: 0.6;
+        }
+
+        .discount-price {
+            color: #ff8989; 
+            font-weight: 700;
+            font-size: 14px;
+        }
+        
+        .product-card .price {
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .seasonal-look-section .product-card.wide-look {
+            flex-basis: calc(100% / 3 - 10px); 
+        }
+        
+        /* === 5. 하단 컬렉션/푸터 섹션 (3분할) 스타일 === */
+        .collection-community {
+            padding: 0; 
+            margin: 0 auto;
+        }
+
+        .collection-community-wrap {
+            display: flex;
+            gap: 0; 
+            max-width: 1200px; 
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        .fall-collection, .my-fit-story, .footer-section-right {
+            flex-basis: 33.3333%; 
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .footer-section-right {
+            display: flex;
+            flex-direction: column; 
+            background-color: #ffffff; /* 푸터 섹션 전체 배경은 흰색 */
+        }
+        
+        /* 상단 커뮤니티 배너 */
+        .community-banner-top img {
+             width: 100%;
+        }
+
+        /* === 6. 푸터 (Footer) 스타일: 오른쪽 3분할 영역의 하단 === */
+        .main-footer {
+            background-color: #d9d9d9; /* 정확한 밝은 회색 배경 */
+            padding: 20px 0; 
+            width: 100%;
+            text-align: center;
+            
+            /* 오른쪽 섹션 하단에 붙도록 조정 */
+            margin-top: auto; 
+        }
+
+        .footer-logo {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #212121;
+            font-weight: 700;
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 15px;
+            font-size: 11px;
+        }
+        
+        .link-info {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .copyright {
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+    <div class="content-wrap">
+        <header class="main-header">
+            <div class="header-top-bar">
+                 <p class="user-name">예인</p> 
+                 <div class="search-wrap">
+                     <input type="text" placeholder="검색">
+                 </div>
+            </div>
+            <div class="header-bottom-bar">
+                 <h1 class="logo">FITME</h1>
+                 <nav class="main-nav">
+                     <ul>
+                         <li><a href="#">WOMAN</a></li> 
+                         <li><a href="#">MAN</a></li> 
+                     </ul>
+                 </nav>
+            </div>
+        </header>
+    </div>
+
+    <section class="main-visual">
+        <div class="slide-item style-left">
+            <img src="[Image path for Cactus Sweater Model - Left]" alt="Cactus Sweater Model">
+        </div>
+        <div class="slide-item style-center">
+            <img src="[Image path for Tommy Jeans Sweater Model - Center]" alt="Tommy Jeans Sweater Model">
+        </div>
+        <div class="slide-item style-right">
+            <img src="[Image path for Coat Model - Right]" alt="Coat Model">
+        </div>
+    </section>
+
+    <section class="ranking-section">
+        <div class="content-wrap">
+            <h2>RANKING</h2>
+            <div class="ranking-content-wrap">
+                <div class="rank-menu">
+                    <ul class="rank-menu-list">
+                        <li class="active">1. 데일리 룩 필수템</li>
+                        <li>2. 지금 가장 핫한</li>
+                        <li>3. 데님 팬츠 코디</li>
+                        <li>4. 루즈핏의 편안함</li>
+                        <li>5. 레이어드 추천 아이템</li>
+                    </ul>
+                </div>
+                
+                <div class="rank-products-display">
+                    <div class="rank-product-card main-rank">
+                        <img src="[Image path for Main Rank Model]" alt="메인 랭킹 모델">
+                    </div>
+                    <div class="rank-sub-products">
+                        <div class="rank-product-card sub-rank"><img src="[Image path for Sub Rank 1]" alt="서브 랭킹 상품 1"></div>
+                        <div class="rank-product-card sub-rank"><img src="[Image path for Sub Rank 2]" alt="서브 랭킹 상품 2"></div>
+                        <div class="rank-product-card sub-rank"><img src="[Image path for Sub Rank 3]" alt="서브 랭킹 상품 3"></div>
+                        <div class="rank-product-card sub-rank"><img src="[Image path for Sub Rank 4]" alt="서브 랭킹 상품 4"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="best-items-section product-group">
+        <div class="content-wrap">
+            <div class="product-list">
+                <div class="product-card">
+                    <img src="[Image path for Best Item 1 - Denim]" alt="밴딩슬림 데님 이미지">
+                    <div class="product-info">
+                        <p class="brand">[CODE]</p><p class="name">밴딩슬림 데님</p>
+                        <p class="original-price">158,000원</p><p class="discount-price">30,680원</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="[Image path for Best Item 2 - Pants]" alt="텐더 워싱팬츠 이미지">
+                    <div class="product-info">
+                        <p class="brand">[엔드스톤]</p><p class="name">텐더 워싱팬츠</p>
+                        <p class="original-price">56,800원</p><p class="discount-price">30,680원</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="[Image path for Best Item 3 - Pants]" alt="롱와이드 팬츠 이미지">
+                    <div class="product-info">
+                        <p class="brand">[2587]</p><p class="name">롱와이드 팬츠</p>
+                        <p class="price">79,140원</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="[Image path for Best Item 4 - Pants]" alt="와이드 데님 팬츠 이미지">
+                    <div class="product-info">
+                        <p class="brand">[The End Room]</p><p class="name">와이드 데님 팬츠</p>
+                        <p class="price">69,760원</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="[Image path for Best Item 5 - Denim]" alt="와이드 데님 이미지">
+                    <div class="product-info">
+                        <p class="brand">[UNIQLO]</p><p class="name">와이드 데님</p>
+                        <p class="price">118,000원</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="[Image path for Best Item 6 - Skirt]" alt="데님 롱스커트 이미지">
+                    <div class="product-info">
+                        <p class="brand">[Slown]</p><p class="name">데님 롱스커트</p>
+                        <p class="price">99,000원</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="seasonal-look-section product-group">
+        <div class="content-wrap">
+            <h2>AUTUMN SEASONAL LOOK</h2>
+            <div class="product-list">
+                <div class="product-card wide-look">
+                    <img src="[Image path for Seasonal Look Main]" alt="가을 룩 메인 모델">
+                </div>
+                <div class="product-card">
+                    <img src="[Image path for Seasonal Look Item 2]" alt="가을 룩 상품 2">
+                    <div class="product-info">
+                        <p class="brand">[HU]</p><p class="name">클래식 HOD 셔츠</p>
+                        <p class="price">45,500원</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="[Image path for Seasonal Look Item 3]" alt="가을 룩 상품 3">
+                    <div class="product-info">
+                        <p class="brand">[TIGRAMU]</p><p class="name">카디건 왁싱 체크 오버핏</p>
+                        <p class="price">255,500원</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="[Image path for Seasonal Look Item 4]" alt="가을 룩 상품 4">
+                    <div class="product-info">
+                        <p class="brand">[엔드스톤]</p><p class="name">클래식 세미양털 점퍼</p>
+                        <p class="price">62,500원</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="[Image path for Seasonal Look Item 5]" alt="가을 룩 상품 5">
+                    <div class="product-info">
+                        <p class="brand">[브랜드]</p><p class="name">캐시미어 코트</p>
+                        <p class="price">390,900원</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="[Image path for Seasonal Look Item 6]" alt="가을 룩 상품 6">
+                    <div class="product-info">
+                        <p class="brand">[TIGRAMU]</p><p class="name">클래식 티셔츠</p>
+                        <p class="price">101,100원</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="collection-community">
+        <div class="collection-community-wrap">
+            <div class="fall-collection">
+                 <img src="[Image path for Fall Collection Banner Left]" alt="Fall Collection 배너 (왼쪽)">
+            </div>
+            <div class="my-fit-story">
+                 <img src="[Image path for My fit My story Banner Center]" alt="My fit My story 배너 (중앙)">
+            </div>
+            <div class="footer-section-right">
+                <div class="community-banner-top">
+                    <img src="[Image path for My fit My story Banner Top Right]" alt="커뮤니티 상단 배너">
+                </div>
+                <footer class="main-footer">
+                    <div class="footer-logo">FITME</div>
+                    <div class="footer-info">
+                        <div class="contact-info">
+                            <p>Customer Service 00-0000-0000</p>
+                            <p>Mon - Fri, 9 am - 6 pm (Sat, Sun, Holiday Off)</p>
+                        </div>
+                        <div class="link-info">
+                            <a href="#">Terms of Service</a>
+                            <a href="#">Privacy Policy</a>
+                            <a href="#">Customer Support</a>
+                        </div>
+                    </div>
+                    <p class="copyright">© 2025 FITME Inc. All rights reserved.</p>
+                </footer>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

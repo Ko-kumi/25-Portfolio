@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <!-- 한글이 깨지지 않도록 UTF-8로 설정 -->
+    <meta charset="UTF-8">
+    <!-- 모바일에서도 보기 좋게 화면 크기 맞추기 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEGA MGC COFFEE - 음료</title>
+
+    <!-- 여기서는 한 파일에 전부 작성하기 위해 style 태그를 사용합니다 -->
+    <style>
+        /* ================================
+           전체 기본 설정
+           ================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Malgun Gothic', '맑은 고딕', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+
+        /* ================================
+           헤더 (노란색 영역)
+           ================================ */
+        header {
+            background-color: #ffde00;
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            position: relative;
+            gap: 20px;
+            z-index: 20;
+            overflow: visible;
+            /* 메뉴가 header 영역 밖으로 나가도 보이도록 */
+        }
+
+        .logo {
+            z-index: 30;
+            flex: 0 0 auto;
+        }
+
+        .logo a {
+            display: inline-block;
+            line-height: 1;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 75px;
+            width: auto;
+            display: block;
+        }
+
+        nav {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 30;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 34px;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            justify-content: center;
+        }
+
+        nav li {
+            position: relative;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 8px 6px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .mega-menu {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            transform: translateY(100%);
+            background: #ffde00;
+            padding: 32px 40px 36px;
+            display: none;
+            box-shadow: 0 8px 0 rgba(0, 0, 0, 0.06);
+            z-index: 25;
+        }
+
+        header:hover .mega-menu,
+        .mega-menu:hover,
+        .mega-menu:focus-within {
+            display: block;
+        }
+
+        .mega-menu .columns {
+            max-width: 980px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(6, minmax(120px, 1fr));
+            gap: 32px;
+        }
+
+        .mega-menu .col {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .mega-menu .col h4 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 800;
+            color: #000;
+            border-bottom: 4px solid #000;
+            padding-bottom: 6px;
+            display: inline-block;
+        }
+
+        .mega-menu .col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mega-menu .col a {
+            color: #000;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* ================================
+           타이틀 (회색 영역)
+           ================================ */
+        .title-section {
+            background-color: #666;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .main-title {
+            font-size: 48px;
+            color: #FFD700;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #fff;
+        }
+
+        /* ================================
+           음료 카드 영역
+           ================================ */
+        .menu-section {
+            background-color: #fff;
+            padding: 40px 20px;
+        }
+
+        .menu-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .drink-card {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .drink-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .drink-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .drink-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .badge {
+            position: absolute;
+            padding: 4px 8px;
+            border-radius: 50%;
+            font-size: 11px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .badge-ice {
+            background-color: #4A90E2;
+            bottom: 10px;
+            right: 10px;
+        }
+
+        .badge-hot {
+            background-color: #E74C3C;
+            bottom: 10px;
+            right: 10px;
+        }
+
+        .badge-zero {
+            background-color: #27AE60;
+            bottom: 10px;
+            left: 10px;
+        }
+
+        .badge-decaf {
+            background-color: #27AE60;
+            bottom: 10px;
+            left: 10px;
+        }
+
+        .badge-only-ice {
+            background-color: #4A90E2;
+            bottom: 35px;
+            right: 10px;
+        }
+
+        .drink-info {
+            padding: 15px;
+        }
+
+        .drink-name-kr {
+            font-size: 16px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 5px;
+        }
+
+        .drink-name-en {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .drink-description {
+            font-size: 14px;
+            color: #999;
+            min-height: 20px;
+        }
+
+        /* ================================
+           모달 팝업 스타일
+           ================================ */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            padding: 20px 20px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .modal-title {
+            flex: 1;
+        }
+
+        .modal-title h2 {
+            font-size: 20px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 5px;
+        }
+
+        .modal-title p {
+            font-size: 14px;
+            color: #999;
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #000;
+            cursor: pointer;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            opacity: 0.7;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-info-item {
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .modal-info-item strong {
+            font-weight: bold;
+        }
+
+        .modal-description {
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .modal-allergen {
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .modal-nutrition {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        .modal-nutrition-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .nutrition-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ================================
+           반응형 (태블릿, 모바일)
+           ================================ */
+        @media (max-width: 992px) {
+            .menu-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .main-title {
+                font-size: 36px;
+            }
+
+            .menu-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .modal-content {
+                width: 95%;
+                max-height: 85vh;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .menu-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 헤더: 로고 + 메뉴 -->
+    <header>
+        <div class="logo">
+            <a href="../script/mega.html" aria-label="홈으로 이동">
+                <img src="../images/ultra.png" alt="MEGA COFFEE 로고">
+            </a>
+        </div>
+
+        <div class="mega-menu" aria-hidden="true">
+            <div class="columns">
+                <div class="col">
+                    <h4>메가 스토리</h4>
+                    <ul>
+                        <li><a href="#">브랜드</a></li>
+                        <li><a href="#">아이덴티티</a></li>
+                        <li><a href="#">오시는 길</a></li>
+                    </ul>
+                </div>
+                <div class="col">
+                    <h4>메뉴소개</h4>
+                    <ul>
+                        <li><a href="#">음료</a></li>
+                        <li><a href="#">푸드</a></li>
+                        <li><a href="#">상품</a></li>
+                    </ul>
+                </div>
+                <div class="col">
+                    <h4>매장찾기</h4>
+                    <ul>
+                        <li><a href="#">매장찾기</a></li>
+                        <li><a href="#">매장정보</a></li>
+                    </ul>
+                </div>
+                <div class="col">
+                    <h4>창업안내</h4>
+                    <ul>
+                        <li><a href="#">개설비용</a></li>
+                        <li><a href="#">인테리어</a></li>
+                        <li><a href="#">창업문의</a></li>
+                        <li><a href="#">가맹점 인수</a></li>
+                    </ul>
+                </div>
+                <div class="col">
+                    <h4>메가소식</h4>
+                    <ul>
+                        <li><a href="#">공지사항</a></li>
+                        <li><a href="#">이벤트</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col">
+                    <h4>채용</h4>
+                    <ul>
+                        <li><a href="#">채용안내</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- 타이틀: 회색 영역 -->
+    <section class="title-section">
+        <h1 class="main-title">음료</h1>
+        <p class="subtitle">메가 MGC커피의 음료, 커피들 입니다.</p>
+    </section>
+
+    <!-- 음료 카드 그리드 -->
+    <section class="menu-section">
+        <div class="menu-container">
+            <!-- 이미지 파일 이름을 그대로 사용했습니다 -->
+            <div class="drink-card" data-drink="nurung">
+                <div class="drink-image">
+                    <img src="../images/nuice.png" alt="누룽누룽 바삭 프라페">
+                    <span class="badge badge-ice">ICE</span>
+                </div>
+                <div class="drink-info">
+                    <h3 class="drink-name-kr">누룽누룽 바삭 프라페</h3>
+                    <p class="drink-name-en">Nurung-Ji Crisp frappe</p>
+                    <p class="drink-description">대왕님표 여주쌀로 만든 누룽지를 넣어 달달 꼬소~
+                        한 프라페 위로 바삭바삭한 누룽지를 한번 더 올...</p>
+                </div>
+            </div>
+
+            <div class="drink-card" data-drink="peanut">
+                <div class="drink-image">
+                    <img src="../images/peeice.png" alt="피넛버터 초코 프라페">
+                    <span class="badge badge-ice">ICE</span>
+                </div>
+                <div class="drink-info">
+                    <h3 class="drink-name-kr">피넛버터 초코 프라페</h3>
+                    <p class="drink-name-en">Peanut Butter Chocolate Frappe</p>
+                    <p class="drink-description">부드럽고 진한 누가초코 프라페에, 짭조름하고 고소
+                        한 피넛버터를 더해 단맛과 풍미가 진하게 어우러...</p>
+                </div>
+            </div>
+
+            <div class="drink-card" data-drink="halmega">
+                <div class="drink-image">
+                    <img src="../images/halice.png" alt="메가커피 스무디">
+                    <span class="badge badge-ice">ICE</span>
+                </div>
+                <div class="drink-info">
+                    <h3 class="drink-name-kr">할메가커피 스무디</h3>
+                    <p class="drink-name-en">Mega Mix Coffee Smoothie</p>
+                    <p class="drink-description">부드럽고 달달한 믹스 커피 맛 그대로를 시원한 스
+                        무디로 담아낸 시그니처 커피 음료
+                    </p>
+                </div>
+            </div>
+
+            <div class="drink-card" data-drink="appleberry">
+                <div class="drink-image">
+                    <img src="../images/appleice.png" alt="애플베리 스무디">
+                    <span class="badge badge-ice">ICE</span>
+                </div>
+                <div class="drink-info">
+                    <h3 class="drink-name-kr">애플베리 스무디</h3>
+                    <p class="drink-name-en">Apple Berry Smoothie</p>
+                    <p class="drink-description">잘익은 사과의 진한 단맛과 딸기의 상큼한 맛이 어
+                        우러져 새콤달콤 기분까지 상큼해지는 아는 맛...</p>
+                </div>
+            </div>
+
+            <div class="drink-card" data-drink="matcha">
+                <div class="drink-image">
+                    <img src="../images/malice.png" alt="초코젤라또 말차라떼">
+                    <span class="badge badge-ice">ICE</span>
+                </div>
+                <div class="drink-info">
+                    <h3 class="drink-name-kr">초코젤라또 말차라떼</h3>
+                    <p class="drink-name-en">Choco-gelato Matcha Tea Latte</p>
+                    <p class="drink-description">진하고 꾸덕한 초코 젤라또를 제주산 고품질 말차,
+                        쌉싸름한 블렌딩 커피와 함께 즐기는 말차 에스프...</p>
+                </div>
+            </div>
+
+            <div class="drink-card" data-drink="cherry">
+                <div class="drink-image">
+                    <img src="../images/cherryice.png" alt="제로페리클라">
+
+                    <span class="badge badge-ice">ICE</span>
+                </div>
+                <div class="drink-info">
+                    <h3 class="drink-name-kr">제로체리클라</h3>
+                    <p class="drink-name-en">Cherry Cola Zero</p>
+                    <p class="drink-description">체리의 새콤함과 콜라의 청량감을 동시에 즐길 수
+                        있는 환상적인 제로 칼로리 에이드. *대체당(알룰...</p>
+                </div>
+            </div>
+
+            <div class="drink-card" data-drink="heutgae">
+                <div class="drink-image">
+                    <img src="../images/huthot.png" alt="첫개리카노">
+                    <span class="badge badge-hot">HOT</span>
+                </div>
+                <div class="drink-info">
+                    <h3 class="drink-name-kr">(HOT)헛개리카노</h3>
+                    <p class="drink-name-en">Oriental Raisin-Tea Americano</p>
+                    <p class="drink-description">국내산 헛개수와 메가MGC커피만의 아메리카노를
+                        더해 고소한 맛이 조화로운 블렌딩 커피</p>
+                </div>
+            </div>
+
+            <div class="drink-card" data-drink="blueberry">
+                <div class="drink-image">
+                    <img src="../images/blueice.png" alt="블루베리요거트스무디">
+                    <span class="badge badge-ice">ICE</span>
+                </div>
+                <div class="drink-info">
+                    <h3 class="drink-name-kr">블루베리요거트스무디</h3>
+                    <p class="drink-name-en">Blueberry Yogurt Smoothie</p>
+                    <p class="drink-description">새콤달콤한 블루베리와 산뜻한 요거트가 만나 조화
+                        로운 스무디
+                    </p>
+                </div>
+            </div>
+
+            <div class="drink-card" data-drink="boost">
+                <div class="drink-image">
+                    <img src="../images/adeice.png" alt="제로 부스트 헤이드">
+
+                    <span class="badge badge-ice">ICE</span>
+                </div>
+                <div class="drink-info">
+                    <h3 class="drink-name-kr">ZERO 부스트 에이드</h3>
+                    <p class="drink-name-en">ZERO SUGAR Energy-Drink Ade</p>
+                    <p class="drink-description">지친 현대인들에게 필요한 한 잔의 에너지! 타우린
+                        1,000mg이 들어가 활력이 충전되는 에너지드링...</p>
+                </div>
+            </div>
+
+            <div class="drink-card" data-drink="tangerine">
+                <div class="drink-image">
+                    <img src="../images/gyulice.png" alt="톡톡 켈리스무디">
+                    <span class="badge badge-ice">ICE</span>
+                </div>
+                <div class="drink-info">
+                    <h3 class="drink-name-kr">귤 톡톡 젤리스무디</h3>
+                    <p class="drink-name-en">Tangerine Jelly Smoothie</p>
+                    <p class="drink-description">톡톡 터지는 상큼한 귤의 과육과 몽글한 젤리식감이
+                        매력적인 스무디</p>
+                </div>
+            </div>
+
+            <div class="drink-card" data-drink="wangmega">
+                <div class="drink-image">
+                    <img src="../images/wangmeice.png" alt="메가카페라테">
+
+                    <span class="badge badge-ice">ICE</span>
+                </div>
+                <div class="drink-info">
+                    <h3 class="drink-name-kr">왕메가카페라떼</h3>
+                    <p class="drink-name-en">BIG MEGA Caffe Latte</p>
+                    <p class="drink-description">진한 에스프레소와 부드러운 우유가 어우러져 고소
+                        한 풍미를 완성한 메가MGC커피만의 왕메가사이...
+                    </p>
+                </div>
+            </div>
+
+            <div class="drink-card" data-drink="decaf">
+                <div class="drink-image">
+                    <img src="../images/decahot.png" alt="디카페인 아메리카노">
+
+                    <span class="badge badge-hot">HOT</span>
+                </div>
+                <div class="drink-info">
+                    <h3 class="drink-name-kr">디카페인 아메리카노</h3>
+                    <p class="drink-name-en">Decaf Americano</p>
+                    <p class="drink-description">향과 풍미 그대로 카페인만을 낮춰 민감한 분들도
+                        안심하고 매일매일 즐길 수 있는 디카페인 커피
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 모달 팝업 -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <h2>블루베리요거트스무디</h2>
+                    <p>Apple Berry Smoothie</p>
+                </div>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-info-item">
+                    <strong>용량:</strong> 591ml
+                </div>
+                <div class="modal-info-item">
+                    <strong>1회 제공량:</strong> 531.8kcal
+                </div>
+                <div class="modal-description">
+                    새콤달콤한 블루베리와 산뜻한 요거트가 만나 조화로운 스무디
+                </div>
+                <div class="modal-allergen">
+                    <strong>알레르기 성분:</strong> 우유
+                </div>
+                <div class="modal-nutrition">
+                    <div class="modal-nutrition-grid">
+                        <div class="nutrition-item">
+                            <span>포화지방 2.5g</span>
+                        </div>
+                        <div class="nutrition-item">
+                            <span>당류 109.3g</span>
+                        </div>
+                        <div class="nutrition-item">
+                            <span>나트륨 133.5mg</span>
+                        </div>
+                        <div class="nutrition-item">
+                            <span>단백질 6.0g</span>
+                        </div>
+                        <div class="nutrition-item">
+                            <span>카페인 0.0mg</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 한 파일에 모두 작성하기 위해 script 태그 사용 -->
+    <script>
+        // 음료 정보 데이터
+        const drinkData = {
+            nurung: {
+                nameKr: '누룽누룽 바삭 프라페',
+                nameEn: 'Nurung-Ji Crisp frappe',
+                volume: '591ml',
+                calories: '519.3kcal',
+                description: '대대왕님표 여주쌀로 만든 누룽지를 넣어달달 꼬소~한 프라페 위로 바삭바삭한누룽지를 한번 더 올린 가을시즌 한정 프라페',
+                allergen: '우유',
+                nutrition: {
+                    saturatedFat: '12.8g',
+                    sodium: '250.5mg',
+                    caffeine: '0.0mg',
+                    sugars: '53.2g',
+                    protein: '10.7g'
+                }
+            },
+            peanut: {
+                nameKr: '피넛버터 초코 프라페',
+                nameEn: 'Peanut Butter Chocolate Frappe',
+                volume: '591ml',
+                calories: '639.4kcal',
+                description: '부드럽고 진한 누가초코 프라페에, 짭조름하고 고소한 피넛버터를 더해 단맛과 풍미가 진하게 어우러진 프라페',
+                allergen: '우유, 땅콩',
+                nutrition: {
+                    saturatedFat: '9.6g',
+                    sodium: '309.5mg',
+                    caffeine: '31.3mg',
+                    sugars: '89.5g',
+                    protein: '15.2g'
+                }
+            },
+            halmega: {
+                nameKr: '할메가커피 스무디',
+                nameEn: 'Mega Mix Coffee Smoothie',
+                volume: '591ml',
+                calories: '532.1kcal',
+                description: '부드럽고 달달한 믹스 커피 맛 그대로를 시원한 스무디로 담아낸 시그니처 커피 음료',
+                allergen: '우유',
+                nutrition: {
+                    saturatedFat: '10.3g',
+                    sodium: '25.0mg',
+                    caffeine: '255.7mg',
+                    sugars: '54.9g',
+                    protein: '2.0g'
+                }
+            },
+            appleberry: {
+                nameKr: '애플베리 스무디',
+                nameEn: 'Apple Berry Smoothie',
+                volume: '591ml',
+                calories: '387.7kcal',
+                description: '잘익은 사과의 진한 단맛과 딸기의 상큼한 맛이 어우러져 새콤달콤 기분까지 상큼해지는 아는 맛이 무섭스무디 ',
+                allergen: '없음',
+                nutrition: {
+                    saturatedFat: '0.1g',
+                    sodium: '86.6mg',
+                    caffeine: '0.0mg',
+                    sugars: '90.1g',
+                    protein: '0.4g'
+                }
+            },
+            matcha: {
+                nameKr: '초코젤라또 말차라떼',
+                nameEn: 'Choco-gelato Matcha Tea Latte',
+                volume: '591ml',
+                calories: '351.1kcal',
+                description: '진하고 꾸덕한 초코 젤라또를 제주산 고품질 말차, 쌉싸름한 블렌딩 커피와 함께 즐기는 말차 에스프레소 라떼',
+                allergen: '우유',
+                nutrition: {
+                    saturatedFat: '5.2g',
+                    sodium: '85.1mg',
+                    caffeine: '243.5mg',
+                    sugars: '43.5g',
+                    protein: '7.7g'
+                }
+            },
+            cherry: {
+                nameKr: '제로체리클라',
+                nameEn: 'Cherry Cola Zero',
+                volume: '710ml',
+                calories: '7.9kcal',
+                description: '체리의 새콤함과 콜라의 청량감을 동시에 즐길 수 있는 환상적인 제로 칼로리 에이드. *대체당(알룰로스) 사용',
+                allergen: '없음',
+                nutrition: {
+                    saturatedFat: '0.0g',
+                    sodium: '78.2mg',
+                    caffeine: '7.6mg',
+                    sugars: '0.2g',
+                    protein: '0.3g'
+                }
+            },
+            heutgae: {
+                nameKr: '(HOT)헛개리카노',
+                nameEn: 'Oriental Raisin-Tea Americano',
+                volume: '591ml',
+                calories: '36.1kcal',
+                description: '국내산 헛개수와 메가MGC커피만의 아메리카노를 더해 고소한 맛이 조화로운 블렌딩 커피',
+                allergen: '없음',
+                nutrition: {
+                    saturatedFat: '0.1g',
+                    sodium: '11.7mg',
+                    caffeine: '181.6mg',
+                    sugars: '0.0g',
+                    protein: '1.3g'
+                }
+            },
+            blueberry: {
+                nameKr: '블루베리요거트스무디',
+                nameEn: 'Blueberry Yogurt Smoothie',
+                volume: '591ml',
+                calories: '531.8kcal',
+                description: '새콤달콤한 블루베리와 산뜻한 요거트가 만나 조화로운 스무디',
+                allergen: '우유',
+                nutrition: {
+                    saturatedFat: '2.5g',
+                    sodium: '133.5mg',
+                    caffeine: '0.0mg',
+                    sugars: '109.3g',
+                    protein: '6.0g'
+                }
+            },
+            boost: {
+                nameKr: '제로 부스트 에이드',
+                nameEn: 'ZERO SUGAR Energy-Drink Ade',
+                volume: '710ml',
+                calories: '11.7kcal',
+                description: '지친 현대인들에게 필요한 한 잔의 에너지! 타우린 1,000mg이 들어가 활력이 충전되는 에너지드링크 에이드',
+                allergen: '없음',
+                nutrition: {
+                    saturatedFat: '0.1g',
+                    sodium: '152.0mg',
+                    caffeine: '0.0mg',
+                    sugars: '0.3g',
+                    protein: '0.7g'
+                }
+            },
+            tangerine: {
+                nameKr: '귤 톡톡 젤리스무디',
+                nameEn: 'Tangerine Jelly Smoothie',
+                volume: '591ml',
+                calories: '364.3kcal',
+                description: '톡톡 터지는 상큼한 귤의 과육과 몽글한 젤리식감이 매력적인 스무디',
+                allergen: '없음',
+                nutrition: {
+                    saturatedFat: '0.0g',
+                    sodium: '81.4mg',
+                    caffeine: '0.0mg',
+                    sugars: '89.2g',
+                    protein: '0.5g'
+                }
+            },
+            wangmega: {
+                nameKr: '왕메가카페라떼',
+                nameEn: 'BIG MEGA Caffe Latte',
+                volume: '591ml',
+                calories: '269.4kcal',
+                description: '진한 에스프레소와 부드러운 우유가 어우러져 고소한 풍미를 완성한 메가MGC커피만의 왕메가사이즈 라떼',
+                allergen: '우유',
+                nutrition: {
+                    saturatedFat: '7.1g',
+                    sodium: '136.2mg',
+                    caffeine: '347.1mg',
+                    sugars: '28.4g',
+                    protein: '15.0g'
+                }
+            },
+            decaf: {
+                nameKr: '디카페인 아메리카노',
+                nameEn: 'Decaf Americano',
+                volume: '591ml',
+                calories: '8.4kcal',
+                description: '향과 풍미 그대로 카페인만을 낮춰 민감한 분들도 안심하고 매일매일 즐길 수 있는 디카페인 커피',
+                allergen: '없음',
+                nutrition: {
+                    saturatedFat: '0.1g',
+                    sodium: '8.4mg',
+                    caffeine: '11.4mg',
+                    sugars: '0.0g',
+                    protein: '0.5g'
+                }
+            }
+        };
+
+        // 페이지가 준비되면 실행 (DOMContentLoaded)
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('MEGA MGC COFFEE 페이지가 로드되었습니다!');
+
+            // 모달 요소들
+            const modal = document.getElementById('productModal');
+            const modalClose = document.getElementById('modalClose');
+            const modalTitle = modal.querySelector('.modal-title h2');
+            const modalTitleEn = modal.querySelector('.modal-title p');
+            const modalBody = modal.querySelector('.modal-body');
+
+            // 모달 내용 업데이트 함수
+            function updateModal(drinkId) {
+                const drink = drinkData[drinkId];
+                if (!drink) return;
+
+                modalTitle.textContent = drink.nameKr;
+                modalTitleEn.textContent = drink.nameEn;
+
+                modalBody.innerHTML = `
+                    <div class="modal-info-item">
+                        <strong>용량:</strong> ${drink.volume}
+                    </div>
+                    <div class="modal-info-item">
+                        <strong>1회 제공량:</strong> ${drink.calories}
+                    </div>
+                    <div class="modal-description">
+                        ${drink.description}
+                    </div>
+                    <div class="modal-allergen">
+                        <strong>알레르기 성분:</strong> ${drink.allergen}
+                    </div>
+                    <div class="modal-nutrition">
+                        <div class="modal-nutrition-grid">
+                            <div class="nutrition-item">
+                                <span>포화지방 ${drink.nutrition.saturatedFat}</span>
+                            </div>
+                            <div class="nutrition-item">
+                                <span>당류 ${drink.nutrition.sugars}</span>
+                            </div>
+                            <div class="nutrition-item">
+                                <span>나트륨 ${drink.nutrition.sodium}</span>
+                            </div>
+                            <div class="nutrition-item">
+                                <span>단백질 ${drink.nutrition.protein}</span>
+                            </div>
+                            <div class="nutrition-item">
+                                <span>카페인 ${drink.nutrition.caffeine}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 모든 음료 카드에 클릭 이벤트 추가
+            const drinkCards = document.querySelectorAll('.drink-card[data-drink]');
+            drinkCards.forEach(function (card) {
+                card.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const drinkId = this.getAttribute('data-drink');
+                    updateModal(drinkId);
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden'; // 배경 스크롤 방지
+                });
+            });
+
+            // 모달 닫기 버튼 클릭
+            if (modalClose) {
+                modalClose.addEventListener('click', function () {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = ''; // 스크롤 복원
+                });
+            }
+
+            // 모달 배경 클릭 시 닫기
+            if (modal) {
+                modal.addEventListener('click', function (e) {
+                    if (e.target === modal) {
+                        modal.classList.remove('active');
+                        document.body.style.overflow = ''; // 스크롤 복원
+                    }
+                });
+            }
+
+            // ESC 키로 모달 닫기
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && modal.classList.contains('active')) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = ''; // 스크롤 복원
+                }
+            });
+
+            // 이미지가 없을 때 "이미지 준비중" 문구 보여 주기
+            const images = document.querySelectorAll('.drink-image img');
+            images.forEach(function (img) {
+                img.addEventListener('error', function () {
+                    this.parentElement.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#999;font-size:14px;">이미지 준비중</div>';
+                });
+            });
+
+            // 네비게이션 링크는 샘플이므로 클릭 시 페이지 이동을 막고 콘솔에만 메시지 출력
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(function (link) {
+                link.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    console.log(this.textContent + ' 메뉴를 클릭했습니다.');
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>ㄴ

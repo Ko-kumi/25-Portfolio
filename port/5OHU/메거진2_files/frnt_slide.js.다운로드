@@ -1,0 +1,639 @@
+function _slideActnStart(){
+	$('.slideImgLst').each(function() {
+	    var slidelist = $(this);
+	    var slide= slidelist.find('.sldImgBx');
+	    var prntsSldlst = slide.closest('.slideImgLst');
+	    var slideBox = prntsSldlst.closest('.slideImgBx');
+	    var prntsBox = slideBox.closest('.slideCntntsBox');
+	    var sldLngth = slide.length;
+	    slidelist.find('.sldImgBx:last').addClass('lst');
+	    var sldWdth= slideBox.width();
+	    var sldlstWdth= prntsSldlst.width();
+	    if(!prntsBox.hasClass('_lstinfrst')){//마지막장 첫장 무한롤링으로 보여지는경우가 아닐떄
+    		    prntsSldlst.find('.imgbfr').remove();
+    		   prntsSldlst.find('.imgaftr').remove();
+	   }else{
+		var fstUrl = prntsSldlst.find('.sldImgBx.frst').find('.cUItmp-img').attr('src');
+   		var lstUrl = prntsSldlst.find('.sldImgBx.lst').find('.cUItmp-img').attr('src');
+   		prntsSldlst.find('.imgbfr').find('img').attr('src', lstUrl);
+   		prntsSldlst.find('.imgaftr').find('img').attr('src', fstUrl);
+	   }
+      	if(prntsBox.hasClass('_inSbimgLst')){
+			prntsBox.find('.inSbimg').remove();
+	         var thmTg =
+				`<li class="inSbimg">
+					<span class="imgInfCptn"></span>
+					<span class="img _whSz">
+						<img src="" class="imgFile">
+					</span>
+				</li>`
+		     var thmLnTg = '<li class="inSbimg"></li><li class="inSballimg"></li>';
+    		     var thmLst = prntsBox.find('.sld_inSbimgLst');
+    		     var thm = thmLst.find('.inSbimg');
+			if(prntsBox.hasClass('_lnnonintext')){
+				thmLst.append(thmLnTg);
+     			var thnk = slide.index()+1;
+
+	    		     thmLst.find('.inSbimg').text(thnk);
+	    		     thmLst.find('.inSballimg').text(sldLngth);
+			}else{
+    		        for (var i = 1; i <= sldLngth; i++) {
+    			       thmLst.append(thmTg);
+    		        }
+   			   var thnk = slide.index();
+       		   thmLst.find('.inSbimg:eq(' + thnk + ')').addClass('on');
+			}
+    		     if(prntsBox.hasClass('_inSbimgnonLn')){
+				thmLst.find('.imgInfCptn').remove();
+				thmLst.find('.img').remove();
+				thmLst.find('.imgFile').remove();
+			}else{
+				slide.each(function() {
+	    			    var sldIdx = $(this).index()-1;
+	    			    var thmIdx = sldIdx;
+	    			    var imgInfCptn = slidelist.find('.sldImgBx:eq('+sldIdx+')').find('.imgFile').attr('data-cptn');
+	    			    var sldsrc = slidelist.find('.sldImgBx:eq('+sldIdx+')').find('.imgFile').attr('src');
+	    			    thmLst.find('.inSbimg:eq('+thmIdx+')').find('.imgFile').attr('src',sldsrc);
+	    			    thmLst.find('.inSbimg:eq('+thmIdx+')').find('.imgInfCptn').text(imgInfCptn);
+	    		    });
+			}
+    		    var thmOn = thmLst.find('.inSbimg.on');
+    		    var thmInf = thmOn.find('.imgInfCptn').text();
+    		    if(prntsBox.find('.imgInfCptnVwTxt').length == 1){
+    		    	   prntsBox.find('.imgInfCptnVwTxt').text(thmInf);
+					   if(thmInf.length < 1){
+							prntsBox.find('.imgInfCptnVwTxt').addClass('off');
+					   }else{
+							prntsBox.find('.imgInfCptnVwTxt').removeClass('off');
+					   }
+    		    }
+    		    if(thm.length > 7){
+    			   var wlng = thm.length;
+    			   var w = 100/wlng - 8;
+    			   thmLst.addClass('_ovrLng');
+    			   thm.css('width','calc(100%/'+wlng+' - 8px)');
+    		     }
+		}else if(prntsBox.hasClass('_noCptnData')){
+			var inftxt ='<span>figcaption 정보 혹은 이미지박스 내 텍스트 정보 확인</span>'
+			prntsBox.find('.sldInfBx').append(inftxt);
+		}
+    	if(sldLngth <= 1){
+    		   prntsSldlst.addClass('_1');
+    		   prntsBox.addClass('_nonSld');
+		   if(slideBox.hasClass('_wth3img') && !prntsBox.parent('_tabDataBox')){
+			   slide.css('width','100%');
+		   }else if(slideBox.hasClass('_wth4img') && !prntsBox.parent('_tabDataBox')){
+			   slide.css('width','100%');
+		   }
+	     }else if(sldLngth > 1 && (sldLngth < 5 || sldLngth > 5)){
+    		if(slideBox.hasClass('_fullSz')){
+			   if($(window).outerWidth() <= 820){
+				    var mblWdth = slideBox.width();
+				    var mblSldWdth=  mblWdth*sldLngth
+                        slide.css('width',mblWdth+'px');
+  				    prntsSldlst.css('width',mblSldWdth+'px');
+			   }else{
+				 prntsSldlst.css('width','calc(100%*'+sldLngth+')');
+				 slide.css('width','calc(100%/'+sldLngth+')');
+			   }
+		    }else{
+			    var bxWth = slideBox.outerWidth();
+        		   if(slideBox.hasClass('_wth3img')){
+				   if($(window).outerWidth() <=820){
+					    var mblWdth = slide.width();
+					   var mblSldWdth=  mblWdth*sldLngth
+					  // slide.css('width',mblWdth+'px');
+					  if(prntsSldlst.hasClass('_noFullSld')){
+						  if(prntsSldlst.hasClass('_sldM_w210')){
+							  prntsSldlst.css('width','calc(210px * '+sldLngth+')');
+						  }else if(prntsSldlst.hasClass('_sldM_w145')){
+							  prntsSldlst.css('width','calc(145px * '+sldLngth+')');
+						  }
+
+					  }else{
+						  prntsSldlst.css('width','calc(100%*'+sldLngth+')');
+					  }
+				   }else{
+					  if(slideBox.parents('.mainArtcl').hasClass('_prdct')){
+    					        var bxw = 100/3;
+        					   var lng = bxw*(sldLngth-3)+(100/3)/2;
+						   if(sldLngth < 3){
+	    						   slide.css('width','calc(100%/'+sldLngth+')');
+	    						   prntsSldlst.addClass('_1');
+	    						    prntsBox.addClass('_nonSld');
+	    						    prntsSldlst.css('width','100%');
+	    					   }else{
+							  // alert('test');
+							   prntsSldlst.css('width','calc(100% + '+lng+'%)');
+ 							   // prntsSldlst.css('width','calc(100%*'+lng+')');
+	 	    					    //slide.css('width','calc(100%/'+sldLngth+')');
+	      				  }
+
+             			   }else{
+						   var bxw = 100/3;
+	              			   var lng = bxw*(sldLngth-3);
+	    					   if(sldLngth < 3){
+	    						   slide.css('width','calc(100%/'+sldLngth+')');
+	    						   prntsSldlst.addClass('_1');
+	    						    prntsBox.addClass('_nonSld');
+	    						    prntsSldlst.css('width','100%');
+	    					   }else{
+	      					    prntsSldlst.css('width','calc(100% + '+lng+'%)');
+	 	    					   // slide.css('width','calc(100%/'+sldLngth+')');
+	      					 }
+             			   }
+				  }
+
+    		        }else if(slideBox.hasClass('_wth4img')){
+				   if($(window).outerWidth() <=820){
+					   if(prntsSldlst.hasClass('_noFullSld')){
+						 if(prntsSldlst.hasClass('_sldM_w120')){
+							 prntsSldlst.css('width','calc(120px * '+sldLngth+')');
+						 }
+					  }else{
+						  /* 자료실 제외 */
+  						if(!slide.closest('.slideImgLst').hasClass('_noDvndWdth')){
+  						 	prntsSldlst.css('width','calc(100%*'+sldLngth+')');
+  						 }
+					  }
+    			       }else{
+					  if(slideBox.parents('.mainArtcl').hasClass('_dataCntr')){
+						  var bxw = 100/4;
+            				  var lng = bxw*(sldLngth-4)+(100/4)/3;
+        					   if(sldLngth < 4){
+        	     			        slide.css('width','calc(100%/'+sldLngth+')');
+        						   prntsSldlst.addClass('_1');
+        						    prntsBox.addClass('_nonSld');
+        						    prntsSldlst.css('width','100%');
+        					   }else{
+          					    prntsSldlst.css('width','calc(100% + '+lng+'%)');
+          				   }
+             			   }else{
+						   var bxw = 100/4;
+	        					 var lng = bxw*(sldLngth-4);
+	      					 if(sldLngth < 4){
+	      						/* 자료실 제외 */
+								if(!slide.closest('.slideImgLst').hasClass('_noDvndWdth')){
+		      						 slide.css('width','calc(100%/'+sldLngth+')');
+		      						  prntsSldlst.css('width','100%');
+								}
+	      						 prntsSldlst.addClass('_1');
+	      						  prntsBox.addClass('_nonSld');
+	      					 }else{
+	      					    prntsSldlst.css('width','calc(100% + '+lng+'%)');
+	      					 }
+	               	   }
+    			       }
+		       }else if(!slideBox.hasClass('_wth4img') && !slideBox.hasClass('_wth3img')){
+				  if($(window).outerWidth() <=820){
+   				          var mblWdth = slide.width();
+   				         var mblSldWdth=  mblWdth*sldLngth
+       				    prntsSldlst.css('width','calc(100%*'+sldLngth+')');
+      				   // slide.css('width','calc(100%/'+sldLngth+')');
+   			      }else{
+				      //prntsSldlst.css('width',mblSldWdth+'px');
+ 					prntsSldlst.css('width','calc(100%*'+sldLngth+')');
+   			          slide.css('width','calc(60%/'+sldLngth+')');
+   			      }
+
+		      }
+	        }
+	   }
+	});
+	//chckWHsize(); //일룸 슬라이드는 너비에 이미지 맞추는 것으로 협의
+	///여기까지 슬라이드 처음 화면 로드시 갯수등에 따라 조정되는 구성
+}
+
+function _slideActn(){
+	_slideActnStart();
+	$(document).on('click', '.sldImgBx', function(){//이미지 클릭하여 슬라이드롤링(무한)
+		var bx = $(this).parents('.slideCntntsBox');
+		var thmLst = bx.find('.sld_inSbimgLst');
+		var sldlst = $(this).parent('.slideImgLst');
+		var wBx = sldlst.parent('.slideImgBx');
+		var sldOn = sldlst.find('.sldImgBx.on');
+		var sldFst = sldlst.find('.sldImgBx.frst');
+		var sldLst = sldlst.find('.sldImgBx.lst');
+		var sldbfr = sldlst.find('.imgbfr');
+		var sldaftr = sldlst.find('.imgaftr');
+		var rght = sldlst.css('margin-left').replace('px','');
+		var sldW = $(this).width();
+		var lng = sldlst.find('.sldImgBx').length-1;
+		var mvRslt = rght - sldW;
+		var maxa = sldlst.outerWidth();
+		var max = Math.abs(rght)+sldW;
+		var maxb = Math.abs(sldW*lng);
+		if(bx.hasClass('_inTchActn')){
+			if(bx.hasClass('_useBtn')){
+				//버튼으로 이동하기때문에 이미지자체클릭액션 없음
+			}else{
+				var maxb = Math.abs(sldW*lng)-sldW;
+				//Math.abs(rght) >= maxb
+				if(sldOn.hasClass('lst') && Math.abs(rght) >= maxb){
+					sldlst.css('transition', '0s');
+					sldlst.css('margin-left','0px');
+					sldFst.addClass('on')
+					sldLst.removeClass('on');
+				}else{
+				    sldlst.removeAttr('transition');
+				    sldlst.css('margin-left',mvRslt+'px');
+				    sldOn.next('.sldImgBx').addClass('on').prev('.sldImgBx.on').removeClass('on');
+				}
+				sldlst.find('.sldImgBx').each(function() {
+					var sldIdx = $(this).index();
+					var thmIdx = sldIdx;
+					thmLst.find('.inSbimg').removeClass('on');
+					thmLst.find('.inSbimg:eq('+thmIdx+')').addClass('on');
+				});
+			}
+			if(sldOn.hasClass('frst')){
+				sldbfr.addClass('off');
+			}else{
+				sldbfr.removeClass('off');
+			}
+		}
+
+	});
+	$(document).on('click', '.ovrsldBtn', function(){
+		//슬라이드 버튼이 부모자를 벗어나서, 보일수가 없는 구조일경우 트리거로 액션을 대신하여 구조 변경없이, 이벤트 변경없이 처리함
+		var ovrsldBtn = $(this).parent('.slideCntntsBox');
+		var prv = ovrsldBtn.find(".sldBtn._prv");
+		var nxt = ovrsldBtn.find(".sldBtn._nxt");
+		if($(window).outerWidth() > 280){ /*820 -> 280 수정 일룸:모바일에서도 슬라이드 버튼으로 이동 되어야함*/
+			if($(this).hasClass('_prv')){
+				prv.trigger("click");
+			}else if($(this).hasClass('_nxt')){
+				nxt.trigger("click");
+			}
+		}
+	});
+	$(document).on('click', '.sldBtn', function(){//슬라이드 버튼으로 슬라이드롤링
+		var sldImgBx = $(this).closest('.slideImgBx');
+		var bx = sldImgBx.closest('.slideCntntsBox');
+		var mainbx = bx.closest('.mainArtcl');
+		var ovrBtnp = bx.find('.ovrsldBtn._prv');
+		var ovrBtnn = bx.find('.ovrsldBtn._nxt');
+		var sldlst = sldImgBx.find('.slideImgLst');
+		var sldW = sldlst.find('.sldImgBx').outerWidth();
+		var rght = sldlst.css('margin-left').replace('px','');
+		var mvRslt = rght - sldW;
+		var mvRsltb = Math.abs(rght) - sldW;
+		var sld = sldlst.find('.sldImgBx');
+		var sldOn = sldlst.find('.sldImgBx.on');
+		var sldL = sldlst.find('.sldImgBx.lst');
+		var sldF = sldlst.find('.sldImgBx.frst');
+		var sldLon = sldlst.find('.sldImgBx.lst.on');
+		var sldFon = sldlst.find('.sldImgBx.frst.on');
+		var thmLst = bx.find('.sld_inSbimgLst');
+		//버튼및 이미지 클릭등 슬라이드 기본 액션(터치액션아님) 기준은 브라우저 820 이상부터 됩니다. 820부터는 터치슬라이드 작동(함수설치필요))
+		if($(window).outerWidth() > 280){ /*820 -> 280 수정 일룸:모바일에서도 슬라이드 버튼으로 이동 되어야함*/
+			if($(this).hasClass('_prv')){
+				if(bx.hasClass('_sldRllng')){
+					if(sldOn.hasClass('frst')){//무한 롤링일때
+						var lstw = sldlst.outerWidth()-sldW;
+						var lstw2 = sldlst.outerWidth();
+						var win = bx.width()-sldW;
+ 						var bxW = bx.width();
+ 						var ovrw = Math.abs(mvRslt);
+ 						var ovrw2 = bx.width()-sldlst.width();
+ 						var ovrw3 = bx.width();
+ 						var ovrmv = ovrw+sldW;
+ 					     var ovrmv2 = ovrw+(sldW*sld.length);
+ 						var noFmvRslt = ovrw3-(sldW/22)+10;
+						if(sldImgBx.hasClass('_wth3img') || sldImgBx.hasClass('_wth4img') || sldImgBx.hasClass('_wth5img') || sldImgBx.hasClass('_wth6img')){
+ 						//alert(bxW);
+ 						 // alert(ovrmv);
+ 						// alert(noFmvRslt-20);
+ 						   if(mainbx.hasClass('_prdct')){
+ 							   if( win <= ovrmv){
+ 								   sldlst.css('margin-left',noFmvRslt+'px');
+ 								  sldlst.find('.sldImgBx').removeClass('on');
+ 								  sldL.addClass('on');
+							  }else{
+								sldlst.css('margin-left','-'+mvRsltb+'px');
+							    sldlst.find('.sldImgBx').removeClass('on');
+							    sldL.addClass('on');
+							  }
+ 						   }else if(mainbx.hasClass('_dataCntr')){
+ 							   if( bxW <= ovrmv2){
+ 								   sldlst.css('margin-left',ovrw2+'px');
+ 								  sldlst.find('.sldImgBx').removeClass('on');
+ 								  sldL.addClass('on');
+ 							   }else{
+ 								 sldlst.css('margin-left','-'+mvRsltb+'px');
+								sldlst.find('.sldImgBx').removeClass('on');
+								sldL.addClass('on');
+ 							   }
+ 						   }else{
+ 							   sldlst.css('margin-left',ovrw2+'px');
+							  sldlst.find('.sldImgBx').removeClass('on');
+							  sldL.addClass('on');
+ 						   }
+
+					    }else{
+						    sldlst.find('.sldImgBx').removeClass('on');
+						    sldL.addClass('on');
+    						    sldlst.css('margin-left','-'+lstw+'px');
+					    }
+
+				    }else if(sldF.next('.sldImgBx').hasClass('on')){
+					    sldlst.css('margin-left','0px');
+					    sld.removeClass('on');
+					    sldF.addClass('on');
+				    }else{
+					    var win = bx.width()-sldW;
+					    var bxW = bx.width();
+					    var ovrw = Math.abs(mvRslt);
+					    var ovrw2 = bx.width()-sldlst.width();
+						var ovrw3 = bx.width();
+					    var ovrwLft = Math.abs(rght)+sldW;
+
+
+					    var f_ovrw = Math.abs(ovrw)-sldW;
+					    var f_ovrw2 = Math.abs(ovrw2);
+					    var f_ovrlft = Math.abs(rght)+(sldW/3);
+					    if(sldImgBx.hasClass('_wth3img') || sldImgBx.hasClass('_wth4img') || sldImgBx.hasClass('_wth5img') || sldImgBx.hasClass('_wth6img')){
+						 if(mainbx.hasClass('_prdct')){
+							 if( f_ovrw <= f_ovrw2){
+								 sldlst.css('margin-left','0px');
+							     sldlst.find('.sldImgBx').removeClass('on');
+							     sldF.addClass('on');
+							 }else{
+								 sldOn.prev('.sldImgBx').addClass('on').next('.sldImgBx.on').removeClass('on');
+								 sldlst.css('margin-left','-'+mvRsltb+'px');
+							 }
+						  }else if(mainbx.hasClass('_dataCntr')){
+							  //alert(f_ovrw);
+								//  alert(f_ovrlft);
+							  if( f_ovrw2 <= f_ovrlft){
+								  sldlst.css('margin-left','0px');
+								 sldlst.find('.sldImgBx').removeClass('on');
+								 sldF.addClass('on');
+							  }else{
+								  sldOn.prev('.sldImgBx').addClass('on').next('.sldImgBx.on').removeClass('on');
+  	         						  sldlst.css('margin-left','-'+mvRsltb+'px');
+							  }
+						  }else{
+							  if( ovrw <= ovrwLft){
+								  sldlst.css('margin-left','0px');
+								 sldlst.find('.sldImgBx').removeClass('on');
+								 sldF.addClass('on');
+							  }else{
+								  sldlst.css('margin-left','-'+lstw+'px');
+							  }
+						  }
+					   }else{
+						   sldOn.prev('.sldImgBx').addClass('on').next('.sldImgBx').removeClass('on');
+   						  sldlst.css('margin-left','-'+mvRsltb+'px');
+					   }
+				    }
+				}else{
+	 				sldOn.prev('.sldImgBx').addClass('on').next('.sldImgBx').removeClass('on');
+	                    sldlst.css('margin-left','-'+mvRsltb+'px');
+					if(sldOn.prev().hasClass('frst')){
+						sldlst.removeAttr('transition');
+		 				sldImgBx.find('._nxt').removeClass('dsble');
+		                    ovrBtnn.removeClass('dsble');
+		     		     sldlst.css('margin-left','0px');
+		     			$(this).addClass('dsble');
+		                    ovrBtnp.addClass('dsble');
+					}
+				}
+			}else if($(this).hasClass('_nxt')){
+			     sldlst.removeAttr('transition');
+				if(bx.hasClass('_sldRllng')){//무한 롤링일때
+					if(sldOn.hasClass('lst')){
+						sldlst.css('margin-left','0px');
+						sld.removeClass('on');
+						sldF.addClass('on');
+					}else{
+						if(sldImgBx.hasClass('_wth3img') || sldImgBx.hasClass('_wth4img') || sldImgBx.hasClass('_wth5img') || sldImgBx.hasClass('_wth6img')){
+							var win = bx.width()-sldW;
+							var bxW = bx.width();
+ 				    		     var ovrw = Math.abs(mvRslt);
+						    var ovrw2 = bx.width()-sldlst.width();
+							var ovrw3 = bx.width();
+						    var ovrmv = ovrw+sldW;
+     					     var ovrmv2 = ovrw+(sldW*sld.length);
+     						var noFmvRslt = ovrw2-(sldW/22)+10;
+	 					    var f_ovrlft = Math.abs(rght);
+						    if(mainbx.hasClass('_prdct')){
+							    if( bxW <= ovrmv){
+								    sldlst.css('margin-left',noFmvRslt+'px');
+								   sld.removeClass('on');
+								   sldL.addClass('on');
+    						         }else{
+    							       sldlst.css('margin-left',mvRslt+'px');
+	       						  sldOn.next('.sldImgBx').addClass('on').prev('.sldImgBx.on').removeClass('on');
+    						         }
+						    }else if(mainbx.hasClass('_dataCntr')){
+							    if( bxW <= ovrmv2){
+								    sldlst.css('margin-left',ovrw2+'px');
+								   sld.removeClass('on');
+								   sldL.addClass('on');
+    						         }else{
+    							       sldlst.css('margin-left',mvRslt+'px');
+	       						   sldOn.next('.sldImgBx').addClass('on').prev('.sldImgBx.on').removeClass('on');
+    						         }
+						    }else{
+							    if( win <= ovrmv){
+								    sldlst.css('margin-left','0px');
+								   sldlst.find('.sldImgBx').removeClass('on');
+								   sldF.addClass('on');
+							   }else{
+
+								   if(f_ovrlft>= ovrw2){
+									 sldlst.css('margin-left',ovrw2+'px');
+									 sldlst.find('.sldImgBx').removeClass('on');
+    								      sldL.addClass('on');
+								   }else{
+									   sldlst.css('margin-left',mvRslt+'px');
+	 	       						   sldOn.prev('.sldImgBx').addClass('on').next('.sldImgBx.on').removeClass('on');
+								   }
+
+    						         }
+						    }
+
+						}else{
+						   sldlst.css('margin-left',mvRslt+'px');
+   						   sldOn.next('.sldImgBx').addClass('on').prev('.sldImgBx.on').removeClass('on');
+					    }
+  					     //sldlst.css('margin-left',mvRslt+'px');
+					}
+
+				}else{
+					if(sldOn.next().hasClass('lst')){
+						sldImgBx.find('._prv').removeClass('dsble');
+	 				    ovrBtnp.removeClass('dsble');
+					    $(this).addClass('dsble');
+					    ovrBtnn.addClass('dsble');
+					}
+					sldlst.css('margin-left',mvRslt+'px');
+					sldOn.next('.sldImgBx').addClass('on').prev('.sldImgBx.on').removeClass('on');
+
+				}
+			}
+			var thmLst = bx.find('.sld_inSbimgLst');
+			if(bx.hasClass('_lnnonintext')){
+				var thnk = sldlst.find('.sldImgBx.on').index()+1;
+				 thmLst.find('.inSbimg').text(thnk);
+				thmLst.find('.inSballimg').text(sld.length);
+			}else{
+				sldlst.find('.sldImgBx.on').each(function() {
+					var sldIdx = $(this).index();
+					thmLst.find('.inSbimg').removeClass('on');
+					thmLst.find('.inSbimg:eq('+sldIdx+')').addClass('on');
+				});
+			}
+		}else{
+			if(bx.hasClass('sildeAtoPly')){
+				thmLst.find('.inSbimg').removeClass('on');
+				 if(sldOn.hasClass('lst')){
+					 sldlst.css('margin-left','0px');
+					 sld.removeClass('on');
+					 sldF.addClass('on');
+					thmLst.find('.inSbimg:eq(0)').addClass('on');
+				 }else{
+					 sldlst.css('margin-left',mvRslt+'px');
+					 sldOn.next('.sldImgBx').addClass('on').prev('.sldImgBx.on').removeClass('on');
+							  var sldIdx = sldOn.index()+1;
+							  thmLst.find('.inSbimg:eq('+sldIdx+')').addClass('on');
+				 }
+			}
+
+		}
+		if(bx.find('.imgInfCptnVwTxt').length == 1){
+		    var thmInf = thmLst.find('.inSbimg.on').find('.imgInfCptn').text();
+		    bx.find('.imgInfCptnVwTxt').text(thmInf);
+		   if(thmInf.length < 1){
+				bx.find('.imgInfCptnVwTxt').addClass('off');
+		   }else{
+				bx.find('.imgInfCptnVwTxt').removeClass('off');
+		   }
+		}
+	});
+	$(document).on('click', '.inSbimg', function(){
+	     var thmLst = $(this).parent('.sld_inSbimgLst');
+		var thm= thmLst.find('.inSbimg');
+		var thmon= thmLst.find('.inSbimg.on');
+          var bx = thmLst.parents('.slideCntntsBox');
+		if(bx.hasClass('_inSbimgnonLn')){
+
+		}else{
+			thm.removeClass('on');
+			$(this).addClass('on');
+			var sldlst = bx.find('.slideImgLst');
+			var sldW = sldlst.find('.sldImgBx').outerWidth();
+			var rght = sldlst.css('margin-left').replace('px','');
+			//var mvRslt = rght - sldW;
+			//var mvRsltb = Math.abs(rght) - sldW;
+			var sld = sldlst.find('.sldImgBx');
+			var sldOn = sldlst.find('.sldImgBx.on');
+			var thmIdx = $(this).index();
+			var sldIdx = thmIdx;
+			sld.removeClass('on');
+			sldlst.find('.sldImgBx:eq('+sldIdx+')').addClass('on');
+			var lng = $(this).prevAll('.inSbimg').length;
+			if($(this).prevAll('.inSbimg').length > 0){
+			     var mv = sldW*lng;
+				sldlst.css('margin-left','-'+mv+'px');
+			}else{
+				sldlst.css('margin-left','0px');
+			}
+			if(bx.find('.imgInfCptnVwTxt').length == 1){
+			   var thmInf = thmLst.find('.inSbimg.on').find('.imgInfCptn').text();
+		        bx.find('.imgInfCptnVwTxt').text(thmInf);
+				if(thmInf.length < 1){
+					bx.find('.imgInfCptnVwTxt').addClass('off');
+			   }else{
+					bx.find('.imgInfCptnVwTxt').removeClass('off');
+			   }
+			}
+		}
+
+	});
+}
+
+function mobileTchSlideAtn() { //좌우 기본-각 페이지에 부분 변경 필요할경우 따로 함수 만들어서 각 페이지에 따로 적용해주세요
+	$('.slideCntntsBox').each(function(index, el) {
+		if(!$(this).hasClass('_noSldTchActn')){
+		   var bx = $(this);
+		   var slideImgBx = $(this).find('.slideImgBx');
+			slideImgBx.swipe({
+			  swipe:function(event, direction, distance, duration, fingerCount, fingerData) {
+	    		   var thmLst = slideImgBx.find('.sld_inSbimgLst');
+	    		   var sldlst = slideImgBx.find('.slideImgLst');
+	    		   var sldW = sldlst.find('.sldImgBx').outerWidth();
+	    		   var rght = sldlst.css('margin-left').replace('px','');
+	    		   var mvRslt = rght - sldW;
+	    		   var mvRsltb = Math.abs(rght) - sldW;
+	    		   var sld = sldlst.find('.sldImgBx');
+	    		   var sldOn = sldlst.find('.sldImgBx.on');
+	    		   var sldL = sldlst.find('.sldImgBx.lst');
+	    		   var sldF = sldlst.find('.sldImgBx.frst');
+	    		   var sldLon = sldlst.find('.sldImgBx.lst.on');
+	    		   var sldFon = sldlst.find('.sldImgBx.frst.on');
+	    		   var thmLst = bx.find('.sld_inSbimgLst');
+	    		   var thmOn = thmLst.find('.inSbimg.on');
+	    		   var lng = sldlst.find('.sldImgBx').length-1;
+				 if( direction == "left" ){
+					 thmLst.find('.inSbimg').removeClass('on');
+					  if(sldOn.hasClass('lst')){
+						  sldlst.css('margin-left','0px');
+						  sld.removeClass('on');
+						  sldF.addClass('on');
+						 thmLst.find('.inSbimg:eq(0)').addClass('on');
+					  }else{
+						  sldlst.css('margin-left',mvRslt+'px');
+						  sldOn.next('.sldImgBx').addClass('on').prev('.sldImgBx.on').removeClass('on');
+								   var sldIdx = sldOn.index()+1;
+								   thmLst.find('.inSbimg:eq('+sldIdx+')').addClass('on');
+					  }
+					  if(bx.find('.imgInfCptnVwTxt').length == 1){
+						    var thmInf = thmLst.find('.inSbimg.on').find('.imgInfCptn').text();
+						    bx.find('.imgInfCptnVwTxt').text(thmInf);
+							if(thmInf.length < 1){
+								bx.find('.imgInfCptnVwTxt').addClass('off');
+						    }else{
+								bx.find('.imgInfCptnVwTxt').removeClass('off');
+						    }
+					  }
+					//왼쪽
+				 }else if( direction == "right" ){
+					 thmLst.find('.inSbimg').removeClass('on');
+					 if(sldOn.hasClass('frst')){
+						 var lstw = sldlst.width()-sldW;
+						 sldlst.css('margin-left','-'+lstw+'px');
+						 sld.removeClass('on');
+						 sldL.addClass('on');
+						thmLst.find('.inSbimg:last').addClass('on');
+					 }else{
+						 sldOn.prev('.sldImgBx').addClass('on').next('.sldImgBx.on').removeClass('on');
+						 sldlst.css('margin-left','-'+mvRsltb+'px');
+						 if(sldOn.prev().hasClass('frst')){
+							 sldlst.removeAttr('transition');
+							 sldlst.css('margin-left','0px');
+						 }
+						 var sldIdx = sldOn.index()-1;
+						 thmLst.find('.inSbimg:eq('+sldIdx+')').addClass('on');
+					 }
+
+					 if(bx.find('.imgInfCptnVwTxt').length == 1){
+					    var thmInf = thmLst.find('.inSbimg.on').find('.imgInfCptn').text();
+					    bx.find('.imgInfCptnVwTxt').text(thmInf);
+						if(thmInf.length < 1){
+							bx.find('.imgInfCptnVwTxt').addClass('off');
+					    }else{
+							bx.find('.imgInfCptnVwTxt').removeClass('off');
+					    }
+					 }
+					//오른쪽
+			  }
+		   },
+		   threshold:20
+		   });
+		}
+
+	});
+}
+

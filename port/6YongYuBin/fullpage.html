@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/fullpage.css">
+    <style>
+        #sec01{background:linear-gradient(to top, gold 0%, orange 100%);}
+        #sec02{background:linear-gradient(to top, pink 0%, hotpink 100%);}
+        #sec03{background:linear-gradient(to top, skyblue 0%, blue 100%);}
+        #sec04{background:linear-gradient(to top, yellowgreen 0%, green 100%);}
+        #sec05{background:linear-gradient(to top,#fff 0%, red 100%);}
+    </style>
+</head>
+<body>
+
+<div id="fullpage">
+    <div id="sec01" class="section" data-tooltip="첫번째">section01</div>    
+    <div id="sec02" class="section"data-tooltip="두번째">section02</div>    
+    <div id="sec03" class="section"data-tooltip="세번째">section03</div>    
+    <div id="sec04" class="section"data-tooltip="네번째">section04</div>    
+    <div id="sec05" class="section"data-tooltip="다섯번째">section05</div>    
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/3.1.1/fullpage.min.js" integrity="sha512-7r/OesWXSCkeaAN9IA8BCzedivXu9M0eLGt+g+jzrvNHakOlxxqc9fknv4uRRvzfCQLmUh0LX2JpT2NcbyrOUA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+ new fullpage('#fullpage', {
+    menu: '#menu',
+    anchors: ['introduction', 'content', 'footer'],
+    navigation:true,
+    showActiveTooltip:true,
+});
+    </script>
+</body>
+</html>

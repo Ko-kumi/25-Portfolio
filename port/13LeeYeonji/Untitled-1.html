@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="이연지 개인 포트폴리오">
+    <meta property="og:description" content="ui, ux, web, homepage 개인용 포트폴리오입니다.">
+    <meta property="og:image" content="images/icon.jpg">
+    <meta property="og:url" content="https://popo064321.naru.pub/">
+    <title>이연지 | 웹디자인 포트폴리오</title>
+
+    <style>
+        /* --- 폰트 임포트 (기존 코드 유지) --- */
+        @import url('https://fonts.googleapis.com/css2?family=Sunflower:wght@300;500;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Gloock&display=swap');
+        
+        @font-face {
+            font-family: 'NixgonFont';
+            src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/NIXGONL-Vb.woff') format('woff');
+            font-weight: 300;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'NixgonFont';
+            src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/NIXGONM-Vb.woff') format('woff');
+            font-weight: 500;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'NixgonFont';
+            src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/NIXGONB-Vb.woff') format('woff');
+            font-weight: 700;
+            font-display: swap;
+        }
+        
+        /* --- 기본 스타일 (기존 코드 유지) --- */
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body{
+            background: #f4f7fa; 
+            color: #323232;
+            font-family: 'NixgonFont', sans-serif;
+            font-weight: 500;
+        }
+        a{
+            text-decoration: none;
+            color: #323232;
+        }
+
+        /* --- 공통 카드 UI --- */
+        .section-card {
+            width: 100%;
+            max-width: 1600px; 
+            margin: 120px auto; 
+            padding: 60px 40px;
+            background: #ffffff; 
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+        .section-card h2 {
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #DBF0FF; 
+            padding-bottom: 10px;
+            display: inline-block;
+            /* **[오류 수정]** 의미없는 'pp' 삭제 */
+        }
+        .section-card p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            margin-top: 0;
+        }
+        .tools {
+            display: flex;
+            align-items: center;
+            gap: 8px;            
+            margin-top: -10px;   
+            /* **[오류 수정]** 주석 오류 '/' 삭제 */
+            margin-bottom: 20px;
+        }
+        .tool-icon{
+            width: auto;
+            height: 30px;
+            margin: 0;
+            transition: transform 0.2s ease; 
+        }
+        .tool-icon:hover {
+            transform: scale(1.1);
+        }
+        .line-tool-icon{
+            width: auto;
+            height: 50px;
+            margin: 0;
+            
+        }
+
+        /* --- 이미지 플레이스홀더 (임시) --- */
+        .placeholder-img {
+            width: 100%;
+            background: #fff url('https://via.placeholder.com/600x400?text=IMAGE') center center / cover;
+            /* border: 2px solid red; */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #888;
+            font-weight: 700;
+            border-radius: 10px;
+        }
+
+        .logo{
+            height: 100px;
+            float: left;
+            margin-right: 30px;
+            transition: transform 0.2s ease;
+        }
+
+        .bakering-logo {
+            width: 120px;
+            object-fit: contain;
+        }
+
+        /* === 1. 표지 (Title Box) === */
+        .title-box{
+            width: 90%;
+            height: 90vh;
+            background: #DBF0FF;
+            border-radius: 0 0 50px 50px ;
+            margin: auto;
+            box-shadow: 0 0  20px #33333343;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .title-box .title-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .title-box h1{
+            font-family: "Sunflower", sans-serif;
+            font-weight: 700;
+            font-size: 6rem;
+        }
+        .title-box .sub-txt {
+            font-weight: 700;
+            font-size: 2rem;
+            margin-top: 10px;
+            letter-spacing: 5px;
+        }
+
+        /* === 2. 자기소개 (About Me) === */
+        .me .me-content {
+            display: flex;
+            flex-wrap: wrap; 
+            gap: 40px;
+            align-items: center;
+        }
+        .me .profile-img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background-image: url('images/me.jpg');
+            background-size: 15em;
+            background-repeat: no-repeat;
+            transition: all 0.3s ease; 
+        }
+        .me .about-text {
+            flex: 1;
+            min-width: 400px;
+            transition: all 0.3s ease; 
+        }
+
+        .me .about-text .skills-wrapper {
+            display: flex;
+            justify-content: space-between; 
+            align-items: flex-end;        
+        }
+
+        .me .about-text .skills {
+            margin-bottom: 0;
+        }
+
+        .me-icon {
+            display: flex;
+            gap: 10px;
+            flex-shrink: 0; 
+        }
+
+        .line-tool-icon{
+            width: auto;
+            height: 50px;
+            margin: 0;
+        }
+        .me .about-text h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        /* [추가] === 3. 베이커링 (Bakering) (스크린샷 및 애니메이션 적용) === */
+
+        /* (PC 스크린샷 이미지) */
+        .bakering .pc-screenshot .long-screen-img {
+            width: 100%;
+            height: auto; /* 고정 높이(420vh) 삭제 후 auto로 변경 */
+            aspect-ratio: 800 / 4500; /* ★중요: 실제 이미지 비율 (가로 / 세로) 입력 */
+            
+            background-image: url('images/bakering.png'); 
+            background-size: 100% auto; /* 가로는 꽉 채우고 세로는 비율에 맞게 */
+            background-repeat: no-repeat;
+            background-position: top center;
+            border-radius: 10px;
+        }
+
+        /* (Mobile 스크린샷 이미지) */
+        .bakering .mobile-screenshot .long-screen-img {
+            width: 100%;
+            height: auto; /* 고정 높이(280vh) 삭제 */
+            aspect-ratio: 135 / 2400; /* ★중요: 모바일 이미지 실제 비율 입력 */
+
+            background-image: url('images/bakering-m.png');
+            background-size: 100% auto;
+            background-repeat: no-repeat;
+            background-position: top center;
+            border-radius: 10px;
+        }
+
+        
+
+        /* (Staggered 애니메이션 - Bakering) */
+        /* .pc-screenshot의 시작 상태는 공통 CSS에 이미 정의되어 있음 */
+        .bakering.is-visible .pc-screenshot {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .bakering .mobile-stack {
+            opacity: 0;
+            transform: translateX(50px);
+            transition-delay: 0.15s;
+            /* (참고) transition 속성은 .mobile-screenshot에 이미 정의되어 있음 */
+        }
+
+        .bakering.is-visible .mobile-stack {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+
+        /* 목업 컨테이너 (레이아웃 정의) */
+        .device-mockups {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; 
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+        
+        
+        .pc-screenshot {
+            width: 60%;
+            min-width: 500px;
+            border: none;
+            border-radius: 10px;
+            background: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            
+            /* Staggered 애니메이션 시작 상태 */
+            opacity: 0;
+            transform: translateX(-50px); 
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out; 
+        }
+        /* Staggered 애니메이션 종료 상태 */
+        .baroque.is-visible .pc-screenshot {
+            opacity: 1;
+            transform: translateX(0); 
+        }
+
+        
+        /* 긴 스크린샷 이미지 */
+        .pc-screenshot .long-screen-img {
+            width: 100%;
+            height: auto; /* 고정 높이(330vh) 삭제 */
+            aspect-ratio: 1270 / 4000; /* ★중요: 바로크 PC 이미지 비율 입력 */
+            
+            background-image: url('images/baroque-pc.png'); 
+            background-size: 100% auto;
+            background-repeat: no-repeat;
+            background-position: top center; 
+            border-radius: 10px;
+        }
+
+        /* (추가) 모바일 스크린샷 컨테이너 스타일 (Baroque, Weather 공통) */
+        .mobile-screenshot {
+            width: 280px; 
+            border: none;
+            border-radius: 10px;
+            background: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out; 
+        }
+
+        /* (수정) Baroque 모바일 스크린샷 애니메이션 적용 */
+        .baroque .mobile-stack { /* .mobile-screenshot -> .mobile-stack */
+             opacity: 0;
+             transform: translateX(50px); 
+             transition-delay: 0.15s; 
+        }
+        .baroque.is-visible .mobile-stack { 
+            opacity: 1;
+            transform: translateX(0); 
+        }
+
+        .baroque .mobile-screenshot .long-screen-img {
+            width: 100%;
+            height: auto; /* 고정 높이(330vh) 삭제 */
+            aspect-ratio: 365 / 3000; /* ★중요: 바로크 모바일 이미지 비율 입력 */
+
+            background-image: url('images/baroque-m.png'); 
+            background-size: 100% auto; 
+            background-repeat: no-repeat;
+            background-position: top center;
+            border-radius: 10px;
+        }
+
+        .baroque-btn{
+            display: flex;
+            flex-direction: column; /* row-reverse -> column (세로 쌓기) */
+            gap: 30px;
+            margin-top: 50px;
+            align-items: stretch; /* (추가) 버튼을 부모 너비(280px)에 맞춤 */
+        }
+
+        .baroque-btn button,
+        .baroque-btn a button /* [수정] a 태그 하위의 button도 동일 스타일 적용 */
+        {
+            width: 100%; /* (수정) 부모 너비에 맞춤 */
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: 0.3s ease, transform 0.2s ease;
+            background: #fefefe;
+            font-family: 'NixgonFont', sans-serif;
+        }
+        .baroque-btn .pc-btn{
+            height: 100px;
+        }
+        .baroque-btn .mobile-btn{
+            height: 60px;
+        }
+
+        .baroque-btn button:hover,
+        .baroque-btn a button:hover /* [수정] a 태그 하위의 button도 동일 스타일 적용 */
+        {
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+            transform: translateY(-3px);
+        }
+
+        .mobile-stack {
+            display: flex;
+            flex-direction: column;
+            width: 280px; /* .mobile-screenshot와 동일한 너비 지정 */
+        }
+
+        
+
+        /* === 4. 날씨 앱 (Weather) (스크린샷 적용) === */
+        /* === 4. 날씨 앱 (Weather) (스크린샷 적용) === */
+        .weather .weather-content {
+            display: flex;
+            justify-content: flex-start; /* <--- flex-start로 변경 */
+            align-items: flex-start;
+            gap: 50px;
+            flex-wrap: wrap;
+            position: relative; 
+        }
+        .weather-grid-group {
+            /* flex: 1; <-- 이 줄은 삭제하거나 주석 처리하세요. */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 50px; 
+            position: absolute; 
+            top: 0; 
+            left: 850px;
+            width: 500px; 
+        }
+
+        #weather-popup-trigger {
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        #weather-popup-trigger:hover {
+            transition: transform 0.2s ease;
+            transform: scale(1.1);
+        }
+
+        /* (추가) 날씨 앱 모바일 스크린샷 이미지 (별도 높이 지정) */
+        .weather .mobile-screenshot .weather-mobile-img {
+            width: 150%;
+            height: 250vh; 
+            background-image: url('images/weather-phone.png'); 
+            background-size: 100% auto; 
+            background-repeat: no-repeat;
+            border: none;
+            margin-left: 60%;
+        }
+
+        /* 날씨 앱 아이콘 그리드 (기존 유지 및 수정) */
+        .weather .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 0 10px;
+            max-width: 500px;
+            transition: all 0.3s ease; 
+            width: 100%; /* 부모(weather-grid-group) 너비에 맞춤 */
+        }
+        .weather .icon-placeholder {
+            width: 120px;
+            padding-bottom: 120px; /* 1:1 비율 */
+            position: relative;
+        }
+        .weather .icon-placeholder img {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 15px;
+            object-fit: contain;
+            padding: 10px;
+            box-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+        }
+        
+        .weather .mobile-screenshot {
+            width: 320px; 
+            box-shadow: none; /* (그림자 없애기) */
+        }
+
+        .weather-side{
+            width: 500px; 
+            height: auto;
+            margin-top: 20vh;
+        }
+        .weather-side img{
+            width: 500px;
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* === 5. 캐릭터 굿즈샵 (Character) === */
+        /* (유지) 목업 틀 유지 */
+        .game-pc-mockup {
+            width: 100%;
+            height: 90vh;
+            border-radius: 10px;
+        }
+        .character .tools {
+            display: flex;       
+            align-items: center;
+            gap: 8px;        
+            margin-top: -10px; 
+            margin-bottom: 20px; 
+        }
+        .character iframe{
+            border: none;
+        }
+
+        /* === 6. 아이소메트릭 포스터 (Poster) === */
+        .poster-iso .placeholder-img {
+            width: 1100px;
+            height: 800px;
+            background-color: #fdf0f5; 
+            background-image: url('images/cat-poster.jpg');
+            margin: auto;
+        }
+
+        /* === 7. 개인 작업 (Design) === */
+        .design .design-grid {
+            display: grid;  
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        .design .design-item {
+            border: 1px solid #eee;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            overflow: hidden; 
+            cursor: pointer; 
+            transition: all 0.2s ease-in-out;
+        }
+        .design .design-item:hover {
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            transform: translateY(-3px);
+        }
+        .design .design-item .placeholder-img {
+            height: 200px;
+            border-radius: 10px 10px 0 0;
+            border: none;
+        }
+        .design .design-item h4 {
+            font-size: 1.2rem;
+            padding: 15px;
+            text-align: center;
+        }
+        /* 각 아이템별 플레이스홀더 텍스트 */
+        .design .cat .placeholder-img { background-image: url('images/cat-sticker-01.png'); }
+        .design .can .placeholder-img { background-image: url('images/can-maockup.PNG'); }
+        .design .poster .placeholder-img { background-image: url('images/poster-mockup.jpg'); }
+        .design .comic .placeholder-img { background-image: url('images/book-mockup.jpg'); }
+        .design .form .placeholder-img { background-image: url('images/form-mockup.jpg'); }
+        .design .other .placeholder-img { background-image: url('images/ai-trans.PNG'); }
+
+        /* === 8. 마무리 (Footer) === */
+        .footer {
+            text-align: center;
+            padding: 50px;
+            background: #323232;
+            color: #e8e8e8;
+            margin-top: 80px;
+        }
+        .footer h2 {
+            font-family: "Sunflower", sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        .footer p {
+            font-size: 1.1rem;
+        }
+
+        /* === 9. 모달(팝업) 스타일 (기존 유지) --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7); 
+            z-index: 1000; 
+            justify-content: center;
+            align-items: center;
+            padding: 20px; 
+        }
+
+        .modal-overlay.show {
+            display: flex; 
+        }
+
+        .modal-content {
+            background: #fff;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 800px; 
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            position: relative; 
+            max-height: 90vh; 
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-content .close-button {
+            position: absolute; 
+            top: 15px;
+            right: 20px;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #888;
+            cursor: pointer;
+            line-height: 1; 
+            z-index: 1010; 
+        }
+        .modal-content .close-button:hover {
+            color: #333;
+        }
+
+        .modal-body {
+            padding: 30px;
+            padding-top: 60px; 
+            overflow-y: auto; 
+        }
+
+        .modal-body .modal-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .modal-body .modal-description {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+        
+        .modal-image-gallery {
+            width: 100%;
+        }
+
+        .modal-image-gallery img {
+            width: 100%; 
+            height: auto; 
+            display: block;
+            border-radius: 10px;
+            margin-bottom: 20px; 
+        }
+
+        /* === 10. 스크롤 애니메이션 (기존 유지) === */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px); 
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0); 
+        }
+
+        #weatherModal .mockup{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        #weatherModal .m-mockup{
+            width: 430px;
+            height: 850px;
+            position: relative;
+            background: #ccc;
+            border-radius: 30px;
+            /* 팝업 그림자 */
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        }
+        #weatherModal .m-mockup::before{
+            content: " ";
+            width: 93%;
+            height: 96.5%;
+            background: white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 20px;
+        }
+        #weatherModal .iframe-url{
+            /* border: 1px solid #ccc; */ /* 테두리 제거 */
+            width: 360px;
+            height: 680px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10; /* 버튼/카메라보다 위에 있도록 */
+            overflow: hidden; /* 아이프레임이 둥근 모서리를 넘지 않도록 */
+            border-radius: 5px; /* 아이프레임 영역도 살짝 둥글게 */
+        }
+        #weatherModal .iframe-url iframe{
+            width: 100%;
+            height: 100%;
+            border: none; /* 아이프레임 테두리 없음 */
+        }
+        #weatherModal .home-btn{
+            width: 40px;
+            height: 40px;
+            position: absolute;
+            bottom: 27px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            z-index: 5;
+        }
+        #weatherModal .home-btn::before{
+            content: " ";
+            width: 50px;
+            height: 50px;
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 5px #999 inset;
+            border-radius: 50%;
+        }
+        #weatherModal .camera{
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 360px;
+            height: 50px;
+            z-index: 5;
+        }
+        #weatherModal .camera span{
+            position: absolute;
+            background: #2b2e30;
+        }
+        #weatherModal .camera span:nth-child(1){
+            width: 60px;
+            height: 5px;
+            border-radius: 10px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        #weatherModal .camera span:nth-child(2){
+            width: 8px;
+            height: 8px;
+            border-radius: 10px;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        #weatherModal .camera span:nth-child(3){
+            width: 10px;
+            height: 10px;
+            border-radius: 10px;
+            top: 50%;
+            left: 130px;
+            transform: translateY(-50%);
+        }
+        #weatherModal .volume{
+            position: absolute;
+            width: 10px;
+            height: 150px;
+            top: 80px;
+            right: calc(100% - 1px);
+        }
+        #weatherModal .volume span{
+            background: #aaa; /* 색상 변경 */
+            position: absolute;
+            width: 100%;
+            height: 70px;
+            border-radius: 5px 0 0 5px ;
+        }
+        #weatherModal .volume span:nth-child(1){
+            top: 0;
+            height: 20px;
+        }
+        #weatherModal .volume span:nth-child(2){
+            bottom: 50px;
+        }
+        #weatherModal .volume span:nth-child(3){
+            bottom: 30px;
+        }
+        #weatherModal .power{
+            position: absolute;
+            left: 100%;
+            top: 80px;
+            width: 10px;
+            height: 30px;
+        }
+        #weatherModal .power span{
+            position: absolute;
+            background: #aaa; /* 색상 변경 */
+            width: 100%;
+            height: 30px;
+            border-radius: 0 7px 7px 0;
+        }
+        /* --- 89.html 목업 스타일 끝 --- */
+
+        #weatherModal .phone-close-btn:hover {
+            color: #ccc;
+        }
+
+        /* === (추가) 프로젝트 섹션 상단 레이아웃 - 로고/설명 가로 배치용 === */
+        .section-intro {
+            display: flex;
+            flex-wrap: wrap; 
+            justify-content: space-between;
+            gap: 40px; 
+            margin-bottom: 40px; 
+        }
+
+        .project-info {
+            flex: 1; 
+            min-width: 300px; 
+        }
+
+        .project-description { 
+            flex: 2.5; 
+            min-width: 300px;
+            white-space: normal;
+            text-align: right;
+            padding-top: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="title-box">
+        <div class="title-content">
+            <h1 class="title">PORTFOLIO</h1>
+            <span class="sub-txt">이연지</span>
+        </div>
+    </div>
+
+    <main>
+
+        <div class="me section-card fade-in"> 
+            <h2>About Me</h2>
+            <div class="me-content">
+                <div class="profile-img placeholder-img"></div>
+                <div class="about-text">
+                    <h3>안녕하세요! 이연지입니다.</h3>
+                    <p>
+                        창작하고 디자인하는 것을 사랑하는 웹디자이너 이연지입니다. <br>
+                        디자인의 미적인 부분을 충족 시킴과 동시에 사용자의 불편함을 해소하고, 비즈니스 목표를 달성하는 디자인 솔루션을 고민합니다.
+                        
+                    </p>
+                    <div class="skills-wrapper">
+                        <p class="skills">
+                            주요 스킬:
+                            <br>
+                            - UI/UX Design (Figma)
+                            <br>
+                            - Graphic Design (Photoshop, Illustrator)
+                            <br>
+                            - Web Publishing (HTML5, CSS3, JavaScript)
+                        </p> 
+                        <div class="me-icon">
+                            <img src="images/AI-ICON-line.png" alt="일러스트 라인 아이콘" class="line-tool-icon">
+                            <img src="images/PS-ICON-line.png" alt="포토샵 라인 아이콘" class="line-tool-icon">
+                            <img src="images/figma-icon-line.png" alt="피그마 라인 아이콘" class="line-tool-icon">
+                            <img src="images/bs-icon-line.png" alt="비쥬얼 스튜디오 라인 아이콘" class="line-tool-icon">
+                            <img src="images/clip-studio-icon-line.png" alt="클튜 아이콘" class="line-tool-icon">
+                            <img src="images/html-icon-line.png" alt="html 아이콘" class="line-tool-icon">
+                            <img src="images/css-icon-line.png" alt="css 아이콘" class="line-tool-icon">
+                            <img src="images/js-icon-line.png" alt="js 아이콘" class="line-tool-icon">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bakering section-card fade-in">
+            <div class="section-intro">
+                <div class="project-info">
+                        <img src="images/bakering-logo.png" alt="베이커링 아이콘" class="logo bakering-logo">
+                    <h2>BAKERING</h2>
+                    <div class="tools">
+                        <img src="images/AI-ICON.png" alt="일러스트 아이콘" class="tool-icon">
+                        <img src="images/PS-ICON.png" alt="포토샵 아이콘" class="tool-icon">
+                        <img src="images/pigma-ICON.png" alt="피그마 아이콘" class="tool-icon">
+                        <img src="images/bs-icon.png" alt="비쥬얼 스튜디오 아이콘" class="tool-icon">
+                    </div>
+                </div>
+                <p class="project-description">
+                    베이킹 클래스를 컨셉으로 한 '베이커링' 사이트 작업물입니다.
+                    <br>
+                    브라운 계열의 따뜻한 색감, 귀여운 일러스트, AI 생성 영상 등을 활용하였습니다.
+                </p>
+            </div>
+            
+            <div class="device-mockups">
+                <div class="pc-screenshot">
+                    <div class="long-screen-img"></div>
+                </div>
+                
+                <div class="mobile-stack"> 
+                    <div class="mobile-screenshot">
+                        <div class="long-screen-img"></div>
+                    </div>
+                    <div class="baroque-btn">
+                        <a href="bakering-html/index.html" target="_blank">
+                            <button class="pc-btn">PC</button>
+                        </a>
+                        
+                        <div class="mobile-btn-wrapper design-item" 
+                             data-title="베이커링 (Mobile)"
+                             data-description="베이커링 모바일 버전 스크린샷입니다."
+                             data-images="https://via.placeholder.com/400x3000?text=Bakering+Mobile+Long+Image"> <button class="mobile-btn">Mobile</button>
+                        </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="baroque section-card fade-in">
+            <div class="section-intro">
+                <div class="project-info">
+                        <img src="images/baroque-logo.png" alt="바로크 아이콘" class="logo">
+                    <h2>BAROQUE</h2>
+                    <div class="tools">
+                        <img src="images/AI-ICON.png" alt="일러스트 아이콘" class="tool-icon">
+                        <img src="images/PS-ICON.png" alt="포토샵 아이콘" class="tool-icon">
+                        <img src="images/pigma-ICON.png" alt="피그마 아이콘" class="tool-icon">
+                        <img src="images/bs-icon.png" alt="비쥬얼 스튜디오 아이콘" class="tool-icon">
+                    </div>
+                </div>
+                <p class="project-description">
+                    로리타 스타일 의류 쇼핑몰 '바로크' 리디자인 작업물입니다.
+                    <br>
+                    고풍스러운 느낌을 살리기 위해 기존 로고의 대표색인 블랙&화이트를 메인 컬러로 사용하고,
+                    둥근 느낌을 최소화했습니다.
+                </p>
+            </div>
+            
+            <div class="device-mockups">
+                <div class="pc-screenshot">
+                    <div class="long-screen-img placeholder-img"></div>
+                </div>
+                
+                <div class="mobile-stack"> 
+                    <div class="mobile-screenshot">
+                        <div class="long-screen-img placeholder-img"></div>
+                    </div>
+                    <div class="baroque-btn">
+                        <a href="baroque-html/index.html" target="_blank">
+                            <button class="pc-btn">PC</button>
+                        </a>
+                        
+                        <a href="images/baroque-plan.pdf" target="_blank"> <button class="mobile-btn">기획서 PDF</button> </a>
+                        </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="weather section-card fade-in">
+            <div class="section-intro">
+                <div class="project-info">
+                    <h2>햇살 날씨</h2>
+                    <img src="images/weather-icon.png" alt="날씨 아이콘" class="logo" id="weather-popup-trigger">
+                    <div class="tools">
+                        <img src="images/AI-ICON.png" alt="일러스트 아이콘" class="tool-icon">
+                        <img src="images/pigma-ICON.png" alt="피그마 아이콘" class="tool-icon">
+                        <img src="images/bs-icon.png" alt="비쥬얼 스튜디오 아이콘" class="tool-icon">
+                    </div>
+                </div>
+                <p class="project-description">
+                    팀 프로젝트로 진행한 날씨 앱 '햇살 날씨' 디자인 및 퍼블리싱 작업물입니다. <br>
+                    해바라기를 마스코트 캐릭터로 지정하여 하늘색, 노란색 메인의 파스텔톤 색감과 단색의 귀여운 아이콘을 제작했습니다.
+                </p>
+            </div>
+            <div class="weather-content">
+                <div class="mobile-screenshot">
+                    <div class="weather-mobile-img placeholder-img"></div>
+                </div>
+                
+                <div class="weather-grid-group"> 
+                    <div class="icon-grid">
+                        <div class="icon-placeholder">
+                            <img src="images/sunflower.png" alt="아이콘">
+                        </div>
+                        <div class="icon-placeholder">
+                            <img src="images/good.png" alt="아이콘">
+                        </div>
+                        <div class="icon-placeholder">
+                            <img src="images/soso.png" alt="아이콘">
+                        </div>
+                        <div class="icon-placeholder">
+                            <img src="images/bad.png" alt="아이콘">
+                        </div>
+                        <div class="icon-placeholder">
+                            <img src="images/sunny.png" alt="아이콘">
+                        </div>
+                        <div class="icon-placeholder">
+                            <img src="images/moon.png" alt="아이콘">
+                        </div>
+                        <div class="icon-placeholder">
+                            <img src="images/water.png" alt="아이콘">
+                        </div>
+                        <div class="icon-placeholder">
+                            <img src="images/moon-cludy.png" alt="아이콘">
+                        </div>
+                        <div class="icon-placeholder">
+                            <img src="images/rain.png" alt="아이콘">
+                        </div>
+                        <div class="icon-placeholder">
+                            <img src="images/snow.png" alt="아이콘">
+                        </div>
+                        <div class="icon-placeholder">
+                            <img src="images/sunder.png" alt="아이콘">
+                        </div>
+                        <div class="icon-placeholder">
+                            <img src="images/uupp.png" alt="아이콘">
+                        </div>
+                        <div class="icon-placeholder">
+                            <img src="images/downn.png" alt="아이콘">
+                        </div>
+                    </div>
+                    <div class="weather-side">
+                        <img src="images/weather-side.png" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="character section-card fade-in">
+            <div class="section-intro">
+                <div class="project-info">
+                    <h2>Chracter.exe</h2>
+                    
+                    <div class="tools">
+                        <img src="images/PS-ICON.png" alt="포토샵 아이콘" class="tool-icon">
+                        <img src="images/pigma-ICON.png" alt="피그마 아이콘" class="tool-icon">
+                        <img src="images/clip-studio-icon.png" alt="클튜 아이콘" class="tool-icon">
+                        <img src="images/bs-icon.png" alt="비쥬얼 스튜디오 아이콘" class="tool-icon">
+                    </div>
+                </div>
+
+                <p class="project-description">
+                    개인 프로젝트로 작업한 캐릭터 사이트입니다.
+                    <br>
+                    게임 컨셉을 차용하여 일러스트, 도트 등을 제작해 삽입했습니다.
+                </p>
+            </div>
+            
+            <iframe class="game-pc-mockup" src="character-html/index.html">
+                
+            </iframe>
+        </div>
+
+        <div class="poster-iso section-card fade-in">
+            <div class="section-intro">
+                <div class="project-info">
+                    <h2>아이소메트릭 포스터</h2>
+                    <div class="tools">
+                        <img src="images/AI-ICON.png" alt="일러스트 아이콘" class="tool-icon">
+                    </div>
+                </div>
+                <p class="project-description">
+                    '궁디팡팡 캣페스타' 이벤트 포스터 디자인 작업물입니다.
+                    <br>
+                    아이소메트릭 기법을 활용하였으며 파스텔톤의 컬러를 사용하여 포근한 느낌을 주었습니다.
+                </p>
+            </div>
+            <div class="placeholder-img"></div>
+        </div>
+        
+        <div class="design section-card fade-in">
+            <div class="section-intro">
+                <div class="project-info">
+                    <h2>Other Designs</h2>
+                </div>
+                <p class="project-description">그 외 개인적으로 작업한 다양한 그래픽 디자인입니다.</p>
+            </div>
+            <div class="design-grid">
+                
+                <div class="design-item cat" 
+                     data-title="Cat Illustration"
+                     data-description="고양이 일러스트 작업물입니다. 아이패드 드로잉 후 벡터화 작업을 거쳤습니다."
+                     data-images="images/cat-sticker-01.png, images/cat-bag.jpg, images/cat-cup.jpg">
+                    
+                    <div class="placeholder-img"></div>
+                    <h4>Cat goods</h4>
+                </div>
+
+                <div class="design-item can"
+                     data-title="Can Package Design"
+                     data-description="음료 캔 패키지 디자인 및 3D 목업 작업물입니다."
+                     data-images="images/can-maockup.PNG, images/can-img.jpg">
+                    <div class="placeholder-img"></div>
+                    <h4>Can Package Design</h4>
+                </div>
+
+                <div class="design-item poster"
+                     data-title="Poster"
+                     data-description="포스터 작업물입니다."
+                     data-images="images/poster-mockup.jpg, images/poster-mockup2.jpg">
+
+                    <div class="placeholder-img"></div>
+                    <h4>Poster</h4>
+                </div>
+
+                <div class="design-item comic"
+                     data-title="Comic"
+                     data-description="개인 만화 작업물입니다."
+                     data-images="images/comic1.jpg, images/comic2.jpg, images/comic3.jpg">
+                    <div class="placeholder-img"></div>
+                    <h4>Comic</h4>
+                </div>
+
+                <div class="design-item form"
+                     data-title="Character Sheet"
+                     data-description="캐릭터 시트 디자인 작업물입니다. 일러스트는 일부만 본인 작업입니다."
+                     data-images="images/void-form.jpg, images/school-form.jpg, images/summer-form.jpg">
+
+                    <div class="placeholder-img"></div>
+                    <h4>Character Sheet</h4>
+                </div>
+
+                <div class="design-item other"
+                     data-title="AI art"
+                     data-description="PixAI를 이용한 AI 아트 작업물입니다."
+                     data-images="images/ai-trans.png, images/ai-art-01.png, images/ai-art-02.png, images/ai-art-03.png">
+
+                    <div class="placeholder-img"></div>
+                    <h4>AI art</h4>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <h2>Thank You</h2>
+        <p>
+            포트폴리오를 봐주셔서 감사합니다.
+            <br>
+            본 페이지는 상업적 목적이 아닌 개인 포트폴리오용으로 제작되었습니다.
+            <br>
+            Email: your.email@example.com | Phone: 010-1234-5678
+        </p>
+    </footer>
+    
+    <div class="modal-overlay" id="designModal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            
+            <div class="modal-body">
+                <h4 class="modal-title"></h4>
+                <p class="modal-description"></p>
+                <div class="modal-image-gallery">
+                    </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="weatherModal">
+
+        <div class="mockup">
+            <div class="m-mockup">
+                
+                <span class="phone-close-btn">&times;</span>
+
+                <div class="iframe-url">
+                    <iframe src="about:blank" frameborder="0" title="날씨 정보 아이프레임"></iframe>
+                </div>
+                <div class="home-btn"></div>
+                <div class="camera">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div class="volume">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div class="power">
+                    <span></span>
+                </div>
+            </div>
+        </div>
+        </div>
+
+    <script>
+        // --- 스크롤 기반 등장 애니메이션 (기존 유지) ---
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1 
+        };
+        const observerCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target); 
+                }
+            });
+        };
+        const scrollObserver = new IntersectionObserver(observerCallback, observerOptions);
+        fadeElements.forEach(el => scrollObserver.observe(el));
+
+
+        // --- 디자인 모달 팝업 스크립트 (기존 유지) ---
+        // [수정] querySelectorAll('.design-item')이 이제 'Other Designs' 항목 + '베이커링' 모바일 버튼을 모두 선택합니다.
+        const gridItems = document.querySelectorAll('.design-item');
+        const modal = document.getElementById('designModal');
+        const modalBody = modal.querySelector('.modal-body');
+        const modalTitle = modal.querySelector('.modal-title');
+        const modalDescription = modal.querySelector('.modal-description');
+        const modalGallery = modal.querySelector('.modal-image-gallery');
+        const closeButton = modal.querySelector('.close-button');
+
+        function openModal(item) {
+            const title = item.dataset.title;
+            const description = item.dataset.description;
+            const images = item.dataset.images.split(',');
+
+            modalTitle.innerText = title;
+            modalDescription.innerText = description;
+            modalGallery.innerHTML = ''; 
+
+            images.forEach(imageUrl => {
+                const img = document.createElement('img');
+                img.src = imageUrl.trim(); 
+                img.alt = title + " 상세 이미지"; 
+                modalGallery.appendChild(img);
+            });
+            
+            modal.classList.add('show');
+            modalBody.scrollTop = 0;
+        }
+
+        function closeModal() {
+            modal.classList.remove('show');
+            modalGallery.innerHTML = '';
+            modalTitle.innerText = '';
+            modalDescription.innerText = '';
+        }
+        
+        gridItems.forEach(item => {
+            item.addEventListener('click', () => {
+                openModal(item);
+            });
+        });
+
+        closeButton.addEventListener('click', closeModal);
+
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+        
+        // [요청 1] 햇살 날씨 및 모바일 목업 팝업 처리 (정리됨)
+        // [수정] 이제 '바로크'와 '베이커링'의 모바일 버튼은 .mobile-btn-wrapper 리스너에서 제외됩니다.
+        const mobileTriggers = document.querySelectorAll('.mobile-btn-wrapper');
+        const weatherModal = document.getElementById('weatherModal');
+        const weatherCloseButton = weatherModal && weatherModal.querySelector('.phone-close-btn');
+        const weatherIframe = weatherModal && weatherModal.querySelector('.iframe-url iframe');
+        const weatherTrigger = document.getElementById('weather-popup-trigger');
+        const weatherURL = "weather-html/index.html"; // 실제 날씨 앱 경로
+
+        function openMobileModal(url) {
+            if (!weatherModal) return;
+            if (weatherIframe && weatherIframe.src !== url) weatherIframe.src = url;
+            weatherModal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileModal() {
+            if (!weatherModal) return;
+            weatherModal.classList.remove('show');
+            if (weatherIframe) weatherIframe.src = 'about:blank';
+            document.body.style.overflow = '';
+        }
+
+        // 모바일 버튼(여러 페이지용) 연결
+        mobileTriggers.forEach(wrapper => {
+            // [수정] '.design-item' 클래스를 가진 래퍼는 'designModal'에서 처리하므로 여기서 제외합니다.
+            if (!wrapper.classList.contains('design-item')) {
+                wrapper.addEventListener('click', () => {
+                    const targetModalId = wrapper.getAttribute('data-modal');
+                    const targetUrl = wrapper.getAttribute('data-url');
+                    if (targetModalId === 'weatherModal' && targetUrl) {
+                        openMobileModal(targetUrl);
+                    }
+                });
+            }
+        });
+
+        // 아이콘 클릭(데스크탑/포트폴리오 상단)도 동일 모달 재사용
+        if (weatherTrigger) {
+            weatherTrigger.addEventListener('click', () => openMobileModal(weatherURL));
+        }
+
+        // 닫기 버튼 및 오버레이 클릭 처리
+        if (weatherCloseButton) weatherCloseButton.addEventListener('click', closeMobileModal);
+        if (weatherModal) {
+            weatherModal.addEventListener('click', (event) => {
+                if (event.target === weatherModal) closeMobileModal();
+            });
+        }
+    </script>
+
+</body>
+</html>

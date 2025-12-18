@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"> 
+<meta http-equiv="X-UA-Compatible" content="IE=edge"> 
+<title>홈페이지 제목</title>
+<link rel="stylesheet" href="css/jquery.fullpage.css">
+<link rel="stylesheet" href="css/onepage1.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+<style>
+    /* ----------------------------------------------------------------
+     * 1. 기본 스타일 (이전 코드 유지)
+     * ---------------------------------------------------------------- */
+    body { font-family: 'Malgun Gothic', 'Dotum', sans-serif; }
+    header {
+        position: fixed; top: 0; left: 0; width: 100%; height: 60px;
+        background-color: rgba(0, 0, 0, 0.85); color: white; z-index: 100;
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 0 30px; box-sizing: border-box;
+    }
+    header h1 { font-size: 1.2em; margin: 0; }
+    header nav ul { list-style: none; padding: 0; margin: 0; display: flex; }
+    header nav ul li { margin-left: 20px; }
+    header nav ul li a { color: white; text-decoration: none; font-weight: bold; transition: color 0.3s; }
+    header nav ul li a:hover { color: #61dafb; }
+
+    /* ----------------------------------------------------------------
+     * 2. 섹션 공통 스타일
+     * ---------------------------------------------------------------- */
+    .section {
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         flex-direction: column;
+         text-align: center;
+         padding-top: 60px; /* 헤더 높이만큼 여백 */
+    }
+    .section h2 { margin-bottom: 40px; font-size: 2.5em; color: #333; }
+    
+    /* ----------------------------------------------------------------
+     * 3. 팀 프로젝트 섹션 스타일 (Part 2)
+     * ---------------------------------------------------------------- */
+    #p2 { background-color: #f4f4f4; }
+    
+    .team-content-flex {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        width: 80%;
+        max-width: 1000px;
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        border-left: 5px solid #FFC107; /* 팀워크 강조색 */
+    }
+    
+    .team-details {
+        flex: 1;
+        text-align: left;
+        padding-right: 30px;
+    }
+    .team-details h3 {
+        color: #FF9800; /* 팀워크 제목색 */
+        font-size: 1.8em;
+        margin-bottom: 15px;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+    }
+    .team-details p {
+        font-size: 1.1em;
+        line-height: 1.6;
+        color: #555;
+        margin-bottom: 20px;
+    }
+    .team-details ul {
+        list-style: none;
+        padding-left: 0;
+    }
+    .team-details ul li {
+        margin-bottom: 10px;
+        font-size: 1em;
+        color: #333;
+    }
+    .team-details ul li .fas {
+        color: #4CAF50; /* 체크 아이콘 색상 */
+        margin-right: 8px;
+    }
+
+    .team-image-slot {
+        flex: 1;
+        padding-left: 20px;
+        text-align: center;
+    }
+    .team-image-slot img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        border: 1px solid #ddd;
+    }
+</style>
+</head>
+<body>
+<div id="wrap">
+    <header>
+        <h1>KickZone</h1>
+        <nav>
+            <ul id="topMenu">
+                <li data-menuanchor="part1"><a href="#part1">HOME</a></li>
+                <li data-menuanchor="part2"><a href="#part2">ABOUT / TEAMWORK</a></li> <li data-menuanchor="part3"><a href="#part3">PORTFOLIO</a></li>
+                <li data-menuanchor="part4"><a href="#part4">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="fullpage">
+        <section id="p1" class="section" data-anchor="part1">
+            <h2>PART 1: 프로젝트 소개 (HERO)</h2>
+            <p>프로젝트의 대표 이미지와 핵심 메시지를 여기에 배치하세요.</p>
+        </section>
+        
+        <section id="p2" class="section" data-anchor="part2">
+            <h2>PART 2: ABOUT / TEAMWORK</h2>
+            <div class="team-content-flex">
+                <div class="team-details">
+                    <h3>🤝 팀 프로젝트 참여 및 기여</h3>
+                    <p>
+                        본 프로젝트는 **3인 팀**으로 진행되었으며, 저는 **UX 리서치**와 **메인 페이지 UI 디자인 시스템 구축**에 중점적으로 기여했습니다. 
+                    </p>
+                    <p>
+                        **협업 방식:** Figma를 통해 디자인 파일을 실시간 공유하고, 주 3회 스프린트 회의를 진행하여 일정을 관리했습니다.
+                    </p>
+                    
+                    <h3>나의 주요 역할 (My Role)</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> **UX 리서치:** 사용자 인터뷰 설계 및 페르소나 정의</li>
+                        <li><i class="fas fa-check-circle"></i> **디자인 시스템:** 컬러 팔레트, 타이포그래피, 핵심 컴포넌트(버튼, 카드) 정의</li>
+                        <li><i class="fas fa-check-circle"></i> **와이어프레임:** 주요 사용자 플로우(구매, 검색)의 와이어프레이밍 담당</li>
+                    </ul>
+                </div>
+
+                <div class="team-image-slot">
+                    <img src="images/team_collaboration_proof.jpg" alt="팀 프로젝트 협업 과정 또는 역할 분담 이미지">
+                    <p style="font-size: 0.9em; color: #999; margin-top: 10px;">Figma를 활용한 디자인 시스템 구축 화면</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="p3" class="section" data-anchor="part3">
+            <h2>PART 3: PORTFOLIO (UI/UX 목업)</h2>
+            <p>핵심 UI/UX 개선 목업 이미지와 설명을 배치하세요.</p>
+        </section>
+        
+        <section id="p4" class="section" data-anchor="part4">
+            <h2>PART 4: CONTACT / RESULT</h2>
+            <p>프로젝트 성과와 연락처 정보를 여기에 배치하세요.</p>
+        </section>
+    </div>
+</div>
+
+<script src="js/jquery-3.6.0.min.js"></script>
+<script src="js/prefixfree.min.js"></script>
+<script src="js/jquery.fullpage.js"></script>
+<script>
+    $(document).ready(function() {
+        $("#fullpage").fullpage({
+            anchors:["part1", "part2", "part3", "part4"], //각 영역별 이름 연결
+            menu:"#topMenu", //메뉴의 id연결
+            paddingTop: '60px', /* 헤더 높이만큼 패딩 추가 */
+            navigation: true,
+            navigationTooltips: ['HOME', 'ABOUT / TEAMWORK', 'PORTFOLIO', 'CONTACT']
+        });
+    });
+</script>
+</body>
+</html>

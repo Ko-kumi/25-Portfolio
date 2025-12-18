@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASUS</title>
+    <link rel="icon" href="imges/icon_logo.png">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="script/jquery.js"></script>
+    <script src="https://use.fontawesome.com/releases/v5.2.0/js/all.js"></script>
+    <script>
+        $(document).ready(function() {
+            let currentIndex = 0;
+            setInterval(function () {
+                let entIndex = (currentIndex + 1) % 3;
+                
+                $(".text-slider").eq(currentIndex).fadeOut(1400);
+                $(".text-slider").eq(entIndex).fadeIn(1200);
+
+                currentIndex = entIndex;
+
+            },3000)
+
+            // 이미지 슬라이더
+            let slideIndex = 0;
+            const slideCount = $(".sliderWrap .slider").length;
+            $(".sliderWrap").append($(".sliderWrap .slider").first().clone(true)); // 첫번째 이미지 복제해서 맨 뒤에 추가
+
+            setInterval(function() {
+                slideIndex++;
+                $(".sliderWrap").animate({left: -slideIndex * 100 + "%"}, 800);
+
+                if(slideIndex == slideCount){ // 마지막 슬라이드(복제본)에 도달하면
+                    setTimeout(function () {
+                        $(".sliderWrap").animate({left: 0}, 0);
+                        slideIndex = 0;
+                    }, 800);
+                }
+            }, 4000);
+
+            const $body = $("body");
+            const $menuToggle = $(".mobile-menu-toggle");
+            const $nav = $("#primary-navigation");
+            const $headerActions = $(".header-actions");
+            const $overlay = $(".mobile-nav-overlay");
+            const mobileMenuQuery = window.matchMedia("(max-width: 992px)");
+
+            function applyMenuState(isOpen){
+                const isMobile = mobileMenuQuery.matches;
+                const shouldOpen = isMobile && isOpen;
+                $body.toggleClass("menu-open", shouldOpen);
+                $menuToggle.attr("aria-expanded", shouldOpen ? "true" : "false");
+                if(isMobile){
+                    $nav.attr("aria-hidden", shouldOpen ? "false" : "true");
+                    $headerActions.attr("aria-hidden", shouldOpen ? "false" : "true");
+                } else {
+                    $nav.removeAttr("aria-hidden");
+                    $headerActions.removeAttr("aria-hidden");
+                }
+            }
+
+            function closeMobileMenu(){
+                applyMenuState(false);
+            }
+
+            applyMenuState(false);
+
+            $menuToggle.on("click", function () {
+                const willOpen = !$body.hasClass("menu-open");
+                applyMenuState(willOpen);
+            });
+
+            $overlay.on("click", closeMobileMenu);
+
+            $nav.find("a").on("click", closeMobileMenu);
+
+            $(document).on("keydown", function (event) {
+                if(event.key === "Escape" && $body.hasClass("menu-open")){
+                    event.preventDefault();
+                    closeMobileMenu();
+                    $menuToggle.trigger("focus");
+                }
+            });
+
+            function syncMenuForViewport(){
+                if(!mobileMenuQuery.matches){
+                    applyMenuState(false);
+                } else {
+                    const isOpen = $body.hasClass("menu-open");
+                    $nav.attr("aria-hidden", isOpen ? "false" : "true");
+                    $headerActions.attr("aria-hidden", isOpen ? "false" : "true");
+                }
+            }
+
+            if(mobileMenuQuery.addEventListener){
+                mobileMenuQuery.addEventListener("change", syncMenuForViewport);
+            } else if(mobileMenuQuery.addListener){
+                mobileMenuQuery.addListener(syncMenuForViewport);
+            }
+
+            $(window).on("resize", syncMenuForViewport);
+
+            function initCarousel(sectionSelector, cardSelector){
+                const $section = $(sectionSelector);
+                const $track = $section.find(".carousel-track");
+                if(!$section.length || !$track.length) return;
+
+                const $prev = $section.find(".carousel-btn.prev");
+                const $next = $section.find(".carousel-btn.next");
+
+                function getCardWidth(){
+                    const width = $section.find(cardSelector).first().outerWidth(true);
+                    return width || $track.outerWidth();
+                }
+
+                let cardWidth = getCardWidth();
+
+                function updateButtons(){
+                    const trackEl = $track.get(0);
+                    if(!trackEl) return;
+                    const maxScroll = trackEl.scrollWidth - $track.outerWidth();
+                    const currentScroll = $track.scrollLeft();
+                    $prev.prop("disabled", currentScroll <= 0);
+                    $next.prop("disabled", currentScroll >= maxScroll - 4);
+                }
+
+                $next.on("click", function () {
+                    cardWidth = getCardWidth();
+                    $track.stop().animate({scrollLeft: "+=" + cardWidth}, 400, updateButtons);
+                });
+
+                $prev.on("click", function () {
+                    cardWidth = getCardWidth();
+                    $track.stop().animate({scrollLeft: "-=" + cardWidth}, 400, updateButtons);
+                });
+
+                $track.on("scroll", updateButtons);
+                $(window).on("resize", function(){
+                    cardWidth = getCardWidth();
+                    updateButtons();
+                });
+
+                updateButtons();
+            }
+
+            initCarousel("#hot-deals", ".hotdeal-card");
+            initCarousel("#campaigns", ".campaign-card");
+        })
+
+    </script>
+
+</head>
+<body>
+    <div id="wrap">
+        <h4 id="Announcement">
+            <div class="announcement-inner">
+                <div class="announcement-badge">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>공지</span>
+                </div>
+                <div class="text-sliderWrap">
+                    <div class="text-slider s1">
+                        <div class="copy">
+                            <strong>긴급 사이버 보안 패치 배포</strong>
+                            <span>3분 점검으로 기기 안전을 지키세요.</span>
+                        </div>
+                    </div>
+                    <div class="text-slider s2">
+                        <div class="copy">
+                            <strong>ASUS 고객지원 영상 업데이트</strong>
+                            <span>제품별 솔루션과 원격 진단 가이드를 새롭게 추가했습니다.</span>
+                        </div>
+                    </div>
+                    <div class="text-slider s3">
+                        <div class="copy">
+                            <strong>MyASUS 24시간 챗봇 오픈</strong>
+                            <span>즉시 상담을 시작하고 맞춤형 지원을 받아보세요.</span>
+                        </div>
+                    </div>
+                </div>
+                <a class="announcement-link" href="#">전체 공지 보기</a>
+            </div>
+        </h4>
+        <!--    Announcement    -->
+        <header id="header">
+            <div class="header-wrap container">
+                <a href="#" class="brand">
+                    <img src="imges/header_logo1.png" alt="ASUS 로고">
+                </a>
+                <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+                    <span class="sr-only">주 메뉴 열기</span>
+                    <span class="bar top"></span>
+                    <span class="bar middle"></span>
+                    <span class="bar bottom"></span>
+                </button>
+                <div class="header-actions">
+                    <nav id="primary-navigation" class="main-nav">
+                        <a href="#">노트북</a>
+                        <a href="#">데스크톱 & 디스플레이</a>
+                        <a href="#">ROG 게이밍</a>
+                        <a href="#">크리에이터</a>
+                        <a href="#">비즈니스</a>
+                        <a href="#">액세서리</a>
+                    </nav>
+                    <div class="header-utilities">
+                        <a href="#" class="utility-link">스토어</a>
+                        <a href="#" class="utility-link support-link">지원</a>
+                        <button class="utility-btn">My ASUS</button>
+                    </div>
+                </div>
+            </div>
+            <div class="mobile-nav-overlay" aria-hidden="true"></div>
+        </header>
+        <!--    header    -->
+
+        <section id="slider">
+            <div class="sliderWrap">
+
+                <div class="slider s1">
+                    <img src="imges/slider_01.jpg" alt="slider01">
+                </div>
+
+                <div class="slider s2">
+                    <img src="imges/slider_02.jpg" alt="slider01">
+                </div>
+
+                <div class="slider s3">
+                    <img src="imges/slider_03.jpg" alt="slider01">
+                </div>
+
+                <div class="slider s4">
+                    <img src="imges/slider_04.jpg" alt="slider01">
+                </div>
+
+                <div class="slider s5">
+                    <img src="imges/slider_05.jpg" alt="slider01">
+                </div>
+            </div>
+        </section>
+        <!--    slider    -->
+        <main id="main">
+            <section id="categories" class="section">
+                <div class="container">
+                    <div class="section-heading center">
+                        <h2>ASUS 경험을 시작하세요</h2>
+                        <p>라이프스타일에 맞는 제품 라인업과 맞춤형 서비스를 빠르게 찾아보세요.</p>
+                    </div>
+                    <div class="category-grid">
+                        <a href="#" class="category-card">
+                            <i class="fa-solid fa-laptop"></i>
+                            <h3>노트북</h3>
+                            <p>Zenbook · Vivobook · ExpertBook</p>
+                        </a>
+                        <a href="#" class="category-card">
+                            <i class="fa-solid fa-display"></i>
+                            <h3>디스플레이 & 데스크톱</h3>
+                            <p>ProArt · ZenScreen · 미니 PC</p>
+                        </a>
+                        <a href="#" class="category-card">
+                            <i class="fa-solid fa-gamepad"></i>
+                            <h3>ROG 게이밍</h3>
+                            <p>ROG Ally · TUF · ROG Phone</p>
+                        </a>
+                        <a href="#" class="category-card">
+                            <i class="fa-solid fa-pen-ruler"></i>
+                            <h3>크리에이터</h3>
+                            <p>ProArt Studiobook · Dial</p>
+                        </a>
+                        <a href="#" class="category-card">
+                            <i class="fa-solid fa-briefcase"></i>
+                            <h3>비즈니스 솔루션</h3>
+                            <p>교육 · 공공 · SMB</p>
+                        </a>
+                        <a href="#" class="category-card">
+                            <i class="fa-solid fa-plug-circle-bolt"></i>
+                            <h3>액세서리 & 생태계</h3>
+                            <p>라우터 · 주변기기 · IoT</p>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="featured-products" class="section">
+                <div class="container">
+                <div class="section-heading">
+                    <h2>추천 제품</h2>
+                    <p>ASUS의 대표 제품들을 한눈에 만나보세요.</p>
+                </div>
+                <div class="product-grid">
+                    <article class="product-card rog">
+                        <div class="badge">GAMING</div>
+                        <h3>ROG Zephyrus G16</h3>
+                        <p>차세대 NVIDIA® 그래픽과 인텔® 코어™ 프로세서로 극강의 퍼포먼스를 경험하세요.</p>
+                        <div class="meta">
+                            <span>#ROG</span>
+                            <span>#AI</span>
+                            <span>#OLED</span>
+                        </div>
+                        <a class="link" href="#">자세히 보기</a>
+                    </article>
+                    <article class="product-card zenbook">
+                        <div class="badge">PREMIUM</div>
+                        <h3>Zenbook S 13 OLED</h3>
+                        <p>13.3인치 1kg 초경량, 친환경 소재로 완성한 프리미엄 라이프스타일 노트북.</p>
+                        <div class="meta">
+                            <span>#OLED</span>
+                            <span>#UltraLight</span>
+                            <span>#Sustainability</span>
+                        </div>
+                        <a class="link" href="#">구매하기</a>
+                    </article>
+                    <article class="product-card vivobook">
+                        <div class="badge">CREATOR</div>
+                        <h3>Vivobook Pro 15</h3>
+                        <p>ASUS DialPad와 NVIDIA® Studio 인증으로 더욱 완성도 높은 크리에이티브 작업.</p>
+                        <div class="meta">
+                            <span>#Creator</span>
+                            <span>#DialPad</span>
+                            <span>#Studio</span>
+                        </div>
+                        <a class="link" href="#">제품 비교</a>
+                    </article>
+                </div>
+                </div>
+            </section>
+
+            <section id="innovation" class="section highlight">
+                <div class="container innovation-grid">
+                    <div class="innovation-card flagship">
+                        <span class="label">Flagship Story</span>
+                        <h3>ROG Intelligent Cooling 3.0</h3>
+                        <p>액체금속과 3D 증기 챔버 설계가 결합된 ASUS만의 냉각 솔루션으로, 퍼포먼스 손실 없이 10% 이상의 발열 효율을 확보했습니다.</p>
+                        <ul>
+                            <li>트라이펜 디자인과 0dB Ambient 모드</li>
+                            <li>실시간 AI 열제어 및 팬 커브 커스터마이징</li>
+                            <li>Armoury Crate Studio와 연동되는 멀티 프로필</li>
+                        </ul>
+                        <a href="#" class="inline-link">기술 자세히 보기</a>
+                    </div>
+                    <div class="innovation-card stack">
+                        <article>
+                            <div class="eyebrow">Collaboration</div>
+                            <h4>ASUS x NVIDIA Studio</h4>
+                            <p>크리에이터 워크플로에 최적화된 GPU 가속과 Studio 드라이버를 통해 3D 렌더링과 영상 편집을 더욱 빠르게.</p>
+                            <a href="#" class="inline-link">파트너십 스토리</a>
+                        </article>
+                        <article>
+                            <div class="eyebrow">Sustainability</div>
+                            <h4>RE: ASUS Circular Design</h4>
+                            <p>재활용 알루미늄과 FSC 인증 패키지, 그리고 MyASUS Care+의 리퍼브 프로그램으로 지속 가능한 제품 여정을 완성했습니다.</p>
+                            <a href="#" class="inline-link">지속가능성 리포트</a>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section id="hot-deals" class="section">
+                <div class="container">
+                <div class="section-heading center">
+                    <h2>핫 딜 상품</h2>
+                    <p>지금 가장 인기 있는 ASUS 에스토어 한정 혜택을 확인하세요.</p>
+                </div>
+                <nav class="tab-nav">
+                    <button class="tab active">
+                        <i class="fa-solid fa-laptop"></i>
+                        <span>Laptops</span>
+                    </button>
+                    <button class="tab">
+                        <i class="fa-solid fa-display"></i>
+                        <span>Displays / Desktops</span>
+                    </button>
+                    <button class="tab">
+                        <i class="fa-solid fa-headphones-simple"></i>
+                        <span>Accessories</span>
+                    </button>
+                    <button class="tab">
+                        <i class="fa-solid fa-tags"></i>
+                        <span>See All Deals</span>
+                    </button>
+                </nav>
+                <div class="hotdeal-carousel carousel-shell">
+                    <button class="carousel-btn prev" type="button" aria-label="이전 상품 보기">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <div class="carousel-track hotdeal-track">
+                    <article class="hotdeal-card">
+                        <div class="card-header">
+                            <div class="badge-set">
+                                <span class="badge new">New</span>
+                                <span class="badge deal">Deal</span>
+                            </div>
+                            <img src="imges/slider_01.jpg" alt="ROG Zephyrus G16">
+                        </div>
+                        <div class="card-body">
+                            <h3>ROG Zephyrus G16 (2025)</h3>
+                            <p class="model">GU605CX-QR123W</p>
+                            <div class="price-wrap">
+                                <div class="estore">ASUS estore 가격</div>
+                                <div class="price">₩7,299,000</div>
+                                <div class="original">₩7,499,000</div>
+                                <div class="discount">할인가 ₩200,000</div>
+                            </div>
+                            <ul class="spec-list">
+                                <li>Windows 11 Home</li>
+                                <li>NVIDIA® GeForce RTX™ 5090 Laptop GPU</li>
+                                <li>Intel® Core™ Ultra 9 Processor 285H</li>
+                                <li>16″ 2.5K OLED 240Hz ROG Nebula 디스플레이</li>
+                                <li>2TB M.2 NVMe™ PCIe® 4.0 SSD</li>
+                            </ul>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#" class="ghost-btn">간략히 보기</a>
+                            <div class="cta-group">
+                                <a href="#" class="primary-btn">구매하기</a>
+                                <a href="#" class="outline-btn">자세히 알아보기</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="hotdeal-card">
+                        <div class="card-header">
+                            <div class="badge-set">
+                                <span class="badge new">New</span>
+                                <span class="badge deal">Deal</span>
+                            </div>
+                            <img src="imges/slider_02.jpg" alt="ROG Zephyrus G16">
+                        </div>
+                        <div class="card-body">
+                            <h3>ROG Zephyrus G16 (2025)</h3>
+                            <p class="model">GU605CX-QR109W</p>
+                            <div class="price-wrap">
+                                <div class="estore">ASUS estore 가격</div>
+                                <div class="price">₩7,299,000</div>
+                                <div class="original">₩7,499,000</div>
+                                <div class="discount">할인가 ₩200,000</div>
+                            </div>
+                            <ul class="spec-list">
+                                <li>Windows 11 Home</li>
+                                <li>NVIDIA® GeForce RTX™ 5090 Laptop GPU</li>
+                                <li>Intel® Core™ Ultra 9 Processor 285H</li>
+                                <li>16″ 2.5K OLED 240Hz ROG Nebula 디스플레이</li>
+                                <li>2TB M.2 NVMe™ PCIe® 4.0 SSD</li>
+                            </ul>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#" class="ghost-btn">간략히 보기</a>
+                            <div class="cta-group">
+                                <a href="#" class="primary-btn">구매하기</a>
+                                <a href="#" class="outline-btn">자세히 알아보기</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="hotdeal-card">
+                        <div class="card-header">
+                            <div class="badge-set">
+                                <span class="badge new">New</span>
+                                <span class="badge deal">Deal</span>
+                            </div>
+                            <img src="imges/slider_03.jpg" alt="ROG Zephyrus G16">
+                        </div>
+                        <div class="card-body">
+                            <h3>ROG Zephyrus G16 (2025)</h3>
+                            <p class="model">GU605CW-QR116W</p>
+                            <div class="price-wrap">
+                                <div class="estore">ASUS estore 가격</div>
+                                <div class="price">₩5,199,000</div>
+                                <div class="original">₩5,399,000</div>
+                                <div class="discount">할인가 ₩200,000</div>
+                            </div>
+                            <ul class="spec-list">
+                                <li>Windows 11 Home</li>
+                                <li>NVIDIA® GeForce RTX™ 5080 Laptop GPU</li>
+                                <li>Intel® Core™ Ultra 9 Processor 285H</li>
+                                <li>16″ 2.5K OLED 240Hz ROG Nebula 디스플레이</li>
+                                <li>2TB M.2 NVMe™ PCIe® 4.0 SSD</li>
+                            </ul>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#" class="ghost-btn">간략히 보기</a>
+                            <div class="cta-group">
+                                <a href="#" class="primary-btn">구매하기</a>
+                                <a href="#" class="outline-btn">자세히 알아보기</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="hotdeal-card">
+                        <div class="card-header">
+                            <div class="badge-set">
+                                <span class="badge new">New</span>
+                                <span class="badge deal">Deal</span>
+                            </div>
+                            <img src="imges/slider_04.jpg" alt="ROG Zephyrus G16">
+                        </div>
+                        <div class="card-body">
+                            <h3>ROG Zephyrus G16 (2025)</h3>
+                            <p class="model">GU605CW-QR115W</p>
+                            <div class="price-wrap">
+                                <div class="estore">ASUS estore 가격</div>
+                                <div class="price">₩5,199,000</div>
+                                <div class="original">₩5,399,000</div>
+                                <div class="discount">할인가 ₩200,000</div>
+                            </div>
+                            <ul class="spec-list">
+                                <li>Windows 11 Home</li>
+                                <li>NVIDIA® GeForce RTX™ 5080 Laptop GPU</li>
+                                <li>Intel® Core™ Ultra 9 Processor 285H</li>
+                                <li>16″ 2.5K OLED 240Hz ROG Nebula 디스플레이</li>
+                                <li>1TB M.2 NVMe™ PCIe® 4.0 SSD</li>
+                            </ul>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#" class="ghost-btn">간략히 보기</a>
+                            <div class="cta-group">
+                                <a href="#" class="primary-btn">구매하기</a>
+                                <a href="#" class="outline-btn">자세히 알아보기</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="hotdeal-card">
+                        <div class="card-header">
+                            <div class="badge-set">
+                                <span class="badge new">New</span>
+                                <span class="badge deal">Deal</span>
+                            </div>
+                            <img src="imges/slider_05.jpg" alt="ROG Zephyrus G16">
+                        </div>
+                        <div class="card-body">
+                            <h3>ROG Zephyrus G16 (2025)</h3>
+                            <p class="model">GU605CR-QR153W</p>
+                            <div class="price-wrap">
+                                <div class="estore">ASUS estore 가격</div>
+                                <div class="price">₩4,329,000</div>
+                                <div class="original">₩4,399,000</div>
+                                <div class="discount">할인가 ₩70,000</div>
+                            </div>
+                            <ul class="spec-list">
+                                <li>Windows 11 Home</li>
+                                <li>NVIDIA® GeForce RTX™ 5070 Ti Laptop GPU</li>
+                                <li>Intel® Core™ Ultra 9 Processor 285H</li>
+                                <li>16″ 2.5K OLED 240Hz ROG Nebula 디스플레이</li>
+                                <li>1TB M.2 NVMe™ PCIe® 4.0 SSD</li>
+                            </ul>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#" class="ghost-btn">간략히 보기</a>
+                            <div class="cta-group">
+                                <a href="#" class="primary-btn">구매하기</a>
+                                <a href="#" class="outline-btn">자세히 알아보기</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="hotdeal-card">
+                        <div class="card-header">
+                            <div class="badge-set">
+                                <span class="badge new">New</span>
+                                <span class="badge deal">Deal</span>
+                            </div>
+                            <img src="imges/slider_01.jpg" alt="ROG Zephyrus G16">
+                        </div>
+                        <div class="card-body">
+                            <h3>ROG Zephyrus G16 (2025)</h3>
+                            <p class="model">GU605CR-QR152W</p>
+                            <div class="price-wrap">
+                                <div class="estore">ASUS estore 가격</div>
+                                <div class="price">₩4,329,000</div>
+                                <div class="original">₩4,399,000</div>
+                                <div class="discount">할인가 ₩70,000</div>
+                            </div>
+                            <ul class="spec-list">
+                                <li>Windows 11 Home</li>
+                                <li>NVIDIA® GeForce RTX™ 5070 Ti Laptop GPU</li>
+                                <li>Intel® Core™ Ultra 7 Processor 265H</li>
+                                <li>16″ 2.5K OLED 240Hz ROG Nebula 디스플레이</li>
+                                <li>1TB M.2 NVMe™ PCIe® 4.0 SSD</li>
+                            </ul>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#" class="ghost-btn">간략히 보기</a>
+                            <div class="cta-group">
+                                <a href="#" class="primary-btn">구매하기</a>
+                                <a href="#" class="outline-btn">자세히 알아보기</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="hotdeal-card">
+                        <div class="card-header">
+                            <div class="badge-set">
+                                <span class="badge new">New</span>
+                                <span class="badge deal">Deal</span>
+                            </div>
+                            <img src="imges/slider_02.jpg" alt="ROG Zephyrus G16">
+                        </div>
+                        <div class="card-body">
+                            <h3>ROG Zephyrus G16 (2025)</h3>
+                            <p class="model">GU605CR-QR151W</p>
+                            <div class="price-wrap">
+                                <div class="estore">ASUS estore 가격</div>
+                                <div class="price">₩3,999,000</div>
+                                <div class="original">₩4,199,000</div>
+                                <div class="discount">할인가 ₩200,000</div>
+                            </div>
+                            <ul class="spec-list">
+                                <li>Windows 11 Home</li>
+                                <li>NVIDIA® GeForce RTX™ 4060 Laptop GPU</li>
+                                <li>Intel® Core™ Ultra 7 Processor 155H</li>
+                                <li>16″ 2.5K OLED 240Hz ROG Nebula 디스플레이</li>
+                                <li>1TB M.2 NVMe™ PCIe® 4.0 SSD</li>
+                            </ul>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#" class="ghost-btn">간략히 보기</a>
+                            <div class="cta-group">
+                                <a href="#" class="primary-btn">구매하기</a>
+                                <a href="#" class="outline-btn">자세히 알아보기</a>
+                            </div>
+                        </div>
+                    </article>
+                    </div>
+                    <button class="carousel-btn next" type="button" aria-label="다음 상품 보기">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+                </div>
+            </section>
+
+            <section id="campaigns" class="section">
+                <div class="container">
+                <div class="section-heading with-action">
+                    <div class="heading-group">
+                        <span class="eyebrow">브랜드 인사이트</span>
+                        <h2>캠페인 및 이벤트</h2>
+                        <p>ASUS가 준비한 최신 프로모션과 스페셜 콘텐츠를 확인하세요.</p>
+                    </div>
+                    <a href="#" class="view-all">
+                        모두 보기
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+                <div class="campaign-carousel carousel-shell">
+                    <button class="carousel-btn prev" type="button" aria-label="이전 이벤트 보기">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <div class="carousel-track campaign-track">
+                        <article class="campaign-card">
+                            <div class="thumb">
+                                <img src="imges/slider_02.jpg" alt="ASUS ExpertBook 캠페인">
+                                <span class="campaign-badge">Campaign</span>
+                            </div>
+                            <div class="campaign-body">
+                                <h3>ASUS ExpertBook X 스타트업 파트너십</h3>
+                                <p>스타트업을 위한 생산성 패키지와 전용 컨설팅을 제공하는 한정 프로모션.</p>
+                                <div class="campaign-meta">
+                                    <span class="date">2025.02.28까지</span>
+                                    <span class="tag">Business</span>
+                                </div>
+                                <a href="#" class="campaign-link">자세히 보기</a>
+                            </div>
+                        </article>
+                        <article class="campaign-card">
+                            <div class="thumb">
+                                <img src="imges/slider_04.jpg" alt="ASUS 신규 회원 이벤트">
+                                <span class="campaign-badge">Welcome</span>
+                            </div>
+                            <div class="campaign-body">
+                                <h3>MyASUS 신규 회원 10만 쿠폰팩</h3>
+                                <p>회원 가입만 해도 액세서리 할인과 보증 연장 혜택을 동시에 받아보세요.</p>
+                                <div class="campaign-meta">
+                                    <span class="date">선착순 3,000명</span>
+                                    <span class="tag">Membership</span>
+                                </div>
+                                <a href="#" class="campaign-link">쿠폰 받기</a>
+                            </div>
+                        </article>
+                        <article class="campaign-card">
+                            <div class="thumb">
+                                <img src="imges/slider_05.jpg" alt="ROG 게임 번들 이벤트">
+                                <span class="campaign-badge">Event</span>
+                            </div>
+                            <div class="campaign-body">
+                                <h3>ROG x Steam 게임 번들 페스티벌</h3>
+                                <p>ROG 노트북 구매 시 AAA 게임 번들과 Armory Crate 테마를 무료 제공.</p>
+                                <div class="campaign-meta">
+                                    <span class="date">2025.03.15까지</span>
+                                    <span class="tag">Gaming</span>
+                                </div>
+                                <a href="#" class="campaign-link">이벤트 참여</a>
+                            </div>
+                        </article>
+                        <article class="campaign-card">
+                            <div class="thumb">
+                                <img src="imges/slider_03.jpg" alt="ASUS ProArt 워크숍">
+                                <span class="campaign-badge">Workshop</span>
+                            </div>
+                            <div class="campaign-body">
+                                <h3>ASUS ProArt 크리에이터 워크숍</h3>
+                                <p>프로 작가와 함께하는 컬러 매니지먼트 클래스와 현장 실습 세션을 만나보세요.</p>
+                                <div class="campaign-meta">
+                                    <span class="date">2025.01.25 | 서울</span>
+                                    <span class="tag">Creator</span>
+                                </div>
+                                <a href="#" class="campaign-link">참가 신청</a>
+                            </div>
+                        </article>
+                    </div>
+                    <button class="carousel-btn next" type="button" aria-label="다음 이벤트 보기">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+                </div>
+            </section>
+
+            <section id="experience" class="section">
+                <div class="container">
+                    <div class="experience-wrap">
+                        <div class="experience-text">
+                            <span class="eyebrow">Connected Services</span>
+                            <h2>ASUS 에코시스템 경험</h2>
+                            <p>디바이스와 서비스, 커뮤니티를 하나의 여정으로 연결하여 일상 속 경험을 확장합니다.</p>
+                            <ul>
+                                <li>MyASUS와 Link to MyASUS로 기기 간 연속성 확보</li>
+                                <li>Armoury Crate와 Scenario Profiles로 작업·게임 프로필 구성</li>
+                                <li>ProArt Creator Hub로 색상과 성능을 정확하게 제어</li>
+                            </ul>
+                            <div class="cta-group">
+                                <a href="#" class="primary-btn">에코시스템 알아보기</a>
+                                <a href="#" class="outline-btn">서비스 비교</a>
+                            </div>
+                        </div>
+                        <div class="experience-grid">
+                            <article class="experience-card support-flex">
+                                <div class="icon-wrap">
+                                    <i class="fa-solid fa-laptop"></i>
+                                </div>
+                                <div class="content">
+                                    <h4>노트북 & 데스크톱</h4>
+                                    <p>게이밍, 크리에이터, 비즈니스까지 맞춤형 솔루션을 제공합니다.</p>
+                                    <a href="#">라인업 살펴보기</a>
+                                </div>
+                            </article>
+                            <article class="experience-card support-flex">
+                                <div class="icon-wrap">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+                                <div class="content">
+                                    <h4>AI APEXi 엔진</h4>
+                                    <p>AI 최적화와 냉각 제어 기술을 집약한 ASUS만의 시스템 관리 플랫폼.</p>
+                                    <a href="#">기술 알아보기</a>
+                                </div>
+                            </article>
+                            <article class="experience-card support-flex">
+                                <div class="icon-wrap">
+                                    <i class="fa-solid fa-headset"></i>
+                                </div>
+                                <div class="content">
+                                    <h4>24/7 고객 지원</h4>
+                                    <p>ASUS 고객지원 영상으로 빠르게 문제를 해결해 보세요.</p>
+                                    <a href="#">지원 센터 이동</a>
+                                </div>
+                            </article>
+                            <article class="experience-card support-flex">
+                                <div class="icon-wrap">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <div class="content">
+                                    <h4>보안 & 업데이트</h4>
+                                    <p>펌웨어 자동 업데이트와 Armory Crate Sync로 안전한 환경을 유지하세요.</p>
+                                    <a href="#">보안 알림</a>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="support" class="section">
+                <div class="container">
+                    <div class="section-heading">
+                        <h2>빠른 지원 & 리소스</h2>
+                        <p>필요한 도움을 빠르게 찾고, 전문가의 노하우를 통해 디바이스 가치를 높이세요.</p>
+                    </div>
+                    <div class="support-grid">
+                        <article class="support-card">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                            <h4>제품 등록</h4>
+                            <p>구매한 기기를 등록하고 보증 연장 혜택과 맞춤형 알림을 받으세요.</p>
+                            <a href="#" class="inline-link">등록하기</a>
+                        </article>
+                        <article class="support-card">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <h4>드라이버 & 툴</h4>
+                            <p>최신 펌웨어와 소프트웨어를 내려 받아 최고의 성능을 유지하세요.</p>
+                            <a href="#" class="inline-link">다운로드 센터</a>
+                        </article>
+                        <article class="support-card">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                            <h4>ASUS 아카데미</h4>
+                            <p>전문가가 직접 전하는 활용 가이드와 워크숍 콘텐츠를 살펴보세요.</p>
+                            <a href="#" class="inline-link">클래스 보기</a>
+                        </article>
+                        <article class="support-card">
+                            <i class="fa-solid fa-comments"></i>
+                            <h4>커뮤니티</h4>
+                            <p>사용자와 전문가가 함께하는 ROG Forum과 ProArt 커뮤니티에 참여하세요.</p>
+                            <a href="#" class="inline-link">커뮤니티 가입</a>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer id="footer">
+            <div class="footer-wrap container">
+                <div class="footer-brand">
+                    <img src="imges/footer_logo.png" alt="ASUS">
+                    <p>In Search of Incredible</p>
+                </div>
+                <div class="footer-links">
+                    <div>
+                        <h5>제품</h5>
+                        <a href="#">ROG</a>
+                        <a href="#">TUF Gaming</a>
+                        <a href="#">Zenbook</a>
+                        <a href="#">ProArt</a>
+                    </div>
+                    <div>
+                        <h5>서비스</h5>
+                        <a href="#">MyASUS</a>
+                        <a href="#">ASUS Store</a>
+                        <a href="#">ASUS Business</a>
+                        <a href="#">교육 솔루션</a>
+                    </div>
+                    <div>
+                        <h5>고객 지원</h5>
+                        <a href="#">제품 등록</a>
+                        <a href="#">보증 정책</a>
+                        <a href="#">고객 센터</a>
+                        <a href="#">FAQ</a>
+                    </div>
+                </div>
+                <div class="footer-social">
+                    <h5>팔로우</h5>
+                    <div class="icons">
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 ASUSTeK Computer Inc. All rights reserved.</p>
+                <div class="policy">
+                    <a href="#">개인정보처리방침</a>
+                    <a href="#">이용약관</a>
+                    <a href="#">쿠키 설정</a>
+                </div>
+            </div>
+        </footer>
+        <!--    footer    -->
+
+    </div>
+</body>
+</html>

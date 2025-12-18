@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>왓챠</title>
+      <link rel="icon" type="image/png" href="wimg/popicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" >
+     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+          *{margin: 0;padding: 0;
+            background: black;
+            color: #fff;
+        box-sizing: border-box;}
+          a{text-decoration: none;}
+          li{list-style: none;}
+          h3{font-size: 2rem;}
+        .menu{width: 100%;
+            height: 150px;
+            display: flex;  
+            align-items: center;  
+            justify-content: space-around;
+            }
+          .logo-menu{
+            display: flex;
+            align-items: center;
+            padding-right: 500px;
+          }
+           .logo-menu li a{ 
+                color: rgba(217, 217, 217, 0.5);    
+            }
+            .logo-menu li a:hover{
+                color: rgba(217, 217, 217, 0.5); 
+                border-bottom: 2px solid rgba(217, 217, 217, 0.5); 
+                padding-bottom: 8px; 
+            }
+
+         
+          .menu ul{
+            display: flex;
+          }
+         .menu ul li{
+            padding-left: 70px;
+            }  
+
+            .logo{
+            color: #EB125B;
+            font-size: 2rem;
+         }  
+
+            .menu .box-ul{float: right;}
+            .input01{
+              padding-left: 33px;
+                font-size: 0.85rem;
+            background: #FFF8F8 url(wimg/Group\ 46.svg );
+                background-repeat: no-repeat;
+                height: 40px;
+                width: 200px;
+                border: 0;
+                border-radius: 5px;
+                color: rgba(0,0,0,0.5);
+                border:0;
+                background-position: left ;
+                 background-position: 5px center ;
+                background-size: 23px 23px;      
+            }
+            .input01::placeholder {
+               color: rgba(0, 0, 0, 0.5);; 
+               opacity: 1;  
+            }
+
+            
+            .logo-menu li a{ 
+                color: rgba(217, 217, 217, 0.5);
+
+            }
+.box-ul {
+    display: flex;
+    align-items: center;
+   
+}
+          .box-ul li:nth-child(2) {
+        width: 35px;  
+        height: 35px;
+        background: url(wimg/top-icon.svg) no-repeat center center; 
+        background-size: contain; 
+        margin-left:  60px;
+}
+
+          
+         .menu3{
+            width: 140px;
+            height: 40px;
+            background: #EB125B;
+            border-radius: 10px;
+            
+         }   
+         .box-ul li:last-child{
+            text-align: center;
+            line-height: 40px;
+          
+         }
+
+          .box-ul li:nth-child(2){
+            font-size: 2rem;
+          }
+    .mov ul li a{
+        display: flex;
+        justify-content: center; 
+        align-items: center;
+        font-size: 0.95rem;
+        width: 105px;
+        height: 45px;
+        border: 1px solid #fff;
+        border-radius: 50px;
+        text-align: center;
+        box-sizing: border-box;
+        margin-right: 20px;
+        margin-top: 50px;  
+        margin-bottom:50px ; 
+             
+    }
+    .mov ul li a:hover{
+        background: #fff;
+        color: #000;
+     }
+  
+
+  .mov ul{
+    display: flex;
+    gap: 10px;
+    justify-content:start;
+     align-items: center;
+    } 
+    h3{
+      margin-left:100px;
+      font-size: 1.5rem;}
+    
+
+    .mov{  padding-left: 100px;
+        
+      }
+      
+
+  
+     
+
+.liast {
+  display: flex;          
+  flex-wrap: wrap;       
+  justify-content: space-between; 
+  list-style: none;
+    width: 50%; 
+}
+
+.liast li {
+    width: 45%;         
+  display: flex;          
+  align-items: center;    
+  margin-bottom: 10px;
+  color: #fff;
+  font-size: 1rem;
+    opacity: 0.5;
+}
+
+.liast li span{
+  color: #EB125B;        
+  margin-right: 8px;
+  font-size: 1.7rem;
+ 
+}
+
+.liast li  a {
+  color: #fff;
+  text-decoration: none;
+   font-size: 1.3rem;
+   display: block;
+  
+}
+
+ 
+  
+    .liast-se {
+  display: flex;                 
+  justify-content: space-between;
+  align-items: flex-start;       
+  margin: 0 100px;               
+  gap: 80px;                     
+}
+
+.liast li:hover{
+  font-weight: bold;
+  opacity: 1;
+}
+
+.se-img {
+ 
+  width: 600px;
+  height: 600px;
+  border-radius: 10px;
+  position: absolute;
+  top: 150px;
+  right: 100px;
+  overflow: hidden;
+  background-size: cover;        /* 이미지 꽉 채우기 */
+  background-position: center;   /* 중앙 정렬 */
+  background-repeat: no-repeat;  /* 반복 없음 */
+}
+
+
+ .list li{
+  opacity: 0.5;
+ }
+ .list li:hover{
+  opacity: 1;
+ }
+  .list h3{
+              
+                /* background: red; */
+                margin-top: 300px;
+                text-align: left;
+                margin-bottom: 20px;   
+                margin-left: 20px; 
+            }
+            
+            .list{
+                width: 91%;
+                margin: auto;
+                /* background: red; */
+            }
+            .list ul{
+                width: 100%;
+                overflow: hidden;
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+                /* background: red; */
+            }
+            .list ul li{
+                width: calc(100% - 100px);
+                border-radius: 17px;
+            }
+           
+          
+            .list ul li img{
+                width: 400px;
+                height: 250px;
+                object-fit: cover;border-radius: 17px;
+            }        
+            .list6 ul li{
+                width: calc(100% - 50px)/4;
+                border-radius: 17px;}
+            .list6 ul li img{
+                width: 400px;
+                height: 400px;
+                object-fit: cover;border-radius: 17px;
+            }
+            /* -------------------- footer -------------------- */
+footer {
+  width: 100%;
+  background: #000;
+  color: #aaa;
+  font-size: 0.85rem;
+  line-height: 1.8;
+  padding: 50px 0;
+  display: flex;
+  justify-content: center; 
+  margin-top: 100px; 
+}
+footer .footer-inner {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: transparent;  
+}
+/* 왼쪽 텍스트 영역 */
+footer .footer-text {
+  max-width: 900px;
+  background: transparent;
+  margin-left: 100px;
+}
+footer .footer-text p,
+footer .footer-text a {
+  color: #aaa;
+  background: transparent;
+}
+footer .footer-text a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 5px;
+}
+footer .footer-text a:hover {
+  text-decoration: underline;
+}
+/* 오른쪽 SNS 아이콘 */
+footer .footer-icon {
+  display: flex;
+  gap: 15px;
+  background: transparent;  
+ padding-right: 100px;
+}
+footer .footer-icon img {
+  width: 50px;
+  height: 50px;
+  padding: 3px;
+  opacity: 0.7;
+  transition: 0.3s;
+  background: transparent;
+  margin-top: 100px;
+}
+footer .footer-icon img:hover {
+  opacity: 1;
+}
+
+ .con-infor{
+        width: 100%;
+        height: 600px;
+        background: url(wimg/big.jpg) no-repeat center / cover;
+        background-attachment: fixed;
+        position: relative;
+        margin-top: 100px;
+    }
+     </style>
+</head>
+<body>
+    <header>
+        <div class="menu">
+            <div class="logo-menu">
+            <h2 class="logo">WATCHA</h2>
+                <ul>
+                    <li><a href="pop.html" class="fff">구독</a></li>
+                    <li><a href="#">개별구매</a></li>
+                    <li><a href="#">키즈</a></li>
+                    <li><a href="#">왓챠파티</a></li>               
+                </ul>
+            </div>
+            <div class="login-menu">
+                <ul class="box-ul">
+                    <li><input type="search"  placeholder="오늘은 가족 어떠세요?" class="input01"></li>
+                    <li><a href="#"></a></li>
+                    <li><a href="#"> <div class="menu3">로그인/회원가입</div></a></li>
+                </ul>
+            </div>
+       
+        </div>
+    </header>
+
+     <section class="mov-se">
+      <h3>인기 검색어 TOP10</h3>
+         <div class="mov">
+            <ul>
+            <li><a href="#">전체</a></li>
+            <li><a href="#">영화</a></li>
+            <li><a href="#">시리즈</a></li>
+            <li><a href="#">베리어프리</a></li>
+            </ul>
+        </div>
+     </section>
+
+     <section class="liast-se">
+      <ul class="liast">
+        <li><span>1</span><a href="#none">귀멸의 칼날 1기</a></li>
+        <li><span>6</span><a href="#none">강철의 연금술사</a></li>
+        <li><span>2</span><a href="#none">존 말코비치 되기</a></li>
+        <li><span>7</span><a href="#none">오징어 게임3</a></li>
+        <li><span>3</span><a href="#none">체인소 맨</a></li>
+        <li><span>8</span><a href="#none">사랑의 찬가</a></li>
+        <li><span>4</span><a href="#none">좋좋소</a></li>
+        <li><span>9</span><a href="#none">절요</a></li>
+        <li><span>5</span><a href="#none">시맨틱 에러</a></li> 
+        <li><span>10</span><a href="#none">비밀사이</a></li>
+      </ul>
+      <div class="se-img"  data-aos="fade-up"></div>
+     </section>
+      <div class="list list6">
+             <h3>인기</h3>
+            <ul>
+                <li><a href="#none"><img src="wimg/pop2.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/pop2-1.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/pop2-2.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/pop2-3.svg" alt=""></a></li>
+            </ul>
+        </div><!--list list1-->
+        <div class="list list1">
+             <h3>비디오 장르</h3>
+            <ul>
+                <li><a href="#none"><img src="wimg/pop2-4.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/pop2-5.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/pop2-6.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/pop2-7.svg" alt=""></a></li>
+               
+            </ul>
+        </div><!--list list1-->
+        <div class="list list1">
+             <h3>인기 추천 장르</h3>
+            <ul>
+                <li><a href="#none"><img src="wimg/pop2-8.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/pop2-9.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/pop2-10.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/pop2-11.svg" alt=""></a></li>
+                
+            </ul>
+    <div class="con-infor">
+    </div>
+        </div><!--list list1-->
+                <div class="list list1">
+             <h3>새로 올라온 콘텐츠</h3>
+            <ul>
+                <li><a href="#none"><img src="wimg/pop2-12.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/pop2-13.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/pop2-14.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/pop2-15.svg" alt=""></a></li>
+              
+                
+            
+            </ul>
+        </div><!--list list1-->
+        <div class="list list1">
+             <h3>다시보기 좋은 명작</h3>
+             <ul>
+                <li><a href="#none"><img src="wimg/pop2-16.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/pop2-17.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/pop2-18.svg" alt=""></a></li>
+                <li><a href="#none"><img src="wimg/pop2-19.svg" alt=""></a></li>
+                
+            </ul>
+        </div><!--list list1-->   
+</section>
+     <footer>
+  <div class="footer-inner">
+    <div class="footer-text">
+      <p>
+        <a href="#">왓챠피디아 서비스 이용 약관</a> |
+        <a href="#">개인정보 처리 방침</a> |
+        <a href="#">왓챠 서비스 이용 약관</a> |
+        <a href="#">청소년 보호정책</a> |
+        <a href="#">고객센터</a> |
+        <a href="#">채용정보</a>
+      </p>
+      <p>고객센터(이용 및 결제 문의): cs@watcha.co.kr / 02-515-9985 (유료)</p>
+      <p>광고 문의: ad-sales@watcha.com / 최신 광고 소개서</p>
+      <p>제휴 및 대외 협력: https://watcha.team/contact</p>
+      <p>B2B 구독권 구매 문의: b2b-sales@watcha.com</p>
+      <p>주식회사 왓챠 | 대표 박태훈 | 서울특별시 서초구 강남대로 343 신덕빌딩 3층</p>
+      <p>사업자등록번호 211-88-66013 | 통신판매업 신고번호 제2019-서울서초-0965호</p>
+      <p>호스팅 서비스 제공자: 아마존웹서비스코리아 유한회사</p>
+      <p style="margin-top:10px; color:#666;">WATCHA Copyright © 2025 by Watcha, Inc. All rights reserved.</p>
+    </div>
+    <div class="footer-icon">
+      <img src="wimg/icon.svg" alt="">      
+      <img src="wimg/icon2.svg" alt="">      
+      <img src="wimg/icon3.svg" alt="">      
+    </div>
+  </div>
+</footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+const images = [
+  "wimg/big.jpg",
+  "wimg/big2-1.jpg",
+  "wimg/big3.jpg"
+];
+
+let index = 0;
+const seImg = document.querySelector('.se-img');
+
+function changeImage() {
+  index = (index + 1) % images.length;
+
+  // 새 배경 div 생성
+  const newImg = document.createElement('div');
+  newImg.style.backgroundImage = `url(${images[index]})`;
+  newImg.style.position = 'absolute';
+  newImg.style.top = '0';
+  newImg.style.left = '0';
+  newImg.style.width = '100%';
+  newImg.style.height = '100%';
+  newImg.style.borderRadius = '10px';
+  newImg.style.backgroundSize = 'cover';       
+  newImg.style.backgroundPosition = 'center';  
+  newImg.style.backgroundRepeat = 'no-repeat';
+  newImg.style.opacity = 0;
+  newImg.style.transition = 'opacity 1s ease-in-out';
+
+  seImg.appendChild(newImg);
+
+  setTimeout(() => { newImg.style.opacity = 1; }, 50);
+
+  setTimeout(() => {
+    const children = seImg.querySelectorAll('div');
+    if(children.length > 1) seImg.removeChild(children[0]);
+  }, 1050);
+}
+
+// 초기 이미지 설정
+seImg.style.backgroundImage = `url(${images[0]})`;
+seImg.style.backgroundSize = 'cover';
+seImg.style.backgroundPosition = 'center';
+seImg.style.backgroundRepeat = 'no-repeat';
+
+// 3초마다 이미지 변경
+setInterval(changeImage, 3000);
+
+</script>
+</body>
+
+</html>

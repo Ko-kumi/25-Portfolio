@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI/UX 프로젝트 상세 - 디자인 포트폴리오</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJc5nF1A3nJt3A9fI51kPjD8y5T6o+Wk3E+rK85p6/B/8uF4F5p6j6w=" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcfaf8; /* 배경색 */
+            color: #443a39; /* 기본 텍스트 색상 */
+        }
+        .detail-header {
+            background-color: #524d47;
+            color: #b8c1c9;
+        }
+        .project-image {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-image:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+        /* 버튼 스타일 */
+        .back-button {
+            background-color: #7a6a62;
+            transition: background-color 0.2s;
+        }
+        .back-button:hover {
+            background-color: #9b5f5f;
+        }
+        .project-summary-box {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="detail-header p-4 shadow-md">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold">UI/UX 프로젝트 상세</h1>
+            <a href="PO" class="back-button text-sm text-white py-2 px-4 rounded-full font-medium">
+                <i class="fas fa-arrow-left mr-2"></i>포트폴리오 홈
+            </a>
+        </div>
+    </header>
+    
+    <main class="max-w-6xl mx-auto py-12 px-6">
+
+        <section class="mb-12 text-center">
+            <h2 class="text-5xl font-extrabold mb-4">UI/UX 디자인 작업물</h2>
+            <p class="text-xl text-gray-600">사용자 경험 개선을 위한 두 가지 핵심 프로젝트</p>
+            <div class="w-20 h-1 bg-[#7a6a62] mx-auto my-6 rounded"></div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            
+            <div class="project-summary-box">
+                <h3 class="text-3xl font-bold mb-4 text-[#645049] border-b pb-2">✅ 프로젝트 1: 모바일 쇼핑 앱 리뉴얼</h3>
+                
+                <a href="https://www.figma.com/file/project1_link" target="_blank" class="block project-image bg-white rounded-xl shadow-lg hover:shadow-xl overflow-hidden mb-4">
+                     
+                    <img src="uiux_project1_main.jpg" alt="모바일 쇼핑 앱 리디자인 메인 화면" class="w-full h-auto object-cover border-b">
+                </a>
+                
+                <h4 class="text-xl font-semibold mb-2">핵심 목표 및 결과</h4>
+                <p class="text-base leading-relaxed text-gray-700">
+                    기존 앱의 복잡한 **정보 구조**를 개편하고, 사용자 테스트를 통해 도출된 불편 요소를 제거했습니다. 
+                    **개인화된 추천 시스템 UI**를 도입하여 고객당 평균 구매 횟수를 증가시키는 데 기여했습니다.
+                </p>
+                <div class="mt-4 text-sm text-gray-500">
+                    <p><i class="fas fa-tools mr-2"></i>주요 툴: Figma, Sketch</p>
+                    <p><i class="fas fa-calendar-alt mr-2"></i>기간: 2024년 1월 ~ 4월</p>
+                </div>
+            </div>
+
+            <div class="project-summary-box">
+                <h3 class="text-3xl font-bold mb-4 text-[#645049] border-b pb-2">📊 프로젝트 2: 데이터 분석 대시보드 UX</h3>
+                
+                <a href="https://www.figma.com/file/project2_link" target="_blank" class="block project-image bg-white rounded-xl shadow-lg hover:shadow-xl overflow-hidden mb-4">
+                    
+
+[Image of Data analytics dashboard UI]
+
+                    <img src="uiux_project2_main.jpg" alt="데이터 분석 대시보드 디자인" class="w-full h-auto object-cover border-b">
+                </a>
+                
+                <h4 class="text-xl font-semibold mb-2">핵심 목표 및 결과</h4>
+                <p class="text-base leading-relaxed text-gray-700">
+                    복잡한 **데이터 시각화**를 직관적으로 이해할 수 있도록 **다크 모드**를 기본으로 설계했습니다. 
+                    사용자가 필요한 정보를 빠르게 찾고 필터링할 수 있도록 **네비게이션 효율성**을 중점으로 개선했습니다.
+                </p>
+                <div class="mt-4 text-sm text-gray-500">
+                    <p><i class="fas fa-tools mr-2"></i>주요 툴: Figma, Illustrator</p>
+                    <p><i class="fas fa-calendar-alt mr-2"></i>기간: 2023년 10월 ~ 12월</p>
+                </div>
+            </div>
+            
+        </section>
+        
+        <section class="mt-16 text-center">
+            <h3 class="text-3xl font-bold mb-4">자세한 내용은 링크를 통해 확인하세요</h3>
+            <a href="메인포트폴리오파일명.html" class="back-button text-white py-3 px-8 rounded-full text-lg font-semibold shadow-md inline-block hover:shadow-lg transition duration-200">
+                <i class="fas fa-home mr-2"></i>다른 포트폴리오 보기
+            </a>
+        </section>
+
+    </main>
+
+    </body>
+</html>

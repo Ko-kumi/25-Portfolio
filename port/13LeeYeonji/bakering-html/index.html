@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="이연지 개인 포트폴리오">
+    <meta property="og:description" content="ui, ux, web, homepage 개인용 포트폴리오입니다.">
+    <link rel=" shortcut icon " href="images/f-logo.png" >
+    <link rel="icon" href="images/f-logo.png">
+    <meta property="og:url" content="https://popo064321.naru.pub/bakering-html/index.html">
+    <title>베이킹 클래스 스튜디오</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    </head>
+
+    <style>
+        @font-face {
+            font-family: 'NanumSquareRound';
+            src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_two@1.0/NanumSquareRound.woff') format('woff');
+            font-weight: normal;
+            font-display: swap;
+        }
+
+        body {
+            font-family: 'NanumSquareRound', sans-serif;
+        }
+    </style>
+
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <img src="images/logo-dark.png" alt="로고">
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#vision">클래스 비전</a></li>
+                    <li><a href="#why-us">함께하는 이유</a></li>
+                    <li><a href="#works">작품들</a></li>
+                    <li><a href="#plans">수강신청</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="banner">
+                <picture>
+                    <source srcset="images/banner.png" media="(max-width: 768px)">
+                    
+                    <img src="images/banner-small.png" alt="배너">
+                </picture>
+            </div>
+        </section>
+
+        <section id="vision" class="vision-section container" data-aos="fade-up">
+            <h3 class="section-title">우리의 클래스 비전</h3>
+            <p class="section-description">베이킹은 단순한 요리가 아닙니다. 정성과 사랑, 그리고 기술이 어우러진 예술입니다.<br>우리는 여러분이 최고의 베이커가 될 수 있도록 도와드립니다.</p>
+            <div class="vision-cards">
+                <div class="vision-card">
+                    <img src="images/saw-tooth-icon.png" class="icon-circle"></img>
+                    <h4>전문성</h4>
+                    <p>깊이 있는 이론과 실습으로<br>전문적인 기술을 익힙니다.</p>
+                </div>
+                <div class="vision-card">
+                    <img src="images/chat-icon.png" class="icon-circle"></img>
+                    <h4>소통</h4>
+                    <p>활발한 클래스 교류로 배움 외에 <br>유대 관계를 만드는 것을 목표합니다.</p>
+                </div>
+                <div class="vision-card">
+                    <img src="images/smile-icon.png" class="icon-circle"></img>
+                    <h4>즐거움</h4>
+                    <p>베이킹을 배우는 모든 순간이 <br>즐거움이 가득하도록 만듭니다.</p>
+                </div>
+                <div class="vision-card">
+                    <img src="images/idea-icon.png" class="icon-circle"></img>
+                    <h4>창의성</h4>
+                    <p>자신만의 베이킹을 통해 독창적인<br>레시피와 스타일을 연구합니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="quote-section">
+            <div class="container">
+                <blockquote>
+                    "베이킹은 과학이자 예술입니다. 정확한 기술과 창의적인 감성이 만나는 곳에서 <br> 진정한 맛과 아름다움이 탄생합니다."
+                </blockquote>
+                <p class="quote-author">셰프 신명순</p>
+                <div class="quote-nav">
+                    <a href="#" class="active"></a>
+                    <a href="#"></a>
+                    <a href="#"></a>
+                    <a href="#"></a>
+                    <a href="#"></a>
+                </div>
+            </div>
+        </section>
+
+         <!-- [시안 2] HTML: 아코디언 구조로 변경 -->
+        <section id="why-us" class="why-us-section container" data-aos="fade-up">
+            <h3 class="section-title">클래스 활동</h3>
+            <p class="section-description">획일적인 커리큘럼이 아닌, 배우는 참는 것의 의미와 즐거움을 직접 경험합니다.<br>핵심 레시피와 핵심 기술을 마스터하는 데 도움을 드립니다.</p>
+            
+            <div class="why-us-accordion">
+                <!-- 항목 1 -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <div class="icon-small orange"></div>
+                        <h4>이론 학습</h4>
+                    </div>
+                    <div class="accordion-content">
+                        <p>베이킹 기초 지식부터 재료 특성까지 이론을 익힙니다.</p>
+                        <ul>
+                            <li>재료의 기초 지식</li>
+                            <li>도구 사용법</li>
+                            <li>레시피 분석</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- 항목 2 -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <div class="icon-small purple"></div>
+                        <h4>실습 활동</h4>
+                    </div>
+                    <div class="accordion-content">
+                        <p>가장 중요한 직접 만드는 기술을 익힙니다.</p>
+                        <ul>
+                            <li>단계별 실습</li>
+                            <li>전문 강사 지도</li>
+                            <li>개인별 맞춤 지도</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- 항목 3 -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <div class="icon-small pink"></div>
+                        <h4>첨삭 & 피드백</h4>
+                    </div>
+                    <div class="accordion-content">
+                        <p>꾸준한 성장과 발전을 위해.</p>
+                        <ul>
+                            <li>품 평가</li>
+                            <li>개선점 제시</li>
+                            <li>1:1 Q&A</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="full-screen-video">
+            <img src="images/vidio.gif">
+        </div>
+
+        <section class="process-section container">
+            <h3 class="section-title">클래스 진행 과정</h3>
+            <div class="process-steps">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <h4>일정 및 신청</h4>
+                    <p>간단한 신청서 작성</p>
+                </div>
+                <div class="step-arrow"></div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <h4>레시피 선택</h4>
+                    <p>나에게 맞는 레시피</p>
+                </div>
+                <div class="step-arrow"></div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <h4>실습 진행</h4>
+                    <p>전문 강사 지도</p>
+                </div>
+                <div class="step-arrow"></div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <h4>결과 및 피드백</h4>
+                    <p>작품 평가 및 개선점</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="works" class="works-section" data-aos="fade-up">
+            <div class="container">
+                <h3 class="section-title">베이킹 작품</h3>
+                <p class="section-description">우리 클래스에서 만들 수 있는 다양한 베이킹 작품들을 만나보세요. <br>기초부터 고급까지, 여러분도 직접 만드실 수 있습니다.</p>
+                <div class="work-grid">
+                    <div class="work-card">
+                        <div class="work-image" style="background-image: url('images/bread3.png');"></div>
+                        <div class="work-info">
+                            <span class="category">베이킹</span>
+                            <h4>프렌치 마카롱</h4>
+                            <p>화려한 가나슈 필링과 쫀득한 꼬끄</p>
+                            <span class="duration">2시간</span>
+                        </div>
+                    </div>
+                    <div class="work-card">
+                        <div class="work-image" style="background-image: url('images/bread1.png');"></div>
+                        <div class="work-info">
+                            <span class="category">제빵</span>
+                            <h4>이탈리안 브레드</h4>
+                            <p>겉은 바삭하고 속은 촉촉한 이탈리안 브레드</p>
+                            <span class="duration">4시간</span>
+                        </div>
+                    </div>
+                    <div class="work-card">
+                        <div class="work-image" style="background-image: url('images/bread2.png');"></div>
+                        <div class="work-info">
+                            <span class="category">케이크</span>
+                            <h4>초콜릿 케이크</h4>
+                            <p>진한 초콜릿 맛의 부드러운 케이크</p>
+                            <span class="duration">3시간</span>
+                        </div>
+                    </div>
+                    <div class="work-card">
+                        <div class="work-image" style="background-image: url('images/bread4.png');"></div>
+                        <div class="work-info">
+                            <span class="category">제빵</span>
+                            <h4>크루아상</h4>
+                            <p>겹겹이 바삭한 황홀한 크루아상</p>
+                            <span class="duration">3시간</span>
+                        </div>
+                    </div>
+                    <div class="work-card">
+                        <div class="work-image" style="background-image: url('images/bread5.png');"></div>
+                        <div class="work-info">
+                            <span class="category">컵케이크</span>
+                            <h4>컵케이크 데코</h4>
+                            <p>귀여운 디자인의 컵케이크 만들기</p>
+                            <span class="duration">2시간</span>
+                        </div>
+                    </div>
+                    <div class="work-card">
+                        <div class="work-image" style="background-image: url('images/bread6.png');"></div>
+                        <div class="work-info">
+                            <span class="category">타르트</span>
+                            <h4>프루츠 타르트</h4>
+                            <p>상큼한 과일이 올라간 타르트</p>
+                            <span class="duration">3시간</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="supplies-section container" data-aos="fade-up">
+            <h3 class="section-title">지급품 안내</h3>
+            <p class="section-description">클래스 참여 시 제공되는 모든 도구와 재료들입니다.<br>추가 비용 없이 모든 것이 준비되어 있어요.</p>
+            <div class="supplies-grid">
+                <div class="supplies-item">
+                    <img src="images/whisk-icon.png" class="icon-small"></img>
+                    <h4>베이킹 도구</h4>
+                    <ul>
+                        <li>스탠드 믹서</li>
+                        <li>오븐 및 3단 트레이</li>
+                        <li>디지털 저울</li>
+                        <li>온도계</li>
+                        <li>계량컵/스푼 세트</li>
+                        <li>각종 몰드 및 도구</li>
+                    </ul>
+                </div>
+                <div class="supplies-item">
+                    <img src="images/powder-icon.png" class="icon-small"></img>
+                    <h4>제빵 재료</h4>
+                    <ul>
+                        <li>밀가루 (강력, 박력, 중력)</li>
+                        <li>활성 드라이 이스트</li>
+                        <li>버터 및 우유</li>
+                        <li>각종 향신료 및 첨가물</li>
+                        <li>신선한 계란</li>
+                        <li>프리미엄 초콜릿</li>
+                    </ul>
+                </div>
+                <div class="supplies-item">
+                    <img src="images/book-icon.png" class="icon-small blue"></img>
+                    <h4>학습 자료</h4>
+                    <ul>
+                        <li>클래스별 핵심 레시피</li>
+                        <li>단계별 가이드북</li>
+                        <li>동영상 강의 (선택)</li>
+                        <li>참고 자료</li>
+                        <li>클래스별 워크시트</li>
+                        <li>수료증</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="total-value">
+                <p>총 가치 450,000원 상당</p>
+                <p>모든 노하우와 도구가 포함된 패키지</p>
+                <div class="value-summary">
+                    <div>
+                        <p>100%</p>
+                        <p>모든 재료 제공</p>
+                    </div>
+                    <div>
+                        <p>12개월</p>
+                        <p>온라인 보충 기간</p>
+                    </div>
+                    <div>
+                        <p>무제한</p>
+                        <p>온라인 자료 접근</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="plans" class="plans-section container" data-aos="fade-up">
+            <h3 class="section-title">온라인 & 오프라인</h3>
+            <p class="section-description">최고의 전문성과 열정으로, 베이킹의 모든 순간을 즐겁게 만들어 드립니다.</p>
+            <div class="plan-cards">
+                <div class="plan-card online-plan">
+                    <h4 class="plan-type">온라인 클래스</h4>
+                    <p class="plan-desc">어디서든 나만의 속도로 <br>베이킹을 즐겨보세요!</p>
+                    <ul class="plan-features">
+                        <li>프리미엄 레시피 5종</li>
+                        <li>전문 강사 동영상 강의</li>
+                        <li>실시간 Q&A (주 1회)</li>
+                        <li>온라인 커뮤니티 접근</li>
+                        <li>수료증 발급</li>
+                    </ul>
+                    <p class="plan-price">월 89,000원</p>
+                    <a href="#" class="btn btn-outline">상세보기</a>
+                </div>
+                <div class="plan-card offline-plan">
+                    <h4 class="plan-type">오프라인 클래스</h4>
+                    <p class="plan-desc">전문 스튜디오에서 <br>직접 배우는 즐거움!</p>
+                    <ul class="plan-features">
+                        <li>모든 재료 및 도구 제공</li>
+                        <li>1:1 전문 강사 지도</li>
+                        <li>소규모 클래스 (4인 이내)</li>
+                        <li>실습 위주 커리큘럼</li>
+                        <li>수료증 발급 및 작품 포장</li>
+                    </ul>
+                    <p class="plan-price">월 149,000원</p>
+                    <a href="#" class="btn btn-outline">상세보기</a>
+                </div>
+            </div>
+            <div class="hybrid-plan">
+                <h4 class="plan-type">하이브리드 클래스</h4>
+                <p class="plan-desc">온/오프라인의 장점을 모두 누리는 <br>최고의 베이킹 경험!</p>
+                <div class="hybrid-info">
+                    <p class="hybrid-price">월 199,000원</p>
+                    <p class="hybrid-discount">30% 할인</p>
+                </div>
+                <a href="#" class="btn btn-primary">하이브리드 클래스 신청</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-col">
+                <p class="footer-logo">베이킹 클래스 스튜디오</p>
+                <div class="social-links">
+                    <a href="#"><img src="images/facebook.png" alt="Facebook"></a>
+                    <a href="#"><img src="images/insta.png" alt="Instagram"></a>
+                    <a href="#"><img src="images/x.png" alt="X"></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>클래스 소개</h4>
+                <ul>
+                    <li><a href="#">클래스 비전</a></li>
+                    <li><a href="#">수강생 후기</a></li>
+                    <li><a href="#">베이킹 작품</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>수강 안내</h4>
+                <ul>
+                    <li><a href="#">수강 신청</a></li>
+                    <li><a href="#">온라인 클래스</a></li>
+                    <li><a href="#">오프라인 클래스</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>문의</h4>
+                <ul>
+                    <li><a href="#">자주 묻는 질문</a></li>
+                    <li><a href="#">1:1 문의</a></li>
+                    <li><a href="#">오시는 길</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 베이킹 클래스 스튜디오. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        AOS.init();
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const accordionItem = header.parentElement;
+                
+                // 클릭된 아이템의 부모(.accordion-item)에 .active 클래스를 토글합니다.
+                accordionItem.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

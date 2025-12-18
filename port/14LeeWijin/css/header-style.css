@@ -1,0 +1,386 @@
+@charset "UTF-8";
+
+
+.section{
+    color: #fff;
+    text-align:center;
+
+}
+.section1{
+    width: 95%;
+    margin: 0 auto;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;    
+    margin-top: 30px;
+    
+}
+/* Backgrounds colors for sections */
+
+
+
+.fp-section:nth-child(3){
+    background-color: #ffffff !important;
+    background-image: none !important;
+}
+
+/* ===== TOGGLE MENU BUTTON ===== */
+.toggle {
+    position: fixed;
+    top: 30px;
+    right: 60px;
+    cursor: crosshair;
+    z-index: 99999;
+    display: flex;
+}
+
+.toggle i {
+    width: 50px;
+    height: 50px;
+    font-size: 2rem;
+    color: #000000;
+    text-align: center;
+    line-height: 50px;
+    border-radius: 50%;
+    transition: 0.5s;
+    display: block;
+    border: none;
+    user-select: none;
+}
+
+.toggle.active i {
+    transform: rotate(760deg);
+    color: #ffffff;
+}
+
+.overlay {
+    position: fixed;
+    background-color: #000;
+    width: 20px;
+    height: 20px;
+    border-radius: solid 1px #000000;
+    top: 25px;
+    right: 25px;
+    transition: all 1.5s ease-in-out;
+    opacity: 0;
+    z-index: 99998;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(200);
+    border-radius: 0;
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    right: 0;
+    pointer-events: all;
+    z-index: 99998;
+    background-color: #000000;
+    transition: all 1.5s ease-in-out;
+}
+
+.gnb {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 99999;
+    list-style: none;
+    transition: 0.5s;
+    opacity: 0;
+    pointer-events: none;
+    
+    font-family: "Momo Trust Display", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.gnb li {
+    margin: 20px 0;
+}
+
+.gnb li a {
+    text-decoration: none;
+    font-size: 3rem;
+    color: #fff;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+.gnb a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    background-color: #fff;
+    height: 5px;
+    left: 0;
+    bottom: 0;
+    transition: 0.5s;
+}
+
+.gnb a:hover::after {
+    width: 100%;
+}
+
+.gnb.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* ===== TOP BUTTON ===== */
+#top {
+    position: fixed;
+    right: 50px;
+    bottom: 50px;
+    background-color: gold;
+    color: #fff;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: crosshair;
+    display: flex;
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    border: none;
+    font-size: 20px;
+}
+
+#top:hover {
+    background-color: #ffd700;
+    transform: translateY(-5px);
+}
+
+#top i {
+    font-size: 20px;
+}
+
+/* Styling Our Menu */
+#menu{
+    position:fixed;
+    top:0;
+    left:0;
+    height: 40px;
+    z-index: 70;
+    width: 100%;
+    padding: 0;
+    margin:0;
+    display: none;
+}
+
+#menu li {
+    display:inline-block;
+    margin: 10px;
+    color: #000;
+    background: rgba(255,255,255, 0.5);
+    border-radius: 10px;
+}
+
+#menu li:hover{
+    background: rgba(255,255,255, 0.8);
+}
+
+#menu li.active,
+#menu li.active:hover{
+    background: rgba(0,0,0, 0.5);
+}
+
+#menu li a{
+    text-decoration:none;
+    color: #000;
+    padding: 9px 18px;
+    display:block;
+}
+
+#menu li.active a,
+#menu li.active:hover a:hover{
+    color: #fff;
+}
+
+.line1{
+    width: 100%;
+    border-bottom: 2px solid #000000;
+    display: block;
+    margin-bottom: 10px;
+}
+.line2{
+    width: 100%;
+    border-bottom: 1px solid #000000;
+    display: block;
+    margin-top: 10px;
+}
+
+.line1-text{
+    font-size: 20px;
+    color: #000000;
+    font-family: "Momo Trust Display", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    margin: 0;
+    padding: 0;
+    margin-left: 40px;
+}
+
+.header-text{
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+.line2-text{
+    font-family: "Fascinate", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    color: #000000;
+    font-size: 120px;
+    text-align: left;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+.animated-title {
+    font-family: "Momo Trust Display", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+    color: #cecece;
+    font-size: 130px;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 100px;
+    padding: 80px 0;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0.1;
+    cursor: crosshair;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+    pointer-events: all;
+}
+
+.animated-title:hover {
+    opacity: 0.4;
+}   
+
+.animated-title.top {
+    top: 10%;
+}
+
+.animated-title.middle {
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.animated-title.bottom {
+    bottom: 10%;
+}
+
+.animated-title .track {
+    position: absolute;
+    white-space: nowrap;
+    will-change: transform;
+    animation: marquee 65s linear infinite;
+    left: 0;
+}
+
+.animated-title .content {
+    display: inline-block;
+    transition: transform 6.3s ease;
+}
+
+@media (hover: hover) and (min-width: 700px) {
+    .animated-title:hover .content {
+        transform: translateY(calc(100% - 8rem));
+    }
+}
+
+.animated-title.bottom .track {
+    animation: marquee-reverse 60s linear infinite;
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes marquee-reverse {
+    from {
+        transform: translateX(-50%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+.line1-text:nth-child(2){
+    margin-left: 0;
+}
+
+.header-text {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.line1-text {
+    font-size: 20px;
+    color: #000000;
+    font-family: "Momo Trust Display", sans-serif;
+    font-weight: 100;
+    font-style: normal;
+    margin: 0;
+    padding: 0;
+}
+
+.line1-text:nth-child(1) {
+    position: absolute;
+    left: 40px;
+}
+
+.line1 {
+    width: 100%;
+    border-bottom: 2px solid #000000;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.line2 {
+    width: 100%;
+    border-bottom: 1px solid #000000;
+    display: block;
+    margin-top: 10px;
+}
+
+.line2-text {
+    font-family: "Fascinate", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    color: #000000;
+    font-size: 120px;
+    text-align: left;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}

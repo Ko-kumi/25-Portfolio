@@ -1,0 +1,710 @@
+/*!
+ * fullPage 4.0.29
+ * https://github.com/alvarotrigo/fullPage.js
+ *
+ * @license GPLv3 for open source use only
+ * or Fullpage Commercial License for commercial use
+ * http://alvarotrigo.com/fullPage/pricing/
+ *
+ * Copyright (C) 2021 http://alvarotrigo.com/fullPage - A project by Alvaro Trigo
+ */
+html.fp-enabled,
+.fp-enabled body {
+    margin: 0;
+    padding: 0;
+    overflow:hidden;
+
+    /*Avoid flicker on slides transitions for mobile phones #336 */
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+}
+.fp-section {
+    position: relative;
+    -webkit-box-sizing: border-box; /* Safari<=5 Android<=3 */
+    -moz-box-sizing: border-box; /* <=28 */
+    box-sizing: border-box;
+    height: 100%;
+    display: block;
+}
+.fp-slide {
+    float: left;
+}
+.fp-slide, .fp-slidesContainer {
+    height: 100%;
+    display: block;
+}
+.fp-slides {
+    z-index:1;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    -webkit-transition: all 0.3s ease-out; /* Safari<=6 Android<=4.3 */
+    transition: all 0.3s ease-out;
+}
+.fp-table{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+}
+.fp-slidesContainer {
+    float: left;
+    position: relative;
+}
+.fp-controlArrow {
+    -webkit-user-select: none; /* webkit (safari, chrome) browsers */
+    -moz-user-select: none; /* mozilla browsers */
+    -khtml-user-select: none; /* webkit (konqueror) browsers */
+    -ms-user-select: none; /* IE10+ */
+    position: absolute;
+    z-index: 4;
+    top: 50%;
+    cursor: pointer;
+    margin-top: -38px;
+    -webkit-transform: translate3d(0,0,0);
+    -ms-transform: translate3d(0,0,0);
+    transform: translate3d(0,0,0);
+}
+.fp-prev{
+    left: 15px;
+}
+.fp-next{
+    right: 15px;
+}
+.fp-arrow{
+    width: 0;
+    height: 0;
+    border-style: solid;
+}
+.fp-arrow.fp-prev {
+    border-width: 38.5px 34px 38.5px 0;
+    border-color: transparent #fff transparent transparent;
+}
+.fp-arrow.fp-next {
+    border-width: 38.5px 0 38.5px 34px;
+    border-color: transparent transparent transparent #fff;
+}
+.fp-notransition {
+    -webkit-transition: none !important;
+    transition: none !important;
+}
+#fp-nav {
+    position: fixed;
+    z-index: 100;
+    top: 50%;
+    opacity: 1;
+    transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    -webkit-transform: translate3d(0,-50%,0);
+    pointer-events: none; 
+}
+#fp-nav.fp-right {
+    right: 17px;
+}
+#fp-nav.fp-left {
+    left: 17px;
+}
+.fp-slidesNav{
+    position: absolute;
+    z-index: 4;
+    opacity: 1;
+    -webkit-transform: translate3d(0,0,0);
+    -ms-transform: translate3d(0,0,0);
+    transform: translate3d(0,0,0);
+    left: 0 !important;
+    right: 0;
+    margin: 0 auto !important;
+    pointer-events: none;
+}
+.fp-slidesNav.fp-bottom {
+    bottom: 17px;
+}
+.fp-slidesNav.fp-top {
+    top: 17px;
+}
+#fp-nav ul,
+.fp-slidesNav ul {
+  margin: 0;
+  padding: 0;
+}
+#fp-nav ul li,
+.fp-slidesNav ul li {
+    display: block;
+    width: 14px;
+    height: 13px;
+    margin: 7px;
+    position:relative;
+}
+.fp-slidesNav ul li {
+    display: inline-block;
+}
+#fp-nav ul li a,
+.fp-slidesNav ul li a {
+    display: block;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    text-decoration: none;
+    pointer-events: all;
+}
+#fp-nav ul li a.active span,
+.fp-slidesNav ul li a.active span,
+#fp-nav ul li:hover a.active span,
+.fp-slidesNav ul li:hover a.active span{
+    height: 12px;
+    width: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 100%;
+ }
+#fp-nav ul li a span,
+.fp-slidesNav ul li a span {
+    border-radius: 50%;
+    position: absolute;
+    z-index: 1;
+    height: 4px;
+    width: 4px;
+    border: 0;
+    background: #333;
+    left: 50%;
+    top: 50%;
+    margin: -2px 0 0 -2px;
+    -webkit-transition: all 0.1s ease-in-out;
+    -moz-transition: all 0.1s ease-in-out;
+    -o-transition: all 0.1s ease-in-out;
+    transition: all 0.1s ease-in-out;
+}
+#fp-nav ul li:hover a span,
+.fp-slidesNav ul li:hover a span{
+    width: 10px;
+    height: 10px;
+    margin: -5px 0px 0px -5px;
+}
+#fp-nav ul li .fp-tooltip {
+    position: absolute;
+    top: -2px;
+    color: #fff;
+    font-size: 14px;
+    font-family: arial, helvetica, sans-serif;
+    white-space: nowrap;
+    max-width: 220px;
+    overflow: hidden;
+    display: block;
+    opacity: 0;
+    width: 0;
+    cursor: pointer;
+}
+#fp-nav ul li:hover .fp-tooltip,
+#fp-nav.fp-show-active a.active + .fp-tooltip {
+    -webkit-transition: opacity 0.2s ease-in;
+    transition: opacity 0.2s ease-in;
+    width: auto;
+    opacity: 1;
+}
+#fp-nav ul li .fp-tooltip.fp-right {
+    right: 20px;
+}
+#fp-nav ul li .fp-tooltip.fp-left {
+    left: 20px;
+}
+.fp-auto-height.fp-section,
+.fp-auto-height .fp-slide{
+    height: auto !important;
+}
+
+.fp-responsive .fp-is-overflow.fp-section{
+    height: auto !important;
+}
+
+/* Used with autoScrolling: false */ 
+.fp-scrollable.fp-responsive .fp-is-overflow.fp-section,
+.fp-scrollable .fp-section,
+.fp-scrollable .fp-slide
+{
+   /* Fallback for browsers that do not support Custom Properties */
+   height: 100vh;
+   height: calc(var(--vh, 1vh) * 100);
+}
+
+.fp-scrollable.fp-responsive .fp-is-overflow.fp-section:not(.fp-auto-height):not([data-percentage]),
+.fp-scrollable .fp-section:not(.fp-auto-height):not([data-percentage]),
+.fp-scrollable .fp-slide:not(.fp-auto-height):not([data-percentage])
+
+
+{
+    /* Fallback for browsers that do not support Custom Properties */
+    min-height: 100vh;
+    min-height: calc(var(--vh, 1vh) * 100);
+}
+
+/* Disabling vertical centering on scrollable elements */
+.fp-overflow{
+    justify-content: flex-start;
+    max-height: 100vh;
+}
+
+/* No scrollable when using auto-height */
+.fp-scrollable .fp-auto-height .fp-overflow{
+    max-height: none;
+}
+
+.fp-is-overflow .fp-overflow.fp-auto-height-responsive,
+.fp-is-overflow .fp-overflow.fp-auto-height,
+.fp-is-overflow > .fp-overflow{
+    overflow-y: auto;
+}
+.fp-overflow{
+    outline:none;
+}
+
+.fp-overflow.fp-table{
+    display: block;
+}
+
+.fp-responsive .fp-auto-height-responsive.fp-section,
+.fp-responsive .fp-auto-height-responsive .fp-slide,
+.fp-responsive .fp-auto-height-responsive .fp-overflow{
+    height: auto !important;
+    min-height: auto !important;
+}
+
+/*Only display content to screen readers*/
+.fp-sr-only{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Customize website's scrollbar like Mac OS
+Not supports in Firefox and IE */
+.fp-scroll-mac .fp-overflow::-webkit-scrollbar {
+    background-color: transparent;
+    width: 9px;
+}
+.fp-scroll-mac .fp-overflow::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+.fp-scroll-mac .fp-overflow::-webkit-scrollbar-thumb {
+    background-color: rgba(0,0,0,.4);
+    border-radius: 16px;
+    border: 4px solid transparent;
+}
+.fp-warning,
+.fp-watermark{
+    z-index: 9999999;
+    position: absolute;
+    bottom: 0;
+}
+.fp-warning,
+.fp-watermark a{
+    text-decoration: none;
+    color: #000;
+    /* background: rgba(255,255,255,0.6); */
+    padding: 5px 8px;
+    font-size: 14px;
+    font-family: arial;
+    color: black;
+    display: inline-block;
+    border-radius: 3px;
+    margin: 12px;
+}
+.fp-noscroll .fp-overflow{
+    overflow: hidden;
+}
+/* 슬라이드 화살표 기본 스타일 */
+.fp-controlArrow {
+  width: auto;
+  height: auto;
+  border: none !important;
+  background: none !important;
+  color: white;
+  font-size: 48px;  /* ← 화살표 크기 */
+  line-height: 1;
+  opacity: 0.6;
+  transition: opacity 0.25s, transform 0.25s;
+  cursor: pointer;
+}
+/* fullPage.js 기본 화살표 디자인 재설정 */
+.fp-controlArrow {
+    position: absolute;
+    top: 50%;
+    width: 40px;         /* 화살표 크기 조절 */
+    height:40px;
+    border: none !important;
+    background: none !important;
+    transform: translateY(-50%);
+    cursor: pointer;
+    z-index: 100;
+    opacity: 0.8;
+}
+
+/* 왼쪽 화살표 위치 */
+.fp-controlArrow.fp-prev {
+    left: -100px;   /* ← 여기 숫자 줄이면 더 안쪽으로 들어와 */
+}
+
+/* 오른쪽 화살표 위치 */
+.fp-controlArrow.fp-next {
+    right: 80px;  /* → 여기 숫자 줄이면 더 안쪽으로 들어와 */
+}
+
+/* 화살표 모양 직접 다시 만들기 */
+.fp-controlArrow::before {
+    content: '';
+    display: block;
+    width: 18px;
+    height: 18px;
+    border-top: 3px solid#999;   /* 화살표 색 */
+    border-right: 3px solid #999;
+    transform: rotate(225deg);    /* ← 이게 “활짝 펴진" 각도 */
+    margin: auto;
+}
+
+/* 오른쪽 방향만 반대로 */
+.fp-controlArrow.fp-next::before {
+    transform: rotate(45deg);
+}
+
+/* hover 시 부드럽게 진해지는 효과 */
+.fp-controlArrow:hover::before {
+    border-color: #000;;
+    transition: 0.2s ease;
+}
+.fp-controlArrow.fp-next {
+  right:-100px !important;
+}
+.fp-controlArrow.fp-prev {
+    left: -100px !important;
+}
+nav {
+  width: 100%;
+  padding: 20px 0;
+}
+
+.nav-container {
+  width: 90%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between; /* 핵심 */
+  align-items: center;            /* 수직 정렬 */
+}
+
+.logo a {
+  font-size: 1.4rem;
+  font-weight: 600; 
+  text-decoration: none;
+  color: #000;
+}
+
+/* 오른쪽 메뉴 */
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 35px;       /* 메뉴 간 간격 */
+}
+
+.nav-menu a {
+  text-decoration: none;
+  font-size: 1rem;
+  color: #000;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+/* 밑줄 hover 효과 */
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #000;
+  transition: width 0.25s ease;
+}
+
+.nav-menu a:hover::after {
+  width: 100%;
+}
+section, .section, .fp-section {
+  padding-top: 80px;
+}
+.slide img{
+    top: 20px;
+}
+.slide h2{ font-size: 1.9rem;
+        margin-top: 0.5em;         
+    }
+.slide p{ font-size: 1rem;
+        
+}
+.icon img{width: 30px;}
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #333;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+}
+.btn:hover {
+    background: #555;
+}
+  .section {
+        width: 100%; /* 데스크탑 전용 고정폭 */
+        max-width: 1400px; /* 원하는 최대 너비 */
+        margin: 0 auto;
+        display: flex;
+        gap: 30px;
+        padding-top: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    /* HTML <style> 태그 또는 CSS 파일에 아래 코드를 수정/추가합니다. */
+
+/* 1. .card-slide-layout: 카드가 있는 슬라이드 자체를 중앙에 배치 */
+.card-slide-layout {
+    display: flex;
+    justify-content: center; /* 수평 중앙 */
+    align-items: center; /* 수직 중앙 */
+    width: 100%; 
+    height: 100%;
+}
+
+/* 2. .wrap: 카드 컨테이너의 너비 및 정렬 */
+.wrap {
+    width: 90%; 
+    max-width: 1400px; 
+    margin: 0 auto; 
+    display: flex;
+    gap: 30px; 
+    padding-top: 0; 
+    height: 100%; 
+    align-items: center; 
+    position: relative; /* 🚩 토마토 카드의 absolute 기준점 */
+}
+
+/* 3. .card: 기본 카드 스타일 (공통) - 믹스 케이크 카드에 주로 적용 */
+.card {
+    position: relative;
+    /* 믹스케이크 카드는 flex-basis로 확장될 수 있도록 설정 */
+    flex: 0 0 45%; /* flex-grow: 0, flex-shrink: 0, flex-basis: 45% */
+    
+    height: 70vh; 
+    background: #d6c2be;
+    border-radius: 25px;
+    padding: 40px;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    cursor: pointer;
+    overflow: hidden;
+    
+    /* 🚩 transition에 flex-basis 추가 */
+    transition: flex-basis 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
+                background 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                border-radius 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    min-width: 250px; 
+}
+
+/* 🚩 믹스 케이크 카드 호버 시 확장 */
+/* .card:hover 대신 .cake-mix-card:hover로 정확히 지정 */
+.cake-mix-card:hover {
+    flex-basis: 70%; /* 호버 시 화면의 70%를 차지하도록 확장 */
+    background: #c9b0ab;
+    z-index: 10;
+}
+
+/* thumb는 믹스케이크에서 숨김 처리, 토마토에서 씀 */
+.thumb {
+    width: 200px;
+    height: 200px;
+    background: #b58d88;
+    border-radius: 50%;
+    margin-bottom: 20px;
+}
+/* 🚩 마우스 올리기 전에는 버튼 및 설명 숨김 */
+.buttons {
+    opacity: 0; 
+    pointer-events: none; 
+    transform: translateY(20px); 
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* 호버 시 버튼 표시 */
+.card:hover .buttons {
+    opacity: 1;
+    pointer-events: auto; 
+    transform: translateY(0);
+}
+/* 1. 케이크믹스 카드 스타일 */
+.cake-mix-card {
+    background: #a88a85;
+}
+
+/* 썸네일 숨김 */
+.cake-mix-card .thumb {
+    display: none;
+}
+
+/* 2. 토마토 카드 스타일 (원형) */
+.tomato-card {
+    position: absolute; 
+    right: 5%; 
+    top: 30%; 
+    z-index: 7;
+    /* 🚩 기본 transform에 translateY(-50%)를 포함 */
+    transform: translateY(-50%); 
+    
+    width: 350px; 
+    height: 350px; 
+    
+    flex: 0 0 auto; 
+    border-radius: 50%; 
+    background: #fff0ee;
+    padding: 15px;
+    
+    
+    display: flex; 
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    cursor: pointer;
+    overflow: hidden;
+    
+    /* 🚩 transform에 대한 transition 속성만 명시 */
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
+                background 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 썸네일 숨김 */
+.tomato-card .thumb {
+    display: none;
+}
+
+/* 🚩 토마토 카드 호버 효과: 더 크게 확대 (Scale) + 위로 이동 (TranslateY) */
+.tomato-card:hover {
+    background: #ffa791;
+    
+    /* 🚩 기존 translateY(-50%)를 유지하면서 scale과 추가 translateY를 적용 */
+    /* -50%는 중앙 정렬을 위한 기본 이동 */
+    /* -150% (예시)는 위로 더 이동하는 값입니다. */
+    /* scale(1.3)은 30% 더 커지는 값입니다. */
+    transform: translateY(-50%) scale(1.3); /* 🚩 80px 위로 이동하고 30% 확대 */
+    /* translateY(-50%)는 원래 위치의 중앙을 잡기 위함이고, -80px는 추가로 위로 올리는 값입니다.
+       scale(1.3)은 확대 비율입니다. */
+    
+    z-index: 10;
+}
+
+/* 🚩 .cup-card 모양 및 위치 재조정 (수정) */
+.cup-card {
+    /* 기존 스타일 유지 */
+    position: absolute; 
+    right: 7%;     
+    top: 55%; 
+    width: 150px; 
+    height: 200px; 
+    
+    /* 컵 본체 스타일 재정의 */
+    background: #a88a85; /* 컵 색상 유지 */
+    
+    /* ❌ 이 부분을 제거하거나 주석 처리하세요. */
+     clip-path: polygon(
+        15% 0%,       
+        85% 0%,       
+        100% 100%,     
+        0% 100%       
+    );  
+    
+    /* ✅ 컵 본체의 상단 모서리만 둥글게 설정 */
+    border-radius: 0; /* 기존 border-radius 제거 (안전 확보) */
+    border-top-left-radius: 10px; /* 상단 왼쪽만 둥글게 */
+    border-top-right-radius: 10px; /* 상단 오른쪽만 둥글게 */
+    
+    /* 아래로 갈수록 좁아지는 형태를 위해 transform: scaleX를 사용 */
+    /* 컵의 아랫부분을 0.8배로 줄여 사다리꼴 형태를 만듭니다. */
+    transform: scaleX() translateY(0);
+    transform-origin: bottom center; /* 아래쪽을 기준으로 줄어들게 설정 */
+    
+    /* ... (나머지 스타일 유지) ... */
+    z-index: 5; 
+}
+
+/* 🚩 컵 카드 호버 효과도 transform을 재정의해야 합니다. */
+.cup-card:hover {
+    background: #8b6e67;
+    /* 컵 본체의 scaleX(0.8)을 유지하면서 전체 1.1배 확대 */
+    transform: scaleX(0.88) scaleY(1.1); 
+    z-index: 10;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+/* 🚩 컵 모양의 상단 뚜껑 (가상 요소) - 수정 */
+.cup-card::before {
+    content: '';
+    position: absolute;
+    top: -10px; 
+    width: 90%; /* 컵 본체보다 조금 더 넓게 설정 */
+    height: 25px; /* 뚜껑 높이 증가 */
+    background: inherit; 
+    border-radius: 50%; /* 타원 모양으로 완벽히 둥글게 */
+    
+    /* ✅ 윗면이 컵을 덮는 타원 모양이 되도록 원근감을 조정 */
+    transform: scaleY(0.4) rotateX(10deg); 
+    
+    z-index: 6;
+}
+
+/* 컵 카드 내 썸네일(thumb)은 필요 없으므로 숨김 */
+.cup-card .thumb {
+    display: none;
+}
+
+/* 예시: 컵과 토마토 사이에 50px 간격 확보 */
+.tomato-project {
+    /* ... 다른 스타일 ... */
+    margin-bottom: 50px; 
+}
+
+/* 또는 Flexbox/Grid 컨테이너를 사용 중이라면 gap 속성 사용 */
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 50px; /* 요소 간 간격 설정 */
+}
+.project-item:hover {
+    /* 예시: 1.1배 확대 */
+    transform: scale(1.1);
+    /* 확대 중심점 확인 (대부분 필요 없지만, 명시적으로 설정하면 명확함) */
+    transform-origin: center center; 
+}/* 🚩 마우스 올리기 전에는 버튼 및 설명 숨김 */
+.buttons {
+    opacity: 0; 
+    pointer-events: none; /* ← 클릭 불가능하게 숨김 */
+    /* ... (나머지 스타일) ... */
+}
+
+/* 호버 시 버튼 표시 및 클릭 가능하게 함 */
+.card:hover .buttons {
+    opacity: 1;
+    pointer-events: auto; /* ← 클릭 가능하게 함 */
+    /* ... (나머지 스타일) ... */
+}

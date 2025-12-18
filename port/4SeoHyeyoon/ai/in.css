@@ -1,0 +1,197 @@
+/* --- 프로젝트 레이아웃 재정의: Image 1 스타일 적용 --- */
+
+/* 기존에 중앙 정렬을 위해 사용된 .section 스타일을 slide에만 적용 */
+.web-slide-layout {
+    display: flex;
+    align-items: center; /* 수직 중앙 정렬 */
+    justify-content: center; /* 수평 중앙 정렬 */
+    width: 100%;
+    height: 100%;
+    max-width: 1400px; /* 최대 너비 설정 */
+    margin: 0 auto; /* 중앙 정렬 */
+    padding: 0 5%; /* 좌우 여백 */
+    text-align: left; /* 내부 텍스트 좌측 정렬 */
+    gap: 50px; /* 이미지와 콘텐츠 영역 사이 간격 */
+}
+
+/* 이미지 영역 (좌측) */
+.project-image-area {
+    flex: 3; /* 이미지 영역이 더 넓게 차지 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-mockup-img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* 이미지에 입체감 부여 */
+    border-radius: 8px;
+}
+
+/* 콘텐츠 영역 (우측) */
+.project-content-area {
+    flex: 2; /* 콘텐츠 영역이 상대적으로 좁게 차지 */
+    padding: 20px;
+}
+
+.content-wrapper {
+    /* 텍스트와 툴/버튼 그룹을 감싸는 컨테이너 */
+}
+
+/* 제목 및 부제목 */
+.project-content-area h2 {
+    font-size: 2.2em; /* 메인 제목 */
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 1.1em;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+/* 설명 박스 */
+.description-box {
+    margin-bottom: 30px;
+    line-height: 1.7;
+    font-size: 0.95em;
+    color: #444;
+    border-left: 3px solid #ccc; /* 시각적 구분 */
+    padding-left: 15px;
+}
+
+/* 툴 아이콘과 버튼 그룹 */
+.tools-and-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* 아이콘 그룹과 버튼 그룹 사이 간격 */
+}
+
+.icon-tools {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.icon-tools img {
+    width: 35px; /* 아이콘 크기 조정 */
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.icon-tools img:hover {
+    opacity: 1;
+}
+
+.buttons-group {
+    display: flex;
+    gap: 15px;
+}
+
+/* 버튼 스타일 재정의 */
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 0.95em;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.btn-primary {
+    background: #000;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #333;
+}
+
+.btn-secondary {
+    background: #e0e0e0;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background: #ccc;
+}
+
+/* 푸터 스타일 */
+.footer-wrap {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    padding: 10px 0;
+    background: #333;
+    color: #aaa;
+    z-index: 999;
+}
+.copyright {
+    font-size: 0.8em;
+}
+
+/* 기존 CSS에서 불필요한 중앙 정렬 제거 */
+.section {
+    text-align: center; /* 기존 중앙 정렬 유지 (fullpage.js 기본) */
+}
+
+/* --- 반응형 디자인 (모바일/태블릿) --- */
+@media (max-width: 1024px) {
+    .web-slide-layout {
+        flex-direction: column; /* 세로로 쌓이도록 변경 */
+        padding-top: 100px; /* 헤더 공간 확보 */
+        text-align: center;
+        gap: 30px;
+    }
+
+    .project-image-area,
+    .project-content-area {
+        flex: none;
+        width: 90%;
+        max-width: 600px;
+        padding: 0;
+    }
+    
+    .project-content-area h2,
+    .subtitle {
+        text-align: center; /* 텍스트도 중앙으로 */
+    }
+
+    .description-box {
+        text-align: left; /* 설명은 여전히 좌측 정렬 */
+        margin: 20px auto;
+    }
+
+    .tools-and-buttons {
+        align-items: center; /* 모바일에서 툴과 버튼 중앙 정렬 */
+    }
+    
+    .buttons-group {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    /* 폰트 크기 조정 */
+    .project-content-area h2 {
+        font-size: 1.8em;
+    }
+    .description-box {
+        font-size: 0.85em;
+    }
+    .buttons-group {
+        flex-direction: column; /* 버튼을 세로로 쌓음 */
+        width: 100%;
+    }
+    .btn {
+        width: 100%;
+    }
+    .icon-tools {
+        justify-content: center;
+    }
+}

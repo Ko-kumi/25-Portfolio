@@ -1,0 +1,516 @@
+//2020.12 고객후기프로젝트부터 프론트엔드 이벤트
+
+// 세자리수 콤마찍기 - 읽기 전용
+function cmma() {
+	$('.nmCmma').each(function() {
+		var employ = $(this).val();
+		var cmmaVal = "";
+		employ = employ.replace(/,/g, '');
+		for (var i = 1; i <= employ.length; i++) {
+			if (i > 1 && (i % 3) == 1) {
+				cmmaVal = employ.charAt(employ.length - i) + "," + cmmaVal;
+			} else {
+				cmmaVal = employ.charAt(employ.length - i) + cmmaVal;
+			}
+		}
+		$(this).val(cmmaVal);
+	});
+}
+// 인풋 넓이 조절을 위한 금액을 span에 보이기
+function innmbr() {
+	$('.innmbr').each(function() {
+		var innmbr = $(this).val();
+		$(this).prev('.numTxt').text(innmbr);
+	});
+}
+//박스에 맞춰 사진을 중앙으로 배치1
+function sqrCntrImg() {
+	$('.sqrCntr .img > .photo').each(function() {
+		var ths = $(this);
+		var thsWdth = 0;
+		var thsHght = 0;
+		ths.load(function() {
+			thsWdth = ths.width();
+			thsHght = ths.height();
+			if (thsWdth > thsHght) {
+				ths.addClass('hpht');
+			}else{
+				ths.addClass('wpht');
+			}
+		});
+	});
+}
+//이미지 리스트박스에 맞춰 사진을 중앙으로 배치1
+function imbLstbtnImg() {
+	$('.btnImg .photo').each(function() {
+		var btnImg = $(this);
+		btnImg.removeClass('hpht');
+		btnImg.removeClass('wpht');
+		var biWdth = btnImg.width();
+		var biHght = btnImg.height();
+		if (biWdth > biHght) {
+			btnImg.addClass('hpht');
+		} else {
+			btnImg.addClass('wpht');
+		}
+	});
+}
+//상품평 갯수
+function photoRvwNbrChck(reviewNumber) {
+	if (reviewNumber > 0) {
+		$('.lstNbrChck').text("(" + reviewNumber + ")");
+	}
+}
+//빈줄 삭제
+function removePre() {
+	$('pre code').each(function(index) {
+		var html = $(this).html();
+		var re = /^\s(.*)/;
+		var newHtml = html.replace(re, '$1');
+		$(this).html(newHtml);
+	});
+}
+//리스트 내용 더보기
+function readMoreInfo() {
+	$('.readOnOffBx').each(function() {
+		var readbx = $(this);
+		var readbxHght = readbx.find('.rlBx').innerHeight();
+		var maxHght = readbx.css('max-height').replace('px', '');
+		var more = readbx.next('.readMore');
+		if (readbxHght <= maxHght) {
+			more.hide();
+		} else {
+			more.show();
+		}
+	});
+	$('.readMore').off('click').click(function() {
+		var readMore = $(this);
+		var readbx = readMore.prev('.readOnOffBx');
+		readbx.toggleClass('opn');
+		if (readbx.hasClass('opn')) {
+			readMore.text('닫기');
+		} else {
+			readMore.text('더보기');
+		}
+	});
+}
+
+//상품평 이미지리스트있을경우 이미지여러장 아이콘
+function inImgs() {
+	$('.nwReviewBx').each(function() {
+		var nwRvwBx = $(this);
+		var imgLst = nwRvwBx.find('.imgLst');
+		var btnImg = imgLst.find('.btnImg');
+		if (btnImg.length > 1) {
+			nwRvwBx.addClass('inimgs');
+		} else {
+			nwRvwBx.removeClass('inimgs');
+		}
+	});
+}
+//상품평 이미지 리스트 클릭시
+function imgLstClck() {
+	$('.imgLst .btnImg').click(function() {
+		var btnImg = $(this);
+		var btnSrc = $(this).find('.photo').attr('src');
+		var box = btnImg.parents('.nwReviewBx');
+		var view = box.find('.img > .photo');
+		view.removeClass('hpht');
+		view.removeClass('wpht');
+		view.attr('src', btnSrc.replaceAll("/resize/100x100/upload/","/resize/840x840/upload/"));
+		var thsWdth = view.width();
+		var thsHght = view.height();
+		if (thsWdth > thsHght) {
+			view.addClass('wpht');
+		} else {
+			view.addClass('hpht');
+		}
+	});
+}
+
+
+//상품평 팝업오픈- 코칭마크
+function opnPopRevw() {
+	var img = $('.pop_viewReview .nwReviewBx.sqrCntr .img > .photo');
+	$('.opnPopRevw').click(function() {
+		$('.pop_viewReview').addClass('openPop');
+		$('.pop_viewReview').addClass('_inCachMrk');
+		img.removeClass('hpht');
+		img.removeClass('wpht');
+		$('body').addClass('ovtFlwHddn');
+		setTimeout(function() {
+			$('.pop_viewReview').removeClass('_inCachMrk');
+		}, 3400);
+		imbLstbtnImg();
+	});
+}
+//상품평쓰기 팝업오픈
+function opnPopuplrdReview() {
+	//마이페이지 상품평 작성을 위해 reviewBtn클래스에도 이벤트 추가
+	//마이페이지에서 작성 완료된 경우를 제외 하기 위해 not함수 사용
+	//not에 .completed적용
+	$('.opnPopuplrdRevw, .reviewBtn').not('.completed, .disabled').click(function() {
+		txtAraBx();
+		$('.pop_uplrdReview').addClass('openPop');
+		$('body').addClass('ovtFlwHddn');
+	});
+}
+
+//상품평 작성하는 창 표시하는 함수
+function openReviewWriter() {
+	txtAraBx();
+	$('.pop_uplrdReview').addClass('openPop');
+	$('body').addClass('ovtFlwHddn');
+}
+
+//상품평 수정하는 창 표시하는 함수
+function openReviewModifier() {
+	txtAraBx();
+	$('.pop_uplrdReview').addClass('openPop _mdfy');
+	$('body').addClass('ovtFlwHddn');
+}
+
+//textarea 브라우져별 placeholder 문제 해결
+function txtAraBx() {
+	if ($('.frm_TxtAraBx').length > 0) {
+		var txtara = $('.frm_TxtAraBx textarea');
+		if (txtara.val().length > 0) {
+			var bx = $(this).parent();
+			$(this).next('.frm_plchldr').hide();
+			bx.removeClass('on');
+		} else {
+			$(this).next('.frm_plchldr').show();
+		}
+
+		txtara.on('propertychange change keyup paste input', function() {
+			if (txtara.val().length > 0) {
+				var bx = $(this).parent();
+				$(this).next('.frm_plchldr').hide();
+				bx.removeClass('on');
+			} else {
+				$(this).next('.frm_plchldr').show();
+			}
+		});
+
+		txtara.blur(function() {
+			var bx = $(this).parent();
+			if ($(this).val().length > 0) {
+				$(this).next('.frm_plchldr').hide();
+				bx.removeClass('on');
+			} else {
+				$(this).next('.frm_plchldr').show();
+			}
+		});
+	}
+}
+function hidePlaceholder(target) {
+	var bx = target.parent();
+	target.next('.frm_plchldr').hide();
+	bx.removeClass('on');
+}
+//별점 체크
+function starChck() {
+	$('.starGrdChckLst').each(function() {
+		var strBox = $(this);
+		var str = strBox.find('.star');
+		var strChck1 = strBox.find('.star.grd1');
+		var strChck2 = strBox.find('.star.grd2');
+		var strChck3 = strBox.find('.star.grd3');
+		var strChck4 = strBox.find('.star.grd4');
+		var strChck5 = strBox.find('.star.grd5');
+		strChck1.click(function() {
+			$('.starGrdChckLst').find('.star').removeClass('stron stroff');
+			$('.starGrdChckLst').removeClass('grdChck1 grdChck2 grdChck3 grdChck4 grdChck5');
+			var strBox = $(this).parents('.starGrdChckLst');
+			setTimeout(function() {
+				strBox.addClass('grdChck1');
+				strChck1.addClass('stron');
+				strChck2.addClass('stroff');
+				strChck3.addClass('stroff');
+				strChck4.addClass('stroff');
+				strChck5.addClass('stroff');
+			}, 100);
+		});
+		strChck2.click(function() {
+			$('.starGrdChckLst').find('.star').removeClass('stron stroff');
+			$('.starGrdChckLst').removeClass('grdChck1 grdChck2 grdChck3 grdChck4 grdChck5');
+			var strBox = $(this).parents('.starGrdChckLst');
+			setTimeout(function() {
+				strBox.addClass('grdChck2');
+				strChck1.addClass('stron');
+				strChck2.addClass('stron');
+				strChck3.addClass('stroff');
+				strChck4.addClass('stroff');
+				strChck5.addClass('stroff');
+			}, 100);
+		});
+		strChck3.click(function() {
+			$('.starGrdChckLst').find('.star').removeClass('stron stroff');
+			$('.starGrdChckLst').removeClass('grdChck1 grdChck2 grdChck3 grdChck4 grdChck5');
+			var strBox = $(this).parents('.starGrdChckLst');
+			setTimeout(function() {
+				strBox.addClass('grdChck3');
+				strChck1.addClass('stron');
+				strChck2.addClass('stron');
+				strChck3.addClass('stron');
+				strChck4.addClass('stroff');
+				strChck5.addClass('stroff');
+			}, 100);
+		});
+		strChck4.click(function() {
+			$('.starGrdChckLst').find('.star').removeClass('stron stroff');
+			$('.starGrdChckLst').removeClass('grdChck1 grdChck2 grdChck3 grdChck4 grdChck5');
+			var strBox = $(this).parents('.starGrdChckLst');
+			setTimeout(function() {
+				strBox.addClass('grdChck4');
+				strChck1.addClass('stron');
+				strChck2.addClass('stron');
+				strChck3.addClass('stron');
+				strChck4.addClass('stron');
+				strChck5.addClass('stroff');
+			}, 100);
+		});
+		strChck5.click(function() {
+			$('.starGrdChckLst').find('.star').removeClass('stron stroff');
+			$('.starGrdChckLst').removeClass('grdChck1 grdChck2 grdChck3 grdChck4 grdChck5');
+			var strBox = $(this).parents('.starGrdChckLst');
+			setTimeout(function() {
+				strBox.addClass('grdChck5');
+				strChck1.addClass('stron');
+				strChck2.addClass('stron');
+				strChck3.addClass('stron');
+				strChck4.addClass('stron');
+				strChck5.addClass('stron');
+			}, 100);
+		});
+	});
+}
+//핸드폰 번호 인풋박스 자동 옮김
+function phnNmbrBxChck() {
+	$('.phnNmbrBx').each(function() {
+		var bx1 = $(this).find('.dfInptbx:eq(0)');
+		var bx2 = $(this).find('.dfInptbx:eq(1)');
+		var bx3 = $(this).find('.dfInptbx:eq(2)');
+		//if(bx1.val().length >= 3){
+		//	bx2.focus();
+		//}
+		bx1.keyup(function() {
+			if (bx1.val().length >= 3) {
+				bx2.focus();
+			}
+		});
+		bx2.keyup(function() {
+			if (bx2.val().length >= 4) {
+				bx3.focus();
+			}
+		});
+	});
+}
+
+//메뉴클릭시 on 추가
+function ctgrMenu() {
+	var ctgr = $('.ctgrMenu .ctgr > a');
+	ctgr.click(function(event) {
+		ctgr.removeClass('on');
+		$(this).addClass('on');
+	});
+}
+//하트 누르기
+function likeHrt() {
+	$('.likeHrt').click(function() {
+		var i = 1;
+		var likeHrt = $(this);
+		var likeText = likeHrt.text();
+		var likeNmbr = Number(likeText);
+		likeHrt.toggleClass('on');
+		if (likeHrt.hasClass('on')) {
+			likeHrt.text(likeNmbr + i);
+		} else {
+			likeHrt.text(likeNmbr - i);
+		}
+
+	});
+
+}
+
+//리스트 정렬 최신순,인기순
+function lstSlct() {
+	$('.lstSlct li').click(function() {
+		var lstSlct = $(this);
+		$('.lstSlct li').removeClass('on');
+		lstSlct.addClass('on');
+	});
+
+}
+//서브카테고리 메뉴 클릭시 색상 변경 - 예-고객후기페이지
+function subctgrMenu() {
+	$('.ctgrMenu .ctgr').click(function(event) {
+		var ctgr = $(this).find('a');
+		$('.ctgrMenu .ctgr a').removeClass('on');
+		ctgr.addClass('on');
+	});
+
+}
+//서브카테고리 스크롤시 위치 변경
+$(window).on('scroll', scllRevwPage);
+function scllRevwPage() {
+	var top = $(window).scrollTop();
+	var scrll = $('.reviewLst');
+	if(!scrll||!scrll.offset()){
+		return;
+	}
+	var revwctgr = $('.reViewCtgr');
+	if (top + 91 >= scrll.offset().top - 165) {
+		revwctgr.addClass('scllTop');
+	} else {
+		revwctgr.removeClass('scllTop');
+	}
+}
+
+function chckWHsize(){//이미지넓이 높이 체크 후 클래스 추가
+     $(".img._whSz").each(function() {
+          var img = $(this).find('img');
+          var imgw = img.width();
+          var imgh = img.height();
+          if(imgw >= imgh){
+               $(this).addClass('_h');
+          }else if(imgh >= imgw){
+               $(this).removeClass('_h');
+          }
+     });
+}
+function metaSttng(){//페이지에 따라 변경되는 검색 메타 데이터
+	let mgnUrl = window.location.href;
+	let [, ctegory, detail] = window.location.pathname.split("/");
+	let metaMgzinePlsTtl = "우리집 인테리어, 집꾸미기에 대한 고민을 일룸에서 해결하세요."
+	let metaMgzineDscriptn = "번뜩이는 영감과 재밌는 이야기로 가득찬 일룸 매거진을 만나보세요. 일룸 제품에 담겨있는 이야기 / 더 멋진 집으로 꾸밀 수 있는 다양한 팁 / 우리집과 집안의 다양한 공간에 관한 고민 해결 / 일룸과 함께해주신 분들의 행복한 일상들을 매거진을 통해 전달해 드립니다."
+	let metaMgzineKeywrds = "인테리어,가구,집꾸미기,아이디어,솔루션,라이프스타일,침실,거실,주방,키즈룸,학생방,서제,펫가구"
+	let metaMgznKywrdSub = "인테리어,가구,집꾸미기,컨셉,공간,라이프스타일,";
+	let subdetail = detail.replace(/[0-9]/g,"");
+
+	let metaMgznPlsTtlPrdct = $('.bnnrTtlBx').find('.hdrTtl2').text();
+	let metaMgznDscrpPrdct = $('.bnnrTtlBx').find('.hdrSubTtl2').text();
+	var metaMkeyPrdct = $('.tgLst').find('.lst');
+	let wrdSet = new Set();
+	metaMkeyPrdct.each(function(index){
+		var prctKy = $(this).text().replace(/\s/g,'');
+		wrdSet.add(''+prctKy+'');
+	});
+	var prctKy = [...wrdSet];
+	let metaMgznKywrd_prcts = metaMgznKywrdSub+prctKy;
+	var metaMPrdctImg = $('._mgznPrdctDtlPg').find('.imgBx:eq(0)').find('img').attr('src');
+	let metaMPrdctImgUrl = window.location.host+metaMPrdctImg;
+
+	let metaMgznPlsTtlIdea = $('._mgznIdeaDtlPg').find('.hdrTtl2').text();
+	var mtMDIdea = $('._mgznIdeaDtlPg').find('.cUItmp-ttl').find('.tmpTxt');
+	let metaMgznDscrpIdea = "";
+	mtMDIdea.each(function(index){
+		if(index > 0 ) {
+			metaMgznDscrpIdea += " | ";
+		}
+		metaMgznDscrpIdea += $(this).text().replace(/\s/g,'');
+	});
+	var ideaKy = $('._mgznIdeaDtlPg').find('.dlSmBxCntnts2');
+	var ideaKyLst = ""
+	ideaKy.each(function(index){
+		if(index > 0) {
+			ideaKyLst += ",";
+		}
+		ideaKyLst += $(this).text().replace(/\s/g,'').replace(/[&]/g,',');});
+		let metaMgznKywrd_Idea = metaMgznKywrdSub+ideaKyLst;
+		let metaMgznPlsTtlSltn = $('._mgznSltnDtlPg').find('.hdrTtl2').text();
+		var mtMDSltn = $('._mgznSltnDtlPg').find('.cUItmp-ttl').find('.tmpTxt');
+		let metaMgznDscrpSltn2 = "";
+		mtMDSltn.each(function(index){
+			if(index > 0 ) {
+				metaMgznDscrpSltn2 += " | ";
+			}
+			metaMgznDscrpSltn2 += $(this).text().replace(/\s/g,'');
+		});
+		var mtMDSltnTxt = $('._mgznSltnDtlPg').find('._subTtl4Bx.qutIcn').text();
+		let metaMgznDscrpSltn =  mtMDSltnTxt + " - " + metaMgznDscrpSltn2;
+		let metaMgznPlsTtlStory = $('._mgznStryDtlPg').find('.hdrTtl2').text();
+		let mtMDStory = $('._mgznStryDtlPg').find('._subTtl4Bx.qutIcn').text();
+		let metaMgznDscrpStory = "‶"+mtMDStory+"″"+" - 일룸 제품을 구매해주신 고객님들이 직접 전하는 후기들을 통해 다양한 아이디어와 가구 선택에 도움이되는 정보를 확인하세요." ;
+
+	if(ctegory == "magazine"){
+		if(detail == "lst"){
+			document.title = "일룸 매거진 | 번뜩이는 영감과 재밌는 이야기로 가득찬 일룸 매거진을 만나보세요.";
+			$("head").append('<meta property="og:title" content="일룸 매거진 | 번뜩이는 영감과 재밌는 이야기로 가득찬 일룸 매거진을 만나보세요."/>');
+			$("head").append('<meta property="og:site_name" content="일룸 매거진">');
+			$("head").append('<meta property="og:description" content="일룸 매거진을 통해 일룸 제품의 숨겨진 이야기와 멋진 집으로 꾸미는 다양한 가구 인테리어 팁을 알아보세요. 우리 집에 관한 고민과 일상을 나누며 일룸의 알찬 소식을 만날 수 있습니다."/>');
+			$("head").append('<meta name="description" content="일룸 매거진을 통해 일룸 제품의 숨겨진 이야기와 멋진 집으로 꾸미는 다양한 가구 인테리어 팁을 알아보세요. 우리 집에 관한 고민과 일상을 나누며 일룸의 알찬 소식을 만날 수 있습니다.">');
+			$("head").append('<meta name="keywords" content="'+metaMgzineKeywrds+'">');
+		}else if(subdetail == "product_"){
+			document.title = "일룸 매거진 : "+metaMgznPlsTtlPrdct;
+			$("head").append('<meta property="og:title" content="일룸 매거진"/>');
+			$("head").append('<meta property="og:site_name" content="일룸 매거진 - 제품"/>');
+			$("head").append('<meta property="og:description" content="'+metaMgznPlsTtlPrdct+'"/>');
+			$("head").append('<meta name="description" content="'+metaMgznDscrpPrdct+'/">');
+			$("head").append('<meta name="keywords" content="'+metaMgznKywrd_prcts+'"/>');
+			$("head").append('<meta property="og:image" content="'+metaMPrdctImgUrl+'" />');
+		}else if(subdetail == "idea_"){
+			document.title = "일룸 매거진 : "+metaMgznPlsTtlIdea;
+			$("head").append('<meta property="og:title" content="일룸 매거진"/>');
+			$("head").append('<meta property="og:site_name" content="일룸 매거진 - 아이디어"/>');
+			$("head").append('<meta property="og:description" content="일룸이 전하는 아이디어 - '+metaMgznPlsTtlIdea+'"/>');
+			$("head").append('<meta name="description" content="일룸이 전하는 아이디어 - '+metaMgznDscrpIdea+'"/>');
+			$("head").append('<meta name="keywords" content="'+metaMgznKywrd_Idea+'"/>');
+			var metaMIdeaImg = $('._mgznIdeaDtlPg').find('.bgImgBx:eq(0)').css("background-image").replace(/^url\(['"](.+)['"]\)/, '$1');
+			$("head").append('<meta property="og:image" content="'+metaMIdeaImg+'" />');
+		}else if(subdetail == "solution_"){
+			document.title = "일룸 매거진 : "+metaMgznPlsTtlSltn;
+			$("head").append('<meta property="og:title" content="일룸 매거진"/>');
+			$("head").append('<meta property="og:site_name" content="일룸 매거진 - 솔루션"/>');
+			$("head").append('<meta property="og:description" content="일룸이 전하는 솔루션 - '+metaMgznPlsTtlSltn+'"/>');
+			$("head").append('<meta name="description" content="일룸이 전하는 솔루션 - '+metaMgznDscrpSltn+'"/>');
+			var metaMSltnImg = $('._mgznSltnDtlPg').find('.bgImgBx:eq(0)').css('background-image').replace(/^url\(['"](.+)['"]\)/, '$1');
+			$("head").append('<meta property="og:image" content="'+metaMSltnImg+'" />');
+		}else if(subdetail == "story_"){
+			document.title = "일룸 매거진 : "+metaMgznPlsTtlStory;
+			$("head").append('<meta property="og:title" content="일룸 매거진"/>');
+			$("head").append('<meta property="og:site_name" content="일룸 매거진 - 스토리"/>');
+			$("head").append('<meta property="og:description" content="'+metaMgznPlsTtlStory+'"/>');
+			$("head").append('<meta name="description" content="'+metaMgznDscrpStory+'"/>');
+			var metaMStoryImg = $('._mgznStryDtlPg').find('.bgImgBx:eq(0)').css('background-image').replace(/^url\(['"](.+)['"]\)/, '$1');
+			$("head").append('<meta property="og:image" content="'+metaMStoryImg+'" />');
+		}
+		$("head").append('<meta property="og:url" content="'+mgnUrl+'" />');
+		$("head").append('<meta property="og:image:width" content="1200"/>');
+		$("head").append('<meta property="og:image:height" content="630"/>');
+	}
+}
+
+function tabAction(){  //탭메뉴액션
+	const tbCntnt = $('._tabDataBox');
+	const tbData = tbCntnt.find('._tbData');
+	if(tbData.length == 0){
+		tbCntnt.addClass('noData');
+	}else{
+		tbCntnt.removeClass('noData');
+	}
+
+	$(document).on('click', '.tbMn', function(){
+		const tbon = $(this);
+		const tbLst = $(this).parents('.tbMnBx');
+		const tbBx = tbLst.parents('.tabCntntBx');
+		const tbCntnt = tbBx.find('._tabDataBox');
+		const tbData = tbCntnt.find('._tbData');
+		const tbBtn = tbLst.find('.tbMn');
+		tbBtn.removeClass('on');
+		tbon.addClass('on');
+		if(tbCntnt.length <= 1){
+			//탭메뉴갯수 상관없이 클릭한 탭메뉴에 대한 데이터를 아래 하나의 _tabDataBox 박스에 데이터를 로딩하여 사용
+		}else{
+			const tbBtnIdx = tbLst.find('.tbMn').index($(this));
+			const tbCntntIdx = tbBx.find('._tabDataBox:eq(' + tbBtnIdx + ')');
+			tbCntnt.removeClass('on');
+			tbCntntIdx .addClass('on');
+		}
+		if(tbData.length == 0){
+			tbCntnt.addClass('noData');
+		}else{
+			tbCntnt.removeClass('noData');
+		}
+	});
+}

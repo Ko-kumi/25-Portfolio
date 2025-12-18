@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>서혜윤포폴</title>
+    <link rel="stylesheet" href="css/fullpage1.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/3.1.1/fullpage.min.css">   
+    <link rel="icon" href="image/logo.png"image/x-icon">
+
+
+   <style>
+@import url('https://fonts.googleapis.com/css2?family=Delius&family=Do+Hyeon&family=Jockey+One&family=Kaushan+Script&family=Nanum+Gothic&family=Pinyon+Script&family=Vina+Sans&display=swap');
+
+    body{
+    font-family: arial,helvetica;
+}
+
+h1{
+    font-size: 6em;
+    font-size: calc(2em + 2vw);
+    margin:0;
+}
+a
+.section{
+    color: #252525;
+    text-align:center;
+}
+
+/* Backgrounds colors for sections */
+/*.fp-section:nth-child(1){
+    background-image: linear-gradient(128deg,#fdfdfd,#3f61ff);
+}
+
+.fp-section:nth-child(2){
+    background-image: linear-gradient(128deg,#ff9a3f,#ff4b40);
+}
+
+.fp-section:nth-child(3){
+    background-image: linear-gradient(128deg,#fc40ff,#543fff);
+}
+.fp-section:nth-child(4){
+    background-image: linear-gradient(128deg,#000000,#543fff);
+}
+.fp-section:nth-child(5){
+    background-image: linear-gradient(128deg,#ff6363,#97ffce);
+}*/
+/*.fp-section{ background-image: linear-gradient(128deg,#ff6363,#97ffce);
+} */
+.fp-section{ background-image: #f5f5f5;
+}
+/* Styling Our Menu */
+/* 전체 메뉴를 flex로 가로 정렬 */
+#menu {
+width: 100%;
+ /*background: #FFFFFF; */
+ 
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 100px;
+  justify-content: space-around;
+  padding: 20px 40px;
+  z-index: 9999;
+  list-style: none;
+   font-size: 2rem;
+     
+     font-family: "Jockey One", sans-serif;
+}
+#menu li a {
+    line-height: 2;
+  color: #494949;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 6px 4px;
+  position: relative;
+}
+#menu li a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 0%;
+  height: 5px;
+  background: #e27676;
+  transition: 0.3s;
+}
+#menu li.active a::after,
+#menu li a:hover::after {
+  width: 100%;
+}
+#menu .menu-right{
+    display: flex;
+    gap: 50px;
+    font-size: 2rem;
+}
+
+
+</style>
+</head>
+<body>
+<!-- Custom Menu Navigation -->
+<ul id="menu">
+    <li data-menuanchor="introduction"><a href="#1"><img src="image/logo.png" alt="" width="100px"></a></li>
+    <div class="menu-right">
+        <li data-menuanchor="content"><a href="#2">WEB</a></li>
+        <li data-menuanchor="content"><a href="#3">UI/UX</a></li>
+        <li data-menuanchor="content"><a href="#4">GRAPHIC</a></li>
+        <li data-menuanchor="footer"><a href="#5">AI CONTENT</a></li>
+    </div>
+</ul>
+
+<!-- fullPage.js HTML -->
+<div id="fullpage">
+                    <div class="section" data-anchor="intro">
+                        <div class="hero-section">
+        <div class="floating-container">
+            <img src="image/cake3.png" alt=" 케이크" class="cake-image" width="700px" >
+
+            <div class="profile-button">
+                <span class="initial-text">Profile</span>
+                <div class="profile-info">
+                  <img src="image/프로필.jpg" alt="">
+                </div>
+            </div>
+
+            <div class="skills-button">
+                <span class="initial-text">Skills</span>
+                <div class="skills-info">
+                    <img src="image/skill.png" alt="" width="300px">
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>  
+</div>
+                    <!-- WEB 섹션 (안에 슬라이드들) -->
+                    <div class="section" data-anchor="web">
+                        <div class="slide">
+                                <!--<img src="https://placehold.co/300x300" alt="">--->
+                                <div class="project-info">
+                                <img src="image/Free_iMac_Mockup_1 copy3.png" alt="" width="650px">          
+                                    <h2>LETUS website redesign</h2>
+                                    <p>오렌지 컬러를 기반으로 친근하고 활기 있는 브랜드 톤을 구축하고, 직관적인 UI로 정보 탐색을 쉽게 했습니다.  <br>복잡한 신청 과정을 단순화하고 반응형 디자인을 적용해 다양한 환경에서 일관된 사용성을 제공하도록 설계했습니다.</p>
+                                    <p>개인작업 </p>
+                                    <div class="icon">
+                                    <img src="image/free-icon-photoshop-5968520.png" alt="" style="float: left;">
+                                    <img src="image/free-icon-illustrator-5968472.png" alt="">
+                                    <img src="image/free-icon-figma-5968705.png" alt="">
+                                    <img src="image/free-icon-html-5-174854.png" alt="">
+                                    
+                                    </div>
+                                    
+                                    <a href="letus_redesign/LETUS.html" target="_blank" class="btn">웹페이지</a>
+                                    <a href="https://www.figma.com/proto/9FNHrde0Qu7P6ETGAAmu1H/%EB%A0%88%ED%84%B0%EC%8A%A4-%EB%A6%AC%EB%94%94%EC%9E%90%EC%9D%B8?node-id=87-262&t=o7mrhm9CednkpNow-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=87%3A204" target="_blank" class="btn">폰화면</a>
+                                    <a href="image/LETUS.pdf" target="_blank" class="btn">프로세스</a>
+                                    <!--<div class="enter-hint">→ ENTER</div>--->                               
+                                </div>  
+                            </div> 
+                            <div class="slide">
+                                <!--<img src="https://placehold.co/300x300" alt="">--->
+                                <div class="project-info">
+                                <img src="image/ai.img23.png" alt="" width="650px"; >          
+                                    <h2>Vintage Treasures</h2>
+                                    <p>ai를 활용하여 이미지를 생성하고 보물을 파는 웹사이트를 제작했습니다 </p>
+                                    <p>개인작업 </p>
+                                    <div class="icon">
+                                    <img src="image/free-icon-photoshop-5968520.png" alt="" style="float: left;">
+                                    <img src="image/free-icon-illustrator-5968472.png" alt="">
+                                    <img src="image/free-icon-html-5-174854.png" alt="">
+                                    <img src="image/free-icon-css-3-5968242.png"">
+                                    
+                                    </div>
+                                    <a href="file:///C:/Users/hi/Desktop/%EC%84%9C%ED%98%9C%EC%9C%A4/html/fullpage/ail.html" target="_blank" class="btn">웹페이지</a>
+                                    <!--<div class="enter-hint">→ ENTER</div>--->                               
+                                </div>  
+                            </div> 
+                            </div> 
+                                        
+                                    
+                    <div class="section" data-anchor="uiux">
+                        <div class="slide">        
+                                <div class="project-info2">
+                                    <div class="app-mockup">
+                                    <img src="image/haon copy.png" alt="" width="500px"></div> 
+                                    <div class="description-group">  
+                                    <h2><img src="image/haon.png" alt="" width="300px"></h2>
+                                    <div class="texts">
+                                    <span>여행항공 소셜 어플리게이션 </span>
+                                    <p>
+                                        사용자 편의성을 강조한 모바일 앱 디자인 컨셉입니다. <br>
+                                        다양한 화면과 레이아웃을 통해 서비스의 기능과 사용자 <br> 흐름을 시각적으로 설계한 깔끔하고 직관적인 디자인을 통해 
+                                        사용자가 앱을 쉽게 탐색하고 정보를 얻을 수 있도록 구성했습니다. </p>
+                                    <p class="team-work">팀작업 - 공항상세페이지 </p>
+
+                                    <div class="icon">
+                                    <img src="image/free-icon-photoshop-5968520.png" alt="">
+                                    <img src="image/free-icon-illustrator-5968472.png" alt="">
+                                    <img src="image/free-icon-figma-5968705.png" alt="">
+                                    <img src="image/피그마2.png" alt="" >              
+                                    </div>
+                                </div>
+                                    <a href="https://www.figma.com/proto/0Zbk9tXdhbGlnzxdT5VeaX/%ED%95%98%EC%98%A8-%ED%8C%80%ED%94%8C-%ED%8F%AC%ED%8F%B41?node-id=0-1&p=f&t=omeSiyyhhRGmzRME-0&scaling=scale-down&content-scaling=fixed&starting-point-node-id=3%3A4207&show-proto-sidebar=1" target="_blank" class="webpage-btn">prototype</a>
+                                    </div>
+                                </div>
+                                        <div class="slide">        
+                                <div class="project-info2">
+                                    <div class="app-mockup">
+                                    <img src="image/호텔-removebg-preview11.png" alt="" width="800px"> </div> 
+                                    <div class="description-group">  
+                                    <h2><img src="image/호텔1-removebg-preview.png" alt="" width="300px"></h2>
+                                    <div class="texts">
+                                    <span>가상의 우주호텔 웹페이지 </span>
+                                    <p>
+                                        우주선, 행성, 무중력 상태의 인물 등과 같은 시각적 요소를 사용해 우주 여행과 숙박에 대한 판타지를 시각적으로 표현하고 . 
+                                        전반적으로 어둡고 신비로운 색상을 사용하여 우주 공간의 분위기를 강조했습니다. </p>
+                                    <p class="team-work">팀작업 - 메인페이지 , 로고디자인, 멤버십 , 호텔역사페이지,  기획서  </p>
+
+                                    <div class="icon">
+                                    <img src="image/free-icon-photoshop-5968520.png" alt="">
+                                    <img src="image/free-icon-illustrator-5968472.png" alt="">                
+                                    <img src="image/free-icon-figma-5968705.png" alt="">                
+                                    </div>
+                                </div>
+                                    <a href="https://www.figma.com/proto/Plr8buUADrrofACMNMYOO2/%EC%A0%9C%EB%AA%A9-%EC%97%86%EC%9D%8C?node-id=0-1&p=f&t=bdFzhqWkFDWeRI29-0&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1%3A257" target="_blank" class="webpage-btn">prototype</a>               
+                                </div>                     
+                            </div>                     
+                        </div>
+                    </div>
+                </div> 
+                    <div class="section" data-anchor="graphic">
+                       
+                <div class="slide">
+            <div class="gallery-container">
+                <div class="design-item item-1" data-index="1">
+                <img src="image/8.3 Retro display mockup copy.jpg" alt="레트로 디스플레이 목업">
+                </div>
+                <div class="design-item item-2" data-index="2">
+                <img src="image/노트북 가방 copy.png" alt="노트북 가방 디자인">
+                </div>
+                <div class="design-item item-3" data-index="3">
+                <img src="image/image02.png" alt="노트북 가방 디자인">
+
+               
+                </div>
+                <div class="design-item item-4" data-index="4">
+                    <img src="image/siy.jpg" alt="" >
+                </div>
+            </div>
+                </div>
+
+             <div class="slide">
+                <img src="image/화면 캡처 2025-11-14 114708.jpg" alt="" width="70% ">
+             
+             </div>
+             <div class="slide">
+                <img src="image/화면 캡처 2025-11-14 124432.jpg" alt="" width="70% ">
+             
+             </div>
+    </div>
+
+                
+                        
+
+                    <div class="section" data-anchor="ai">
+                         <div class="slide">  
+                      <iframe width="560" height="315" src="https://www.youtube.com/embed/ymIF2PVZHAU?si=Wg5gCFSN4w0uYK10" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <div class="end">" 본 페이지는 상업적 목적이 아닌 개인 포트폴리오용으로 제작되었습니다."
+                            </div>
+                        </div>
+                </div>
+                    
+</div>
+
+ <!----팝잇콘 넣기 , 푸터에 " 본 페이지는 상업적 목적이 아닌 개인 포트폴리오용으로 제작되었습니다."  넣기 각 페이지 마다 팝잇콘 넣기 -->
+</div>
+
+    <script src="slider.js"></script>
+
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/3.1.1/fullpage.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/3.1.1/fullpage.min.js"></script>
+<script>
+new fullpage('#fullpage', {
+    anchors: ['intro','web','uiux','graphic','ai'],
+    menu: '#menu',
+    fixedElements: '#menu',
+    navigation: false,
+    controlArrows: true,
+    slidesNavigation: false,
+    scrollHorizontally: true,
+    loopHorizontal: false, /* 마지막 → 첫 슬라이드 자동 넘어가기 꺼둠 */
+
+    onSlideLeave: function(section, origin, destination, direction){
+        const slides = section.item.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        const prevArrow = section.item.querySelector('.fp-prev');
+        const nextArrow = section.item.querySelector('.fp-next');
+
+        /* 첫 슬라이드 → 왼쪽 화살표 숨김 */
+        if (destination.index === 0) {
+            prevArrow.style.opacity = "0";
+            prevArrow.style.pointerEvents = "none";
+
+            nextArrow.style.opacity = "1";
+            nextArrow.style.pointerEvents = "auto";
+        }
+
+        /* 마지막 슬라이드 → 오른쪽 화살표 숨김 */
+        else if (destination.index === totalSlides - 1) {
+            nextArrow.style.opacity = "0";
+            nextArrow.style.pointerEvents = "none";
+
+            prevArrow.style.opacity = "1";
+            prevArrow.style.pointerEvents = "auto";
+        }
+
+        /* 중간 슬라이드 → 둘 다 표시 */
+        else {
+            prevArrow.style.opacity = "1";
+            prevArrow.style.pointerEvents = "auto";
+            nextArrow.style.opacity = "1";
+            nextArrow.style.pointerEvents = "auto";
+        }
+    },
+
+    afterLoad: function(origin, destination){
+        const prevArrow = destination.item.querySelector('.fp-prev');
+        if(prevArrow){
+            prevArrow.style.opacity = "0";
+            prevArrow.style.pointerEvents = "none";
+        }
+    }
+});
+
+
+ 
+document.addEventListener('DOMContentLoaded', function() {
+  const items = document.querySelectorAll('.design-item');
+
+  items.forEach(item => {
+    item.addEventListener('mouseenter', () => {
+      item.classList.add('is-enlarged');
+      // z-index는 CSS에서 is-enlarged 클래스가 적용될 때 변경되지만,
+      // 혹시 모를 상황을 대비해 JS에서도 직접 설정할 수 있습니다.
+      // item.style.zIndex = '10'; // 이미 CSS에서 처리되므로 제거해도 무방합니다.
+    });
+
+    item.addEventListener('mouseleave', () => {
+      item.classList.remove('is-enlarged');
+      // z-index를 기본 값으로 되돌립니다.
+      item.style.zIndex = '1'; 
+    });
+  });
+});
+
+
+</script>
+
+
+    
+</body>
+</html>

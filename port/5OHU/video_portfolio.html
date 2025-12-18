@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>비디오 포트폴리오 | [사용자 이름]</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* 폰트 임포트 */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ebe4e1; /* 배경색 */
+            color: #443a39; /* 기본 텍스트 색상 */
+        }
+        
+        /* 뷰 전환을 위한 숨김 클래스 정의 */
+        .hidden-view {
+            display: none;
+        }
+
+        .video-grid {
+            /* 모바일 1열, 태블릿/데스크톱 2열 */
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 2rem;
+        }
+        @media (min-width: 768px) {
+            .video-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        
+        .video-card {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+            transition: transform 0.3s ease;
+        }
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.15);
+            cursor: pointer; /* 클릭 가능한 요소임을 표시 */
+        }
+
+        .video-thumbnail-container {
+            position: relative;
+            padding-top: 56.25%; /* 16:9 비율 유지 (YouTube 및 일반 비디오에 적합) */
+        }
+        .video-thumbnail-container img,
+        .video-thumbnail-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .video-info {
+            padding: 1.5rem;
+        }
+
+        /* TikTok Link Card 전용 스타일: 기존 #tiktok-section 스타일 반영 */
+        .tiktok-link-card {
+            background-color: #fcfaf8; /* 기존 #tiktok-section 배경색 */
+            border: 1px solid #c8c0bb; /* 기존 #tiktok-section 보더 */
+            /* 카드 내부 콘텐츠를 위한 Flex 설정 */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem !important; /* 기존 #tiktok-section 패딩 3rem 적용 */
+            text-align: center;
+        }
+        /* 마우스 오버 시 스타일 유지 */
+        .tiktok-link-card:hover {
+            background-color: #ffffff; 
+            border: 1px solid #c8c0bb; /* 보더 유지 */
+        }
+    </style>
+</head>
+<body>
+
+    <header class="bg-[#524d47] py-4">
+        <div class="max-w-6xl mx-auto px-6 md:px-8 flex items-center justify-between">
+            <h1 class="text-2xl font-bold text-[#b8c1c9]">Video Portfolio</h1>
+            <a href="potf.html" class="text-[#FFD662] hover:text-white transition duration-200 font-medium">
+                <i class="fas fa-arrow-left mr-2"></i>포트폴리오 홈으로
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto py-16 px-6 md:px-8">
+        
+        <section id="video-gallery">
+            <h2 class="text-4xl font-extrabold mb-4 text-[#443a39]">🎬 영상 편집 작업물</h2>
+            <p class="text-lg mb-12 text-[#7a6a62]">프리미어 프로, 에프터 이펙트 등을 활용한 영상 편집 포트폴리오입니다. (유튜브, 광고 영상 등)</p>
+            
+            <div class="video-grid grid">
+                
+                <div class="video-card" onclick="showView('detail')">
+                    <div class="video-thumbnail-container">
+                        <img src="메인.jpg" alt="영상 작업물 1 썸네일">
+                    </div>
+                    <div class="video-info">
+                        <h3 class="text-2xl font-bold mb-2">교회 UCC[보물지옥]</h3>
+                        <p class="text-base text-gray-700">작업 내용: 기획, 촬영, 연출, 편집</p>
+                        <p class="text-sm text-gray-500 mt-2">사용 앱: CapCut</p>
+                    </div>
+                </div>
+
+                <div class="video-card tiktok-link-card shadow-xl hover:shadow-2xl transition duration-300">
+                    <a href="https://www.tiktok.com/@juronene" target="_blank" 
+                       class="flex flex-col items-center justify-center h-full w-full">
+                        
+                        <h3 class="text-3xl font-extrabold mb-4 text-[#3d2a2a]">📱 숏폼 영상 보러가기</h3>
+                        
+                        <p class="text-lg text-gray-700 mb-6">저의 최신 숏폼(Short-form) 콘텐츠는 TikTok 채널에서 확인하실 수 있습니다.</p>
+                        
+                        <span class="inline-flex items-center justify-center bg-black hover:bg-gray-800 text-white font-semibold py-3 px-8 rounded-full transition duration-300 shadow-lg">
+                            <i class="fab fa-tiktok text-xl mr-3"></i>
+                            TikTok 채널 방문하기
+                        </span>
+                        <p class="text-xs text-gray-500 mt-4">클릭하시면 새 탭에서 TikTok 페이지가 열립니다.</p>
+                    </a>
+                </div>
+            
+            </div>
+        </section>
+        
+        <div id="video-detail-view" class="hidden-view">
+            
+            <nav class="text-sm text-[#7a6a62] mb-10 flex items-center space-x-2">
+                <a href="#" onclick="showView('gallery')" class="hover:text-[#443a39] font-medium text-lg">
+                    <i class="fas fa-arrow-left mr-2"></i>작업물 목록으로 돌아가기
+                </a>
+            </nav>
+            
+            <h2 class="text-4xl font-extrabold mb-8 text-[#443a39]">교회 UCC[보물지옥]</h2>
+            
+            <section class="mb-12">
+                <h3 class="text-2xl font-bold mb-6 text-[#443a39] border-l-4 border-[#FFD662] pl-3">작업 스틸컷 및 상세 정보</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white p-2 rounded-lg shadow-md">
+                        <img src="메인.jpg" alt="스틸컷 1" class="w-full h-auto rounded-md object-cover">
+                        <p class="text-center text-sm text-gray-600 mt-2">메인 장면</p>
+                    </div>
+                    <div class="bg-white p-2 rounded-lg shadow-md">
+                        <img src="하이라이트.jpg" alt="스틸컷 2" class="w-full h-auto rounded-md object-cover">
+                        <p class="text-center text-sm text-gray-600 mt-2">하이라이트</p>
+                    </div>
+                    <div class="bg-white p-2 rounded-lg shadow-md">
+                        <img src="헬기.jpg" alt="스틸컷 3" class="w-full h-auto rounded-md object-cover">
+                        <p class="text-center text-sm text-gray-600 mt-2">장면2</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-[#FFD662]">
+                <h3 class="text-2xl font-bold mb-4 text-[#443a39]">프로젝트 상세 요약</h3>
+                <ul class="space-y-3 text-lg text-gray-700">
+                    <li class="flex items-start">
+                        <i class="fas fa-pencil-alt w-6 text-[#FFD662] mt-1 mr-2"></i> 
+                        <div class="flex-1">
+                            <span class="font-semibold">작업 참여:</span> 기획, 촬영, 연출, 편집
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-desktop w-6 text-[#FFD662] mt-1 mr-2"></i> 
+                        <div class="flex-1">
+                            <span class="font-semibold">사용 프로그램:</span> CapCut (모바일 편집)
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fab fa-youtube w-6 text-red-600 mt-1 mr-2"></i> 
+                        <div class="flex-1">
+                            <span class="font-semibold">완성 영상 링크:</span> 
+                            <a href="https://youtu.be/2jzQ49jEvXk" target="_blank" class="text-blue-600 hover:text-blue-800 underline break-words">https://youtu.be/2jzQ49jEvXk</a>
+                        </div>
+                    </li>
+                </ul>
+                
+                <div class="mt-10 text-center">
+                    <a href="https://youtu.be/2jzQ49jEvXk" target="_blank" class="inline-flex items-center justify-center bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-10 rounded-full transition duration-300 shadow-xl text-lg">
+                        <i class="fab fa-youtube text-xl mr-3"></i>
+                        YouTube에서 전체 영상 시청하기
+                    </a>
+                </div>
+            </section>
+
+        </div>
+        </main>
+    
+    <footer class="bg-[#1f2937] py-8 mt-12 text-center text-sm text-gray-400">
+        &copy; 2025 [oh hwi]. All rights reserved.
+    </footer>
+
+    <script>
+        // 뷰 전환을 담당하는 범용 함수
+        function showView(viewName) {
+            const galleryView = document.getElementById('video-gallery');
+            const detailView = document.getElementById('video-detail-view');
+            
+            // 모든 뷰 숨김
+            galleryView.classList.add('hidden-view');
+            detailView.classList.add('hidden-view');
+
+            // 특정 뷰 표시
+            if (viewName === 'gallery') {
+                galleryView.classList.remove('hidden-view');
+            } else if (viewName === 'detail') {
+                detailView.classList.remove('hidden-view');
+            }
+            
+            // 페이지 상단으로 스크롤 이동
+            window.scrollTo({
+                top: 0, 
+                behavior: 'smooth'
+            });
+        }
+        
+        // 초기 로드 시 'video-gallery' 뷰를 표시
+        document.addEventListener('DOMContentLoaded', () => {
+            // 초기에는 갤러리 뷰만 보이도록 설정
+            document.getElementById('video-detail-view').classList.add('hidden-view'); 
+        });
+    </script>
+
+</body>
+</html>

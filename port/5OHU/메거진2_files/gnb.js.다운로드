@@ -1,0 +1,529 @@
+
+
+
+		jQuery(function(){
+			$.ajax({
+				url : "/cart/count",
+				dataType :"json",
+				method : "get"
+			}).done(function(data){
+				if (data.result > 0) {
+					$(".cartNum").addClass("show");
+					$(".cartNum").text(data.result);
+				} else {
+					$(".cartNum").removeClass("show");
+					$(".cartNum").text(0);
+				}
+			});
+
+			// Menu Setting
+
+			 $("#main_gnb>.gnb_div>.gnb_item>.gnb_item_topMenu>li:first-child").click(function(){
+	                $("#all_menu_layer_popup").css('position', 'absolute');
+	                $("#all_menu_layer_popup").css('display', 'block');
+	                $("#backView").css('display', 'block').css('z-index', '89'); //hyewon_lim 전체메뉴 클릭 시, 백그라운드 생성
+
+	                return false;
+	         });
+	         /*$("#main_gnb>.gnb_div>.gnb_item>.gnb_item_topMenu>li:nth-child(2)").click(function(){
+	                $("#all_menu_layer_popup").css('position', 'absolute');
+	                $("#all_menu_layer_popup").css('display', 'block');
+	                $("#popup_overlay").css('display', 'block'); //hyewon_lim 전체메뉴 클릭 시, 백그라운드 생성
+	                return false;
+	         });*/
+
+	         $("#move_gnb>.gnb_div>.gnb_item>.gnb_item_topMenu>li:first-child").click(function(){
+	                $("#all_menu_layer_popup").css('position', 'fixed');
+	                $("#all_menu_layer_popup").css('display', 'block');
+	                $("#backView").css('display', 'block').css('z-index', '89'); //hyewon_lim 전체메뉴 클릭 시, 백그라운드 생성
+	                return false;
+	         });
+	         /*$("#move_gnb>.gnb_div>.gnb_item>.gnb_item_topMenu>li:nth-child(2)").click(function(){
+	                $("#all_menu_layer_popup").css('position', 'fixed');
+	                $("#all_menu_layer_popup").css('display', 'block');
+	                $("#popup_overlay").css('display', 'block'); //hyewon_lim 전체메뉴 클릭 시, 백그라운드 생성
+	                return false;
+	         });*/
+
+
+			 // Click action
+
+			var gnbBar = $("#main_gnb>.gnb_div>.gnb_item>ul.gnb_item_topMenu");
+			var moveGnbBar = $("#move_gnb>.gnb_div>.gnb_item>ul.gnb_item_topMenu");
+			var almp = $("#all_menu_layer_popup");
+
+	         $gnbClick = function(){
+	        	 if ($.type($(this).attr('data-gnb-no')) == 'undefined' ) { return; }
+
+	        	 var depth = $(this).attr('data-depth-no');
+	        	 var gnb = $(this).attr('data-gnb-no');
+	        	 var parent = $(this).attr('data-parent-no');
+
+	        	 if(typeof(depth) != 'undefined') {
+	        		 switch(depth) {
+		        		 case '0' : location.href = "/product/list.do?categoryNo="+gnb; break; // topMenu
+			        	 case '1' : location.href = "/product/item.do?categoryNo="+gnb; break; // subMenu
+			        	 case '2' : location.href = "/product/item.do?categoryNo="+gnb+"&topParent="+parent+"&depth=2"; break; // subSubMenu
+		        	 }
+	        	 } else {
+	        		 switch (gnb) {
+	        		 	case "magazine" : location.href = "/magazine/lst";  break;
+	        	     }
+	        	 }
+	        	 return false;
+	         };
+
+	         moveGnbBar.find("li").click($gnbClick);
+	         gnbBar.find("li").click($gnbClick);
+
+	         // 전체 layerpopup Gnb
+	         almp.find("div.almp_menu div.almp_menu_title").click($gnbClick);
+	         almp.find("div.almp_menu div.almp_menu_body div.almp_menu_body_subtitle").click($gnbClick);
+	         almp.find("div.almp_menu div.almp_menu_body ul li").click($gnbClick);
+
+	         // css
+	         var almpHeight = parseInt($("#all_menu_layer_popup").css("height"));
+	         var almpLineHeight = almpHeight - 100;
+	         $(".almp_menu").css("height",almpHeight);
+	         $(".almp_menu_line").css("height",almpLineHeight);
+
+	         $(".almp_menu_line").each(function(index){
+	          	var leftIndex = (index + 1) * 110;
+	           	$(this).css("left", leftIndex);
+	         });
+
+           // 전체 메뉴 닫기 (MAIN / MOVE GNB 공통)
+            $("#all_menu_layer_popup>.close, #popup_overlay, #backView").click(function(){
+				$("#all_menu_layer_popup").css('display', 'none');
+				$("#popup_overlay").css('display', 'none');
+				$('#backView').css('display', 'none');
+				$('#backView').removeAttr('style')
+                return false;
+            });
+
+            /*검색팝업 열릴 때 추천검색어 생성 171030 지영*/
+            function onkeyword(){
+            	$.ajax({
+        			url : "/keyword/getSearchKeyword",
+        			dataType :"json",
+        			cache : false,
+        			method : "post"
+        		}).done(function(data){
+        			var list=[];
+        			list = data.list;
+        			$("#searchKeyword").empty();
+        			if(list.length==0){
+
+        			}else{
+        				$.each(list, function(index, value) {
+        					 $("#searchKeyword").append("<li style='cursor:pointer'onclick='goKeyword(this.id)'id='"
+        							 +index+value.keyword+"'># "+value.keyword+"</li>");
+
+
+        				});
+        			}
+        		});
+            }
+
+            // 추천 컨텐츠 적용					2019. 08. 22. 최현서
+            function onSearchkeyword(){
+            	$.ajax({
+            		url : "/keyword/getContentsKeyword",
+            		dataType :"json",
+            		cache : false,
+            		method : "post"
+            	}).done(function(data){
+            		var list=[];
+            		list = data.list;
+            		$("#contentsKeyword").empty();
+            		if(list.length==0){
+
+            		}else{
+            			$.each(list, function(index, value) {
+
+            				// Full Url 일 경우 새창, 아닐경우 페이지 이동 처리
+            				/*if(value.linkUrl.includes("http")) {
+            					$("#contentsKeyword").append("<li style='cursor:pointer' class='contentsKeyword' onclick='window.open(\"" + value.linkUrl + "\")' id='" + value.idx + "'># " + value.contents + "</li>");
+            				} else {
+            					$("#contentsKeyword").append("<li style='cursor:pointer' class='contentsKeyword' onclick='location.href=\"" + value.linkUrl + "\"' id='" + value.idx + "'># " + value.contents + "</li>");
+            				}*/
+
+            				//검색 추천컨텐츠 클릭수 수집 위해 onclick시 함수 호출 2019.11.20 ysi
+            				$("#contentsKeyword").append("<li style='cursor:pointer' onclick='contentsClick(\"" + value.linkUrl + "\", "+value.idx+")' id='" + value.idx + "'># " + value.contents + "</li>");
+            			});
+            		}
+            	});
+            }
+
+
+
+            ///////////////////////////////////////////////////////////////1030
+
+            $("#search_input").keyup(function(e){
+
+            	 if($("#search_input").val()!=''&& $("#search_input").val()!=null){
+					$('.srchTxtCls').css('display', 'inline-block');
+	            	 $.ajax({
+	     	 			url : "/mainSearch/getAutoKeyword",
+	     	 			data:{
+	     					"keyword" : $("#search_input").val()
+	     				},
+	     	 			dataType :"json",
+	     	 			cache : false,
+	     	 			method : "post"
+	     	 		}).done(function(data){
+	     	 			var list=[];
+	     	 			list = data.list;
+	     	 			$("#autoKeyword").empty();
+	     	 			if(list.length==0){
+	     	 				$("#autoKeyword").css("border-bottom","0px");
+	     	 			}else{
+	     	 				$.each(list, function(index, value) {
+
+	     	 					if(value.tag!=""){
+	     	 						$("#autoKeyword").append("<li style='cursor:pointer'onclick='goKeyword(this.id)'id='"
+	     	 							 +index+value.tag+"'>"+value.tag+"</li>");
+	     	 					}
+
+	     	 				});
+	     	 				$("#autoKeyword").css("border-bottom", "1px solid #f0f0f0");
+	     	 			}
+	     	 		});
+            	}else{
+            		$("#autoKeyword").empty();
+            		$("#autoKeyword").css("border-bottom","0px");
+					$('.srchTxtCls').css('display', 'none');
+            	}
+            	if(e.keyCode==13)
+            		 goSearch();
+            });
+
+
+            // 검색 팝업 열기
+            $("#search_icon_absolute").click(function(){
+                $("#search_box_layer_popup").css('position', 'absolute');
+                $("#search_box_layer_popup").css('display', 'inline-flex');
+                $("#backView").css('display', 'block');
+                onkeyword();
+                onSearchkeyword();
+                return false;
+            });
+            $("#search_icon_fixed").click(function(){
+                $("#search_box_layer_popup").css('position', 'fixed');
+                $("#search_box_layer_popup").css('display', 'inline-flex');
+                $("#backView").css('display', 'block');
+                onkeyword();
+                onSearchkeyword();
+                return false;
+            });
+
+            // 검색 팝업 닫기 (주변 뷰 터치 시 닫힘)
+			$('#searchClose').click(function(){
+				$("#search_box_layer_popup").css('display', 'none');
+				$("#backView").css('display', 'none');
+				$("#search_input").val('');
+				return false;
+			});
+
+			$('#backView').click(function(){
+				$("#search_box_layer_popup").css('display', 'none');
+				$("#backView").css('display', 'none');
+				$("#search_input").val('');
+				$('#backView').removeAttr('style');
+				return false;
+			});
+
+			/* 입력 검색어 삭제 */
+			$('.srchTxtCls').click(function(){
+				var searchBar = $('#search_input');
+				searchBar.val('');
+				$("#autoKeyword").empty();
+				$("#autoKeyword").css("border-bottom","0px");
+				$(this).css('display', 'none');
+				return false;
+			});
+
+            // 스크롤 Move GNB FADE IN/OUT
+
+            $(window).scroll(function(){
+
+            	 var scrollValue = $(window).scrollTop();
+
+                if(scrollValue > 190) {
+                    // move gnb show
+
+                    //$("#move_gnb").fadeIn();
+                    $("#move_gnb").css("display","flex");
+                }else {
+                    // move gnb hide
+
+                  //  $("#move_gnb").fadeOut("fast");
+                    $("#move_gnb").css("display","none");
+                    //alert(scrollValue);
+                }
+
+                scrollValue = $(window).scrollTop();
+            });
+
+
+            function gnb(item) {
+            	console.log(item);
+            }
+
+			$('.scrllTpBtn').click(function(){
+				$('html').animate({scrollTop:0}, 200);
+			});
+
+			$(window).scroll(function(){
+				const tmp = $(this).scrollTop();
+				if (tmp > 0){
+					const maxHeight = $(window).height();
+					if (maxHeight <= tmp) {
+						$('.scrllTpBtn').addClass('on');
+				    }
+				}else if(tmp == 0){
+					$('.scrllTpBtn').removeClass('on');
+				}
+			});
+
+        });
+
+
+		 function goKeyword(key){
+         	location.href = encodeURI("/mainSearch/searchList.do?sort=0&page=1&keyword="+ encodeURIComponent(key.substring(1)));
+         }
+
+         function goSearch(){
+        	 location.href = encodeURI("/mainSearch/searchList.do?sort=0&page=1&keyword="+encodeURIComponent($("#search_input").val()));
+
+        	 fbq('track', 'Search', {search_string : $("#search_input").val()});
+         }
+
+
+
+
+        /*IOS 이동 로그 남기기 by 남의현 2018-05-15*/
+     	function iosLog(userNo, userId, inflowPath){
+
+     		if(isBrowserCheck() =="Chrome" || isBrowserCheck() =="Firefox"){
+
+     			$.ajax({
+        			url: "/ios/insertIosLog.do",
+        			cache: false,
+        			method: "post",
+        			dataType: "json",
+        			data: {"userNo" : userNo, "inflowPath" : inflowPath}
+        		}).done(function(data){
+        			if(data.result!=1){
+        				alert('공간제안서비스 이동에 문제가 생겼습니다. 다시 시도해주십시오.')
+        				return false;
+        			}else{
+        				window.open("https://iloom.urbanbase.com/login?id="+userId,"_blank")
+        			}
+        		})
+
+				}else{
+					alert("Chrome 혹은 Firefox 브라우저를 이용해주세요.");
+				}
+
+
+    	}
+
+     	function isBrowserCheck(){
+     		var agt = navigator.userAgent.toLowerCase();
+     		if (agt.indexOf("chrome") != -1) return 'Chrome';
+     		if (agt.indexOf("firefox") != -1) return 'Firefox';
+     		}
+
+        function isBrowserCheck(){
+    		var agt = navigator.userAgent.toLowerCase();
+    		if (agt.indexOf("chrome") != -1) return 'Chrome';
+    		if (agt.indexOf("firefox") != -1) return 'Firefox';
+    	}
+
+
+
+
+
+
+
+         /*
+			 *  // ajax GNB Call
+			 *
+			 * $.ajax({
+				url:"/category/main.do",
+				dataType: "json",
+				cache: false,
+				method:"post"
+			}).done(function (data){
+				// topMenu, subMenu, subSubMenu
+				gnbBar.append("<li><img src='/img/front/gnb/icon_gnb_menu.png' /></li><li>전체</li>");
+				moveGnbBar.append("<li><img src='/img/front/gnb/icon_gnb_menu.png' /></li><li>전체</li>");
+
+				for(var i = 0 ; i < data.topMenu.length ; i ++) {
+					//topMenu
+					gnbBar.append("<li data-depth-no=0 data-gnb-no="+data.topMenu[i].categoryNo+">"+data.topMenu[i].categoryNm
+							+ "<div style='height:16px;'></div>"
+							+ "<ul class='gnb_item_innerMenu'></ul></li>");
+					moveGnbBar.append("<li data-depth-no=0 data-gnb-no="+data.topMenu[i].categoryNo+">"+data.topMenu[i].categoryNm
+							+ "<div style='height:22px;'></div>"
+							+ "<ul class='gnb_item_innerMenu'></ul></li>");
+
+					//almp
+					almp.append(
+							"<div class='almp_menu'>"
+							+ "<div class='almp_menu_title' data-depth-no=0 data-gnb-no="+data.topMenu[i].categoryNo+">"
+							+ data.topMenu[i].categoryNm
+							+ "</div>"
+							+ "<div class='almp_menu_body'></div></div>" );
+
+					//subMenu
+					for (var j = 0 ; j < data.subMenu.length ; j++) {
+						if (data.subMenu[j].parent == data.topMenu[i].categoryNo) {
+							$("#main_gnb>.gnb_item>.gnb_item_topMenu>li:nth-child("+(i+3)+")>.gnb_item_innerMenu").append("<li data-depth-no=1 data-gnb-no="+data.subMenu[j].categoryNo+">"+data.subMenu[j].categoryNm+"</li>");
+							$("#move_gnb>.gnb_item>.gnb_item_topMenu>li:nth-child("+(i+3)+")>.gnb_item_innerMenu").append("<li data-depth-no=1 data-gnb-no="+data.subMenu[j].categoryNo+">"+data.subMenu[j].categoryNm+"</li>");
+						}
+					}
+
+				}
+
+				var topMenuCount = data.topMenu.length;
+
+				for(var i = 0 ; i < data.topMenu.length ; i ++) {
+					//almp subMenu and subSubMenu
+
+					var almpTopMenu = $("#all_menu_layer_popup>div.almp_menu:nth-child("+(i+topMenuCount+2)+")>.almp_menu_body");
+
+
+					for (var k = 0 ; k < data.subMenu.length ; k++) {
+						if (data.subMenu[k].parent == data.topMenu[i].categoryNo) {
+
+
+							almpTopMenu.append(
+									  "<div class='almp_menu_body_subtitle' data-depth-no=1 data-gnb-no="
+									+ data.subMenu[k].categoryNo+">"
+									+ data.subMenu[k].categoryNm
+									+ "</div>");
+
+							var str = ""
+
+							for (var l = 0 ; l < data.subSubMenu.length ; l++) {
+								if (data.subSubMenu[l].parent == data.subMenu[k].categoryNo) {
+									if (l == 0) { str += "<ul>"; }
+									str += "<li data-depth-no=2 data-gnb-no="+data.subSubMenu[l].categoryNo+">"+data.subSubMenu[l].categoryNm+"</li>";
+								}
+							}
+							str += "</ul>";
+							almpTopMenu.append(str);
+
+							almpTopMenu.append("<hr/>");
+						}
+					}
+				}
+
+				gnbBar.append("<li>|</li><li data-gnb-no='series'>시리즈</li>");
+				moveGnbBar.append("<li>|</li><li data-gnb-no='series'>시리즈</li>");
+
+				almp.append("<div class='almp_menu almp_menu_right'>"
+							+ "<div class='almp_menu_title almp_menu_right_title'>시리즈</div>"
+							+ "<div class='almp_menu_body'><hr/>"
+							+ "<ul class='almp_menu_body_right_ul'>"
+							+ "<li>아울렛</li>"
+							+ "<li>공간제안 서비스</li>"
+							+ "<li>매장안내</li>"
+							+ "<li>공지사항</li>"
+							+ "</ul></div></div>");
+
+				 $("#main_gnb>.gnb_item>.gnb_item_topMenu>li:first-child").click(function(){
+		                $("#all_menu_layer_popup").css('position', 'absolute');
+		                $("#all_menu_layer_popup").css('display', 'block');
+		                return false;
+		         });
+		         $("#main_gnb>.gnb_item>.gnb_item_topMenu>li:nth-child(2)").click(function(){
+		                $("#all_menu_layer_popup").css('position', 'absolute');
+		                $("#all_menu_layer_popup").css('display', 'block');
+		                return false;
+		         });
+
+		         $("#move_gnb>.gnb_item>.gnb_item_topMenu>li:first-child").click(function(){
+		                $("#all_menu_layer_popup").css('position', 'fixed');
+		                $("#all_menu_layer_popup").css('display', 'block');
+		                return false;
+		         });
+		         $("#move_gnb>.gnb_item>.gnb_item_topMenu>li:nth-child(2)").click(function(){
+		                $("#all_menu_layer_popup").css('position', 'fixed');
+		                $("#all_menu_layer_popup").css('display', 'block');
+		                return false;
+		         });
+
+
+		         // action
+		         $gnbClick = function(){
+
+		        	 if ($.type($(this).attr('data-gnb-no')) == 'undefined' ) {
+		 				return;
+		 			}
+
+		        	 console.log($(this).attr('data-gnb-no'));
+		        	 console.log($(this).attr('data-depth-no'));
+
+		        	 var depth = $(this).attr('data-depth-no');
+		        	 var gnb = $(this).attr('data-gnb-no');
+
+		        	 // depth는 url 변경
+
+		        	 if(typeof(depth) != 'undefined') {
+		        		 switch(depth) {
+
+			        	 case '0' :
+			        		 // topMenu
+			        		 location.href = "/product/list.do?categoryNo="+gnb;
+
+			        		 break;
+			        	 case '1' :
+			        		 // subMenu
+			        		 location.href = "/product/item.do?categoryNo="+gnb;
+			        		 break;
+			        	 case '2' :
+			        		 // subSubMenu
+			        		 break;
+
+			        	 }
+		        	 }
+		        	 else {
+		        		 switch (gnb) {
+
+		        		 case "series" :
+		        			 location.href = "/series/list.do";
+		        			 break;
+
+		        		 }
+		        	 }
+
+		        	 return false;
+		         };
+		         // 움직이는 gnb Bar
+		         moveGnbBar.find("li").click($gnbClick);
+		         // 상단 gnb
+		         gnbBar.find("li").click($gnbClick);
+
+		         // 전체 layerpopup Gnb
+		         almp.find("div.almp_menu div.almp_menu_title").click($gnbClick);
+		         almp.find("div.almp_menu div.almp_menu_body div.almp_menu_body_subtitle").click($gnbClick);
+		         almp.find("div.almp_menu div.almp_menu_body ul li").click($gnbClick);
+
+
+
+		         // css
+		         var almpHeight = parseInt($("#all_menu_layer_popup").css("height")) + 30;
+		         var almpLineHeight = almpHeight - 100;
+		         $(".almp_menu").css("height",almpHeight);
+		         $(".almp_menu_line").css("height",almpLineHeight);
+
+		         $(".almp_menu_line").each(function(index){
+		          	var leftIndex = (index + 1) * 123;
+		           	$(this).css("left", leftIndex);
+		         });
+
+
+			});*/

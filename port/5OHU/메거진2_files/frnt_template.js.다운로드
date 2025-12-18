@@ -1,0 +1,31 @@
+
+function cntntsNonTgRemove(){
+	$('.tmpTxt').each(function() {
+        const prnt = $(this).parents('.ui-tmplt');
+        const inf = $(this).text();
+        if(prnt.hasClass('cntnt-UiTmplt_11') || prnt.hasClass('cntnt-UiTmplt_12') || prnt.hasClass('cntnt-UiTmplt_13') || prnt.hasClass('cntnt-UiTmplt_17')){
+             if(inf.length < 1){
+               $(this).remove();
+            }
+        }
+    });
+
+	$('.ui-tmplt').each(function() {
+		if($(this).hasClass('cntnt-UiTmplt_11') || $(this).hasClass('cntnt-UiTmplt_12') || $(this).hasClass('cntnt-UiTmplt_13') || $(this).hasClass('cntnt-UiTmplt_17')){
+	        const infBx = $(this).find('.cUItmpInfBx');
+	        const tmpTxt = infBx.find('.tmpTxt');
+			let rtn = true;
+			tmpTxt.each(function(){
+				if($(this).text().length < 1){
+					return rtn;
+				}else{
+					rtn = false;
+					return rtn;
+				}
+			});
+			if(rtn == true){
+				infBx.remove();
+			}
+        }
+    });
+}

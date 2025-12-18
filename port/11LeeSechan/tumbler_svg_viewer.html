@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>텀블러 SVG 디자인</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f1eb 0%, #faf8f3 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 1200px;
+        }
+
+        h1 {
+            color: #006633;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+        }
+
+        .svg-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+            display: inline-block;
+        }
+
+        .info {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        .info h2 {
+            color: #006633;
+            margin-bottom: 20px;
+        }
+
+        .info ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info li {
+            padding: 10px 0;
+            color: #666;
+            border-bottom: 1px solid #f5f1eb;
+        }
+
+        .info li:last-child {
+            border-bottom: none;
+        }
+
+        .download-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: #006633;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .download-btn:hover {
+            background: #055229;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 102, 51, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>텀블러 디자인 SVG</h1>
+        
+        <div class="svg-container">
+            <svg width="400" height="800" xmlns="http://www.w3.org/2000/svg" id="tumblerSVG">
+                <defs>
+                    <!-- 그라데이션 정의 -->
+                    <linearGradient id="greenGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#006633;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#055229;stop-opacity:1" />
+                    </linearGradient>
+                    
+                    <!-- 그림자 필터 -->
+                    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+                        <feOffset dx="0" dy="4" result="offsetblur"/>
+                        <feComponentTransfer>
+                            <feFuncA type="linear" slope="0.3"/>
+                        </feComponentTransfer>
+                        <feMerge>
+                            <feMergeNode/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+                
+                <!-- 텀블러 배경 - 그린 계열 -->
+                <rect x="100" y="50" width="200" height="700" rx="100" ry="100" fill="#006633" stroke="#055229" stroke-width="2"/>
+                
+                <!-- 텀블러 뚜껑 -->
+                <rect x="110" y="30" width="180" height="30" rx="15" ry="15" fill="#006633"/>
+                
+                <!-- 텀블러 손잡이 -->
+                <path d="M 300 200 Q 330 200 330 280 Q 330 360 300 360" stroke="#006633" stroke-width="25" fill="none" stroke-linecap="round"/>
+                
+                <!-- 상단 골드 라인 -->
+                <line x1="120" y1="100" x2="280" y2="100" stroke="#d4af37" stroke-width="3" stroke-linecap="round"/>
+                
+                <!-- 하단 골드 라인 -->
+                <line x1="120" y1="700" x2="280" y2="700" stroke="#d4af37" stroke-width="3" stroke-linecap="round"/>
+                
+                <!-- 원형 로고 배경 - 크림 배경에 그린 로고 -->
+                <circle cx="200" cy="400" r="90" fill="#f5f1eb" stroke="#d4af37" stroke-width="5" filter="url(#shadow)"/>
+                
+                <!-- 로고 내부 S 텍스트 -->
+                <text x="200" y="425" font-family="Georgia, serif" font-size="80" font-weight="bold" fill="#006633" text-anchor="middle">S</text>
+            </svg>
+        </div>
+
+        <div class="info">
+            <h2>사용 방법</h2>
+            <ul>
+                <li><strong>SVG 파일 다운로드:</strong> 우클릭 → "다른 이름으로 저장" → tumbler_design.svg</li>
+                <li><strong>디자인 소프트웨어에서 사용:</strong> Adobe Illustrator, Figma, Inkscape 등에서 열기</li>
+                <li><strong>PNG로 변환:</strong> 디자인 소프트웨어에서 PNG로 내보내기</li>
+                <li><strong>크기 조정:</strong> SVG는 벡터 형식이라 무한 확대 가능</li>
+            </ul>
+            <a href="tumbler_design.svg" download class="download-btn">SVG 파일 다운로드</a>
+        </div>
+    </div>
+
+    <script>
+        // SVG를 이미지로 다운로드하는 기능 (선택사항)
+        function downloadSVG() {
+            const svg = document.getElementById('tumblerSVG');
+            const svgData = new XMLSerializer().serializeToString(svg);
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            const img = new Image();
+            
+            img.onload = function() {
+                canvas.width = img.width;
+                canvas.height = img.height;
+                ctx.drawImage(img, 0, 0);
+                canvas.toBlob(function(blob) {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'tumbler_design.png';
+                    a.click();
+                });
+            };
+            
+            img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)));
+        }
+    </script>
+</body>
+</html>
+

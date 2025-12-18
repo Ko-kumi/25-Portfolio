@@ -1,0 +1,59 @@
+
+AURA BLEND
+기운(감정)과 향을 조화시키다
+“Where scent meets emotion.”
+
+AURA (오라)
+
+“사람이나 공간이 풍기는 독특한 분위기·기운”
+즉, 감정·에너지·분위기를 상징하는 단어야.
+예: She has a calm aura. → “그녀는 차분한 기운을 가지고 있다.”
+
+BLEND (블렌드)
+
+“섞다, 조화시키다, 혼합하다”라는 뜻
+향기, 색, 감정 등을 섬세하게 조합한다는 의미로 자주 쓰여.
+예: A perfect blend of colors and scents. → “색과 향의 완벽한 조화”
+
+💬 영문 소개문 (About Section English ver.)
+
+AURA BLEND is a sensory brand that designs emotions through fragrance and color.
+We believe that every moment carries a unique aura — a tone of feeling that deserves to be expressed.
+Our diffusers blend delicate scents and hues to reflect your inner state, creating harmony between space and emotion.
+Discover your own aura, and let it blend beautifully with your everyday life.
+
+💬 한글 소개문 (About Section Korean ver.)
+AURA BLEND는 향과 색으로 감정을 디자인하는 감성 디퓨저 브랜드입니다.
+우리는 모든 순간마다 고유한 ‘오라(Aura)’가 존재한다고 믿습니다.
+섬세한 향기와 컬러의 조화를 통해, 당신의 내면의 감정을 공간 속에 표현합니다.
+오늘의 기분, 오늘의 향.
+당신만의 오라를 블렌딩하세요.
+
+
+Libre Baskerville ((영어
+font-family: "Libre Baskerville", serif;
+
+regular
+  font-weight: 400;
+  font-style: normal;
+
+bold
+  font-weight: 700;
+  font-style: normal;
+
+regular-italic
+  font-weight: 400;
+  font-style: italic;
+
+본문
+Noto Sans Korean
+  font-family: "Noto Sans KR", sans-serif;
+Noto Sans
+  font-family: "Noto Sans", sans-serif;
+
+영어
+Cormorant Garamond (글시체
+  font-family: "Cormorant Garamond", serif;
+
+Montserrat (동글체
+  font-family: "Montserrat", sans-serif;

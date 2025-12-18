@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>월간 날씨 - 날씨 음악 앱</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<style>
+    /* =======================================
+       index.html의 CSS 전체 (여기에 복사됨)
+       =======================================
+    */
+    @font-face {
+        font-family: 'NanumSquareRound';
+        src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_two@1.0/NanumSquareRound.woff') format('woff');
+        font-weight: normal;
+        font-display: swap;
+    }
+    @font-face {
+        font-family: 'Paperozi';
+        src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-1Thin.woff2') format('woff2');
+        font-weight: 100;
+        font-display: swap;
+    }
+    /* --- 기본 설정 --- */
+    :root {
+        --main-color: #A4DCFF;
+        --sub-color: #FFEC91;
+        --white-color: #FFFFFF;
+        --text-color: #333333;
+        --card-bg: rgba(255, 255, 255, 0.9);
+        --grey-text: #555;
+        --border-color: #eee;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    a {
+        text-decoration: none;
+        color: #333;
+    }
+
+    body {
+        font-family: 'NanumSquareRound';
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        background-color: #f0f2f5; /* 페이지 배경 */
+        color: var(--text-color);
+        padding: 20px 0; /* 위아래 여백 추가 */
+    }
+
+    img {
+        width: auto;
+        height: 40px;
+    }
+
+    body::-webkit-scrollbar {
+        display: none; /* 스크롤바 자체 숨김 */
+    }
+
+    /* --- 앱 컨테이너 --- */
+    .app-container {
+        width: 100%;
+        max-width: 375px; /* 아이폰 SE/X 기준 너비 */
+        background-color: var(--main-color);
+        border-radius: 20px;
+        padding: 25px 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        position: relative;
+        overflow: hidden; 
+        animation: slideInFromRight 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* 1. 헤더 */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 1.25rem;
+    }
+
+    .location {
+        font-weight: 700;
+    }
+
+    .location img{
+        width: 13px;
+        height: auto;
+        vertical-align: middle;
+    }
+
+    .menu-btn {
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+
+    /* ... (index.html의 모든 기존 CSS가 여기에 포함됩니다) ...
+       ... (중간 생략) ...
+    */
+    .site-footer {
+        text-align: center;
+        margin-top: 30px;
+        font-size: 0.75rem;
+        color: var(--grey-text);
+    }
+    .footer-links {
+        margin-bottom: 15px;
+    }
+    .footer-links a {
+        color: var(--grey-text);
+        text-decoration: none;
+        margin: 0 5px;
+        font-size: 0.7rem;
+    }
+    .footer-logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: 700;
+        color: var(--text-color);
+    }
+    .footer-logo img {
+        width: auto;
+        height: 20px;
+        margin-right: 5px;
+        border-radius: 50%;
+    }
+    
+    
+
+    /* =======================================
+       신규: 8. 월간 날씨 페이지 스타일
+       =======================================
+    */
+
+    /* ★ 추가: 꾸밈 요소 (구름) */
+    .deco-cloud-1, .deco-cloud-2 {
+        position: absolute;
+        width: 100px; /* 구름 크기 */
+        height: auto;
+        z-index: 1; /* 컨텐츠(z-index: 2) 뒤로 */
+        opacity: 0.5;
+        pointer-events: none; /* 클릭 방지 */
+    }
+    .deco-cloud-1 { 
+        top: 200px; /* 위치 조절 */
+        left: -20px; /* 왼쪽으로 살짝 삐져나가게 */
+    }
+    .deco-cloud-2 { 
+        top: 450px; /* 위치 조절 */
+        right: -15px; /* 오른쪽으로 살짝 삐져나가게 */
+    }
+
+    /* ★ 수정: 컨텐츠가 구름 위에 오도록 z-index 설정 */
+    .header, .monthly-calendar-section, .site-footer {
+        position: relative;
+        z-index: 2;
+        width: 100%; /* z-index 적용을 위해 width 명시 */
+    }
+
+
+    .monthly-calendar-section {
+        margin-top: 25px;
+    }
+
+    .monthly-title {
+        text-align: center;
+        font-size: 1.5rem;
+        font-weight: 700;
+        width: fit-content;
+        margin: 0 auto 15px auto;
+    }
+
+    .date-selector {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .date-selector select {
+        font-family: 'NanumSquareRound', sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        padding: 8px 12px;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        background: var(--white-color);
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        -webkit-appearance: none; /* iOS 기본 스타일 제거 */
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        background-size: 1em;
+        padding-right: 30px; /* 화살표 공간 확보 */
+    }
+
+    .calendar-card {
+        background: var(--white-color);
+        border-radius: 20px;
+        padding: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .calendar-header, .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        text-align: center;
+    }
+
+    .calendar-header {
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: var(--grey-text);
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--border-color);
+    }
+
+    .day-name.sunday { color: #E57373; } /* 일요일 */
+    .day-name.saturday { color: #64B5F6; } /* 토요일 */
+
+    .calendar-grid {
+        padding-top: 10px;
+        row-gap: 10px; /* ★ 수정: 셀 사이의 세로 간격 */
+    }
+
+    .calendar-day {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start; /* ★ 수정: 위에서부터 정렬 */
+        font-size: 0.8rem;
+        padding: 5px 0;
+        min-height: 90px; /* ★ 유지: 각 셀의 최소 높이 (정렬의 핵심) */
+    }
+    
+    /* ★ 추가: 날짜 클릭 효과 */
+    .calendar-day:not(.other-month) {
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+        border-radius: 10px; /* 호버 시 자연스럽도록 미리 추가 */
+    }
+    .calendar-day:not(.other-month):hover {
+        background-color: #f8f9fa;
+        transform: scale(1.05);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .calendar-day.other-month {
+        opacity: 0.4; /* 이전/다음 달 날짜 */
+    }
+    .calendar-day.other-month .date {
+        color: #bbb;
+    }
+
+    .calendar-day .date {
+        font-weight: 700;
+        font-size: 0.9rem;
+        margin-bottom: 5px;
+    }
+    /* 요일별 날짜 색상 */
+    .calendar-day.sunday .date { color: #E57373; }
+    .calendar-day.saturday .date { color: #64B5F6; }
+    
+    .calendar-day .weather-icon {
+        width: 30px; /* ★ 고정: 아이콘 크기 고정 */
+        height: 30px; /* ★ 고정: 아이콘 크기 고정 */
+        object-fit: contain; /* 이미지가 찌그러지지 않게 */
+        margin-bottom: 5px;
+    }
+
+    .calendar-day .temp-high {
+        font-weight: 700;
+        color: var(--text-color);
+        font-size: 0.85rem; /* ★ 추가: 폰트 크기 살짝 조절 */
+    }
+
+    .calendar-day .temp-low {
+        color: var(--grey-text);
+        font-size: 0.75rem;
+    }
+
+    @keyframes slideInFromRight {
+        from {
+            transform: translateX(100%); /* 오른쪽 밖에서 시작 */
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);   /* 제자리로 */
+            opacity: 1;
+        }
+    }
+    
+    /* ★ 추가: 페이드인 애니메이션 */
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .calendar-grid.fade-in {
+        animation: fadeIn 0.4s ease;
+    }
+    
+    /* ★ 추가: 상세 날씨 모달 스타일 */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+    }
+    .modal-overlay.show {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .modal-content {
+        background: var(--white-color);
+        width: 90%;
+        max-width: 320px; /* 최대 너비 */
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        text-align: center;
+        transform: scale(0.9);
+        transition: transform 0.3s ease;
+    }
+    .modal-overlay.show .modal-content {
+        transform: scale(1);
+    }
+
+    .modal-close-btn {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 1.8rem;
+        color: var(--grey-text);
+        cursor: pointer;
+        line-height: 1;
+    }
+    
+    #modal-date {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    #modal-icon {
+        width: 80px;
+        height: 80px;
+        object-fit: contain;
+        margin: 10px 0;
+    }
+
+    #modal-temps {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    #modal-description {
+        font-size: 0.9rem;
+        color: var(--grey-text);
+        margin-bottom: 20px;
+    }
+    
+    .modal-music-box {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 15px;
+    }
+    
+    .modal-music-box .title {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--main-color);
+        margin-bottom: 8px;
+    }
+    
+    #modal-music-recommendation {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--text-color);
+    }
+
+</style>
+
+<body>
+
+    <div class="app-container">
+        <header class="header">
+            <span class="location">
+                <img src="images/ping.png" alt="" class="location-img"> 
+                <a href="index.html">인사동</a>
+            </span>
+        </header>
+
+        <img src="images/cloud.png" alt="배경 구름" class="deco-cloud-1">
+        <img src="images/cloud.png" alt="배경 구름" class="deco-cloud-2">
+
+        <section class="monthly-calendar-section">
+            <h2 class="monthly-title">월간 날씨</h2>
+            
+            <div class="date-selector">
+                <select name="year" id="year-select">
+                    <option value="2025" selected>2025년</option>
+                    <option value="2024">2024년</option>
+                </select>
+                <select name="month" id="month-select">
+                    <option value="7">07월</option>
+                    <option value="8" selected>08월</option>
+                    <option value="9">09월</option>
+                </select>
+            </div>
+
+            <div class="calendar-card">
+                <div class="calendar-header">
+                    <div class="day-name sunday">일</div>
+                    <div class="day-name">월</div>
+                    <div class="day-name">화</div>
+                    <div class="day-name">수</div>
+                    <div class="day-name">목</div>
+                    <div class="day-name">금</div>
+                    <div class="day-name saturday">토</div>
+                </div>
+                
+                <!--
+                  ========================================
+                  이 .calendar-grid의 내용은 
+                  페이지 로드 시 JavaScript에 의해 8월 데이터로
+                  동적으로 채워집니다.
+                  ========================================
+                -->
+                <div class="calendar-grid">
+                    <!-- JavaScript가 이 안을 채울 것입니다 -->
+                </div>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <div class="footer-links">
+                <a href="#">날씨 제공: 기상청</a>
+                <a href="#">개인정보처리방침</a>
+                <a href="#">로그아웃</a>
+            </div>
+            <div class="footer-logo">
+                <img src="images/sunflower.png" alt="햇살날씨 로고">
+                <span>햇살날씨</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- ★ 신규: 상세 날씨 모달 HTML -->
+    <div class="modal-overlay" id="weather-modal">
+        <div class="modal-content">
+            <span class="modal-close-btn" id="modal-close-btn">&times;</span>
+            <div id="modal-date">8월 5일 (화)</div>
+            <img src="images/sunder.png" alt="날씨 아이콘" id="modal-icon">
+            <div id="modal-temps">최고 34° / 최저 27°</div>
+            <div id="modal-description">오후 한때 소나기, 뇌우를 동반할 수 있습니다.</div>
+            
+            <div class="modal-music-box">
+                <div class="title">♪ 오늘의 추천 음악</div>
+                <div id="modal-music-recommendation">비 오는 날 어울리는 재즈</div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =======================================
+         ★ 수정: 동적 달력 JavaScript
+         ======================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // ★ 요일 이름 배열 (모달에서 사용)
+            const dayNames = ["일", "월", "화", "수", "목", "금", "토"];
+
+            // 1. 월별 날씨 데이터 정의
+            // (2025년 기준: 7월 1일=화, 8월 1일=금, 9월 1일=월)
+            // ★ (수정) : 각 날짜에 description과 music 속성 추가
+            const monthlyWeatherData = {
+                '7': {
+                    startDay: 2, // 0=일, 1=월, 2=화
+                    days: [
+                        { icon: 'rain', alt: '비', high: 31, low: 25, desc: '장맛비가 종일 이어집니다.', music: '촉촉한 감성의 인디 음악' },
+                        { icon: 'rain', alt: '비', high: 30, low: 24, desc: '오전까지 비, 오후에 소강상태.', music: '차분한 Lo-fi Hiphop' },
+                        { icon: 'sunny', alt: '맑음', high: 33, low: 26, desc: '비가 그치고 맑고 더운 날씨.', music: '청량한 K-Pop 댄스곡' },
+                        { icon: 'cludy', alt: '흐림', high: 32, low: 26, desc: '구름이 많아 습하고 덥습니다.', music: '몽환적인 R&B Soul' },
+                        { icon: 'sunder', alt: '뇌우', high: 31, low: 25, desc: '대기 불안정으로 오후에 소나기.', music: '강렬한 락 사운드' },
+                        { icon: 'sunny', alt: '맑음', high: 34, low: 27, desc: '주말 나들이하기 좋은 맑은 날.', music: '신나는 드라이빙 뮤직' },
+                        { icon: 'sunny', alt: '맑음', high: 35, low: 28, desc: '본격적인 무더위 시작.', music: '시원한 여름 밴드 음악' },
+                        { icon: 'cludy', alt: '흐림', high: 33, low: 27, desc: '후텁지근한 날씨가 이어집니다.', music: '그루비한 펑크(Funk)' },
+                        { icon: 'rain', alt: '비', high: 32, low: 26, desc: '다시 장마전선의 영향권에 듭니다.', music: '감성적인 발라드' },
+                        { icon: 'rain', alt: '비', high: 31, low: 25, desc: '오전 내내 비가 내립니다.', music: '비 오는 날의 재즈' },
+                        { icon: 'sunny', alt: '맑음', high: 34, low: 27, desc: '맑지만 습도가 높은 날.', music: '밝고 경쾌한 팝송' },
+                        { icon: 'sunder', alt: '뇌우', high: 33, low: 26, desc: '오후 한때 강한 소나기 주의.', music: '웅장한 오케스트라' },
+                        { icon: 'sunny', alt: '맑음', high: 35, low: 28, desc: '야외 활동 시 자외선 주의.', music: '활기찬 어쿠스틱 팝' },
+                        { icon: 'sunny', alt: '맑음', high: 36, low: 28, desc: '폭염 주의보! 가장 더운 날.', music: '이열치열! 뜨거운 라틴 팝' },
+                        { icon: 'cludy', alt: '흐림', high: 34, low: 27, desc: '가끔 구름 사이로 해가 비춥니다.', music: '편안한 이지 리스닝' },
+                        { icon: 'rain', alt: '비', high: 33, low: 26, desc: '태풍의 간접 영향으로 비바람.', music: '다이나믹한 EDM' },
+                        { icon: 'cludy', alt: '흐림', high: 32, low: 26, desc: '태풍이 지나가고 흐린 하늘.', music: '마음을 다독이는 뉴에이지' },
+                        { icon: 'sunny', alt: '맑음', high: 34, low: 27, desc: '깨끗하고 맑은 하늘.', music: '상쾌한 모던락' },
+                        { icon: 'sunny', alt: '맑음', high: 35, low: 28, desc: '다시 찾아온 무더위.', music: '시원한 레게 음악' },
+                        { icon: 'sunder', alt: '뇌우', high: 33, low: 27, desc: '저녁 한때 소나기 예보.', music: '긴장감 있는 영화 OST' },
+                        { icon: 'sunny', alt: '맑음', high: 36, low: 28, desc: '불볕 더위가 기승을 부립니다.', music: '청량한 아이돌 서머송' },
+                        { icon: 'cludy', alt: '흐림', high: 35, low: 28, desc: '구름이 많아도 여전히 덥습니다.', music: '칠(Chill)한 힙합 비트' },
+                        { icon: 'rain', alt: '비', high: 32, low: 26, desc: '더위를 식혀주는 시원한 비.', music: '빗소리와 어울리는 클래식' },
+                        { icon: 'rain', alt: '비', high: 31, low: 25, desc: '오전까지 비, 오후에 갬.', music: '차분한 포크송' },
+                        { icon: 'cludy', alt: '흐림', high: 33, low: 26, desc: '다시 습도가 높아집니다.', music: '나른한 오후의 보사노바' },
+                        { icon: 'sunny', alt: '맑음', high: 35, low: 27, desc: '주말, 맑고 더운 날씨.', music: '친구들과 듣기 좋은 팝' },
+                        { icon: 'sunny', alt: '맑음', high: 36, low: 28, desc: '일요일, 완벽한 여름 날씨!', music: '활기찬 디스코 팝' },
+                        { icon: 'cludy', alt: '흐림', high: 34, low: 27, desc: '월요일, 구름 많은 하늘.', music: '월요병을 이기는 신나는 팝' },
+                        { icon: 'sunder', alt: '뇌우', high: 33, low: 26, desc: '오후 소나기, 우산 챙기세요.', music: '신비로운 앰비언트' },
+                        { icon: 'sunny', alt: '맑음', high: 35, low: 27, desc: '7월의 마지막 맑은 날.', music: '기분 좋은 멜로디의 팝' },
+                        { icon: 'sunny', alt: '맑음', high: 36, low: 28, desc: '7월 31일, 가장 더운 날.', music: '시원한 트로피컬 하우스' },
+                    ]
+                },
+                '8': {
+                    startDay: 5, // 0=일, 1=월, 2=화, 3=수, 4=목, 5=금
+                    days: [
+                        { icon: 'rain', alt: '비', high: 35, low: 28, desc: '8월의 시작, 뜨거운 비가 내립니다.', music: '열정적인 록 발라드' },
+                        { icon: 'cludy', alt: '흐림', high: 36, low: 27, desc: '주말, 구름이 껴도 폭염.', music: '편안한 주말의 어쿠스틱' },
+                        { icon: 'sunny', alt: '맑음', high: 37, low: 28, desc: '그늘을 찾게 되는 맑은 날.', music: '시원한 아이스커피와 재즈' },
+                        { icon: 'sunny', alt: '맑음', high: 38, low: 29, desc: '올여름 최고 기온 예상!', music: '이열치열! 신나는 댄스' },
+                        { icon: 'sunder', alt: '뇌우', high: 34, low: 27, desc: '오후 한때 소나기, 뇌우 동반.', music: '천둥소리 같은 덥스텝' },
+                        { icon: 'rain', alt: '비', high: 33, low: 26, desc: '더위를 식혀주는 비 소식.', music: '차분한 피아노 연주곡' },
+                        { icon: 'cludy', alt: '흐림', high: 35, low: 27, desc: '비가 그치고 다시 흐린 하늘.', music: '몽환적인 신스팝' },
+                        { icon: 'sunny', alt: '맑음', high: 36, low: 28, desc: '맑고 뜨거운 전형적인 여름.', music: '활기찬 밴드 사운드' },
+                        { icon: 'cludy', alt: '흐림', high: 35, low: 27, desc: '구름이 해를 가려도 덥습니다.', music: '나른한 R&B' },
+                        { icon: 'sunny', alt: '맑음', high: 37, low: 29, desc: '일요일, 폭염 경보!', music: '시원한 수박과 트로피컬 팝' },
+                        { icon: 'rain', alt: '비', high: 34, low: 26, desc: '오전 한때 비가 내립니다.', music: '감성적인 인디 음악' },
+                        { icon: 'cludy', alt: '흐림', high: 32, low: 25, desc: '한풀 꺾인 더위, 흐린 날.', music: '생각에 잠기게 하는 팝' },
+                        { icon: 'sunny', alt: '맑음', high: 34, low: 26, desc: '다시 맑은 하늘이 드러납니다.', music: '기분전환에 좋은 팝' },
+                        { icon: 'rain', alt: '비', high: 33, low: 26, desc: '국지성 호우에 주의하세요.', music: '마음이 편안해지는 연주곡' },
+                        { icon: 'sunder', alt: '뇌우', high: 31, low: 25, desc: '광복절, 천둥 번개를 동반한 비.', music: '웅장한 영화 사운드트랙' },
+                        { icon: 'sunny', alt: '맑음', high: 33, low: 26, desc: '비 갠 뒤 맑은 주말.', music: '신나는 드라이브 음악' },
+                        { icon: 'cludy', alt: '흐림', high: 34, low: 27, desc: '다시 구름이 많아집니다.', music: '편안한 이지 리스닝' },
+                        { icon: 'rain', alt: '비', high: 30, low: 24, desc: '기온이 살짝 내려간 비 오는 날.', music: '촉촉한 재즈 힙합' },
+                        { icon: 'rain', alt: '비', high: 29, low: 24, desc: '비가 이어지며 서늘한 느낌.', music: '어쿠스틱 발라드' },
+                        { icon: 'cludy', alt: '흐림', high: 31, low: 25, desc: '비는 그쳤지만 하늘은 흐림.', music: '감미로운 R&B' },
+                        { icon: 'sunny', alt: '맑음', high: 33, low: 26, desc: '오랜만에 쨍한 햇볕.', music: '밝고 희망찬 팝송' },
+                        { icon: 'cludy', alt: '흐림', high: 32, low: 26, desc: '구름 많은 날씨.', music: '그루비한 펑크' },
+                        { icon: 'sunny', alt: '맑음', high: 34, low: 27, desc: '주말, 맑고 더운 날씨.', music: '청량한 아이돌 음악' },
+                        { icon: 'sunny', alt: '맑음', high: 35, low: 28, desc: '8월의 마지막 일요일, 폭염.', music: '뜨거운 여름밤의 파티 음악' },
+                        { icon: 'sunder', alt: '뇌우', high: 33, low: 26, desc: '오후 늦게 뇌우 소식.', music: '강렬한 일렉트로닉' },
+                        { icon: 'rain', alt: '비', high: 31, low: 25, desc: '더위를 식히는 비가 내립니다.', music: '차분한 뉴에이지' },
+                        { icon: 'cludy', alt: '흐림', high: 30, low: 24, desc: '비가 그치고 흐린 하늘.', music: '몽환적인 앰비언트' },
+                        { icon: 'sunny', alt: '맑음', high: 32, low: 25, desc: '맑지만 바람이 불기 시작합니다.', music: '상쾌한 모던락' },
+                        { icon: 'cludy', alt: '흐림', high: 31, low: 25, desc: '구름이 많고 습한 날씨.', music: '편안한 Lo-fi' },
+                        { icon: 'rain', alt: '비', high: 29, low: 24, desc: '8월의 마지막을 적시는 비.', music: '센티멘탈한 발라드' },
+                        { icon: 'cludy', alt: '흐림', high: 30, low: 24, desc: '8월의 마지막 날, 흐림.', music: '차분한 어쿠스틱 팝' },
+                    ]
+                },
+                '9': {
+                    startDay: 1, // 0=일, 1=월
+                    days: [
+                        { icon: 'sunny', alt: '맑음', high: 32, low: 25, desc: '9월의 시작, 늦더위가 기승.', music: '새로운 시작을 위한 팝' },
+                        { icon: 'sunny', alt: '맑음', high: 31, low: 24, desc: '여전히 덥지만 하늘은 맑음.', music: '경쾌한 어쿠스틱 기타 연주곡' },
+                        { icon: 'cludy', alt: '흐림', high: 30, low: 24, desc: '구름이 끼며 더위가 주춤.', music: '감미로운 보사노바' },
+                        { icon: 'rain', alt: '비', high: 28, low: 22, desc: '가을을 재촉하는 비가 내립니다.', music: '비 오는 날의 클래식' },
+                        { icon: 'sunny', alt: '맑음', high: 30, low: 23, desc: '비 갠 뒤 맑고 상쾌한 날.', music: '청량한 밴드 음악' },
+                        { icon: 'sunny', alt: '맑음', high: 31, low: 24, desc: '주말, 맑은 가을 하늘!', music: '신나는 피크닉 음악' },
+                        { icon: 'cludy', alt: '흐림', high: 29, low: 23, desc: '구름 많은 일요일 오후.', music: '편안한 주말의 재즈' },
+                        { icon: 'sunny', alt: '맑음', high: 30, low: 22, desc: '맑고 쾌청한 날씨.', music: '상쾌한 아침을 여는 팝' },
+                        { icon: 'sunny', alt: '맑음', high: 29, low: 21, desc: '아침저녁으로 선선합니다.', music: '가을밤 산책을 위한 음악' },
+                        { icon: 'cludy', alt: '흐림', high: 28, low: 21, desc: '하늘에 구름이 가득합니다.', music: '차분한 Lo-fi' },
+                        { icon: 'rain', alt: '비', high: 27, low: 20, desc: '추석 연휴, 비 소식이 있습니다.', music: '감성적인 포크송' },
+                        { icon: 'sunder', alt: '뇌우', high: 26, low: 20, desc: '추석, 천둥 번개를 동반한 비.', music: '웅장한 영화 OST' },
+                        { icon: 'cludy', alt: '흐림', high: 28, low: 21, desc: '비가 그치고 흐린 하늘.', music: '마음을 다독이는 뉴에이지' },
+                        { icon: 'sunny', alt: '맑음', high: 30, low: 22, desc: '다시 맑아진 하늘.', music: '기분 좋은 멜로디의 팝' },
+                        { icon: 'sunny', alt: '맑음', high: 31, low: 23, desc: '낮에는 아직 덥습니다.', music: '활기찬 어쿠스틱 팝' },
+                        { icon: 'cludy', alt: '흐림', high: 29, low: 22, desc: '구름이 많은 날.', music: '그루비한 펑크' },
+                        { icon: 'sunny', alt: '맑음', high: 28, low: 20, desc: '완연한 가을 날씨.', music: '가을 감성 발라드' },
+                        { icon: 'sunny', alt: '맑음', high: 29, low: 21, desc: '쾌청한 하늘, 산책하기 좋은 날.', music: '신나는 인디 팝' },
+                        { icon: 'cludy', alt: '흐림', high: 27, low: 20, desc: '구름이 많아진 하늘.', music: '감미로운 R&B' },
+                        { icon: 'rain', alt: '비', high: 26, low: 19, desc: '가을비가 조용히 내립니다.', music: '빗소리와 어울리는 재즈' },
+                        { icon: 'sunny', alt: '맑음', high: 28, low: 20, desc: '비 갠 뒤 깨끗한 하늘.', music: '상쾌한 모던락' },
+                        { icon: 'sunny', alt: '맑음', high: 29, low: 21, desc: '청명한 가을 날씨.', music: '기분 좋은 멜로디의 팝' },
+                        { icon: 'cludy', alt: '흐림', high: 27, low: 20, desc: '다시 구름이 많아집니다.', music: '차분한 이지 리스닝' },
+                        { icon: 'sunny', alt: '맑음', high: 28, low: 19, desc: '아침 기온이 쌀쌀합니다.', music: '따뜻한 커피와 어울리는 음악' },
+                        { icon: 'sunny', alt: '맑음', high: 29, low: 20, desc: '맑고 높은 가을 하늘.', music: '경쾌한 컨트리 음악' },
+                        { icon: 'cludy', alt: '흐림', high: 27, low: 19, desc: '해가 일찍 지는 흐린 날.', music: '저녁 감성의 시티팝' },
+                        { icon: 'rain', alt: '비', high: 25, low: 18, desc: '기온이 뚝, 가을비가 내립니다.', music: '센티멘탈한 발라드' },
+                        { icon: 'sunny', alt: '맑음', high: 27, low: 19, desc: '주말, 맑지만 쌀쌀해요.', music: '따뜻한 어쿠스틱 팝' },
+                        { icon: 'sunny', alt: '맑음', high: 28, low: 20, desc: '9월의 마지막 일요일, 맑음.', music: '한 달을 마무리하는 연주곡' },
+                        { icon: 'cludy', alt: '흐림', high: 26, low: 19, desc: '9월의 마지막 날, 흐림.', music: '차분한 포크송' },
+                    ]
+                }
+            };
+
+            // 2. DOM 요소 선택
+            const yearSelect = document.getElementById('year-select');
+            const monthSelect = document.getElementById('month-select');
+            const calendarGrid = document.querySelector('.calendar-grid');
+            const monthlyTitle = document.querySelector('.monthly-title'); // ★ 추가: 제목
+            
+            // ★ 추가: 모달 DOM 요소
+            const modalOverlay = document.getElementById('weather-modal');
+            const modalCloseBtn = document.getElementById('modal-close-btn');
+            const modalDate = document.getElementById('modal-date');
+            const modalIcon = document.getElementById('modal-icon');
+            const modalTemps = document.getElementById('modal-temps');
+            const modalDescription = document.getElementById('modal-description');
+            const modalMusic = document.getElementById('modal-music-recommendation');
+
+
+            // 3. 달력 렌더링 함수
+            function renderCalendar(year, month) {
+                // ★ 수정: 제목 업데이트
+                monthlyTitle.textContent = `${year}년 ${month.padStart(2, '0')}월 날씨`;
+
+                // 선택한 월의 데이터 가져오기
+                const monthData = monthlyWeatherData[month];
+                if (!monthData) {
+                     calendarGrid.innerHTML = '<div style="text-align: center; padding: 20px; grid-column: 1 / -1;">데이터가 없습니다.</div>';
+                    return;
+                }
+
+                const startDay = monthData.startDay; // 0:일 ~ 6:토
+                const daysArray = monthData.days;
+
+                // 달력 그리드 비우기
+                calendarGrid.innerHTML = '';
+
+                let html = '';
+                let currentDayOfWeek = 0; // 0 = 일요일
+
+                // 1일 시작 전 빈 칸 채우기
+                for (let i = 0; i < startDay; i++) {
+                    const dayClass = (i === 0) ? 'sunday' : ''; // 일요일 칸에만 sunday 클래스 추가
+                    html += `<div class="calendar-day other-month ${dayClass}"></div>`;
+                    currentDayOfWeek++;
+                }
+
+                // 날짜 채우기
+                daysArray.forEach((day, index) => {
+                    const date = index + 1;
+                    
+                    // 요일 클래스 (일요일, 토요일)
+                    let dayClass = '';
+                    if (currentDayOfWeek === 0) {
+                        dayClass = 'sunday';
+                    } else if (currentDayOfWeek === 6) {
+                        dayClass = 'saturday';
+                    }
+
+                    // ★ 수정: 날짜 셀 HTML에 data 속성 추가
+                    html += `
+                        <div class="calendar-day ${dayClass}" 
+                             data-date="${date}"
+                             data-day-of-week="${currentDayOfWeek}"
+                             data-icon="${day.icon}"
+                             data-alt="${day.alt}"
+                             data-high="${day.high}"
+                             data-low="${day.low}"
+                             data-desc="${day.desc}"
+                             data-music="${day.music}">
+                            
+                            <span class="date">${date}</span>
+                            <img src="images/${day.icon}.png" alt="${day.alt}" class="weather-icon">
+                            <span class="temp-high">${day.high}°</span>
+                            <span class="temp-low">${day.low}°</span>
+                        </div>
+                    `;
+
+                    // 다음 요일로 이동 (7이 되면 0으로)
+                    currentDayOfWeek = (currentDayOfWeek + 1) % 7;
+                });
+
+                // 생성된 HTML을 그리드에 삽입
+                calendarGrid.innerHTML = html;
+                
+                // ★ 추가: 페이드인 효과 적용
+                calendarGrid.classList.remove('fade-in');
+                void calendarGrid.offsetWidth; // 브라우저 리플로우 강제
+                calendarGrid.classList.add('fade-in');
+            }
+
+            // ★ 추가: 모달 열기 함수
+            function openModal(dayElement) {
+                const data = dayElement.dataset;
+                const month = monthSelect.value;
+                const date = data.date;
+                const dayName = dayNames[parseInt(data.dayOfWeek, 10)];
+
+                modalDate.textContent = `${month}월 ${date}일 (${dayName})`;
+                modalIcon.src = `images/${data.icon}.png`;
+                modalIcon.alt = data.alt;
+                modalTemps.textContent = `최고 ${data.high}° / 최저 ${data.low}°`;
+                modalDescription.textContent = data.desc;
+                modalMusic.textContent = data.music;
+                
+                modalOverlay.classList.add('show');
+            }
+
+            // ★ 추가: 모달 닫기 함수
+            function closeModal() {
+                modalOverlay.classList.remove('show');
+            }
+
+            // 4. 이벤트 리스너 추가
+            
+            // ★ 수정: 년/월 선택 시 이벤트
+            function updateCalendarView() {
+                const selectedYear = yearSelect.value;
+                const selectedMonth = monthSelect.value;
+                // 2024년 데이터는 없으므로 2025년 데이터로 대체 (시뮬레이션)
+                // 실제로는 여기서 2024년 데이터를 fetch하거나 다른 데이터를 썼을 것입니다.
+                if (selectedYear === '2024') {
+                     // 2024년 7,8,9월 시작 요일 (참고: 7월 1일=월, 8월 1일=목, 9월 1일=일)
+                    const startDays2024 = { '7': 1, '8': 4, '9': 0 };
+                    monthlyWeatherData[selectedMonth].startDay = startDays2024[selectedMonth];
+                } else {
+                    // 2025년 7,8,9월 시작 요일 (7월 1일=화, 8월 1일=금, 9월 1일=월)
+                    const startDays2025 = { '7': 2, '8': 5, '9': 1 };
+                    monthlyWeatherData[selectedMonth].startDay = startDays2025[selectedMonth];
+                }
+                
+                renderCalendar(selectedYear, selectedMonth);
+            }
+            
+            monthSelect.addEventListener('change', updateCalendarView);
+            yearSelect.addEventListener('change', updateCalendarView);
+
+            // ★ 추가: 달력 날짜 클릭 이벤트 (이벤트 위임)
+            calendarGrid.addEventListener('click', (event) => {
+                // 클릭한 요소가 .calendar-day인지 확인
+                const dayElement = event.target.closest('.calendar-day:not(.other-month)');
+                if (dayElement) {
+                    openModal(dayElement);
+                }
+            });
+
+            // ★ 추가: 모달 닫기 이벤트
+            modalCloseBtn.addEventListener('click', closeModal);
+            modalOverlay.addEventListener('click', (event) => {
+                // 오버레이(배경) 클릭 시 닫기
+                if (event.target === modalOverlay) {
+                    closeModal();
+                }
+            });
+
+            // ★ 수정: 페이지 초기 로드 시 8월 데이터 렌더링
+            updateCalendarView();
+        });
+    </script>
+</body>
+</html>

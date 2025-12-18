@@ -1,0 +1,135 @@
+@charset "utf-8";
+
+/* --- 하단 scroll 애니메이션 --- */
+.scroll-indicator {
+    position: fixed; /* 화면에 고정 */
+    right: 120px; /* 오른쪽에서 120px 떨어진 위치 */
+    bottom: 0px; /* 화면 아래쪽에 붙임 */
+    display: flex;
+    flex-direction: row; /* 가로로 배치 */
+    align-items: center;
+    z-index: 0; /* 슬라이더(-1)보다는 위, 다른 콘텐츠(기본값 0)와 동일 레벨에 위치 */
+}
+
+/* 스크롤 인디케이터를 숨기기 위한 클래스 */
+.scroll-indicator.hidden {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.scroll-text {
+    font-size: 13px;
+    color: #fdfdfd; /* 텍스트 색상 */
+    margin-right: 5px; /* 선과의 간격 */
+    transform: rotate(-90deg); /* 텍스트를 세로로 회전 */
+    white-space: nowrap; /* 텍스트가 줄 바꿈되지 않도록 */
+    margin-top: -127px;
+    margin-right: -3px;
+    font-family: 'Suit';
+    font-weight: bold;
+    cursor: default;
+}
+
+.scroll-line {  
+    width: 1.5px; /* 세로 선의 너비 */    
+    height: 180px; /* 세로 선의 길이 */
+    background-color: rgba(224, 224, 224, 0.4); /* 세로 선의 색상 */
+    position: relative; /* 엄지손가락(thumb)의 위치를 위한 기준 */
+}
+
+.scroll-thumb {
+    width: 2.5px; /* 엄지손가락의 너비 */
+    height: 30px; /* 엄지손가락의 길이 */
+    background-color: #ffffff; /* 엄지손가락의 색상 */
+    position: absolute;
+    top: 0; /* 초기 위치: 맨 위 */
+    right: 0;
+    animation: scrollDown 1.5s infinite ease-in-out; /* 애니메이션 적용 */
+}
+
+
+
+/* --- 스크롤 애니메이션 --- */
+@font-face {
+    font-family: 'Suit';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_suit@1.0/SUIT-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+}
+
+/* 삼지창 애니메이션 정의 */
+.menu-icon-container {
+    width: 50px; /* 아이콘 전체 너비 */
+    height: 30px; /* 아이콘 전체 높이 (세 줄 포함) */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* 줄 사이에 공간 배분 */
+    cursor: pointer;
+    padding: 5px; /* 클릭 영역 확보 */
+    box-sizing: border-box;
+    position: relative; /* 자식 요소의 위치 기준 */
+}
+
+.menu-icon-line {
+    display: block;
+    background-color: #ffffff; /* 선 색상 (헤더 배경과 대비되게 흰색으로) */
+    transition: all 0.4s ease; /* 애니메이션 속도를 다른 요소와 동일하게 0.4초로 변경 */
+    position: absolute; /* X자 변환을 위한 절대 위치 */
+    right: 0;
+}
+
+/* 각 선의 초기 위치 설정 */
+.menu-icon-line:nth-child(1) {
+    top: 0;
+    height: 2.5px; /* 첫 번째 선 두께 */
+    width: 100%; /* 첫 번째 선 길이 */
+}
+.menu-icon-line:nth-child(2) {
+    top: 50%; /* 가운데 정렬 */
+    transform: translateY(-50%); /* 정확한 가운데 정렬 */
+    height: 2.5px; /* 두 번째 선 두께 */
+    width: 80%; /* 두 번째 선 길이 */
+}
+.menu-icon-line:nth-child(3) {
+    top: 100%; /* 아래쪽 정렬 */
+    transform: translateY(-100%); /* 정확한 아래 정렬 */
+    height: 2.5px; /* 세 번째 선 두께 */
+    width: 100%; /* 세 번째 선 길이 */
+}
+
+/* 'open' 클래스가 추가되었을 때 X자로 변환 */
+.menu-icon-container.open .menu-icon-line:nth-child(1) {
+    top: 50%;
+    width: 100%;
+    transform: translateX(-25%) translateY(-50%) rotate(45deg); /* 왼쪽으로 이동하며 회전 */
+}
+
+.menu-icon-container.open .menu-icon-line:nth-child(2) {
+    opacity: 0; /* 가운데 선을 투명하게 */
+}
+
+.menu-icon-container.open .menu-icon-line:nth-child(3) {
+    top: 50%;
+    width: 100%;
+    transform: translateX(-25%) translateY(-50%) rotate(-45deg); /* 왼쪽으로 이동하며 회전 */
+}
+
+@keyframes scrollDown {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(150px); /* 180px(선 높이) - 30px(막대 높이) */
+        opacity: 1;
+    }
+}
+
+@media (max-width: 1024px){
+    .scroll-indicator{
+        display: none;
+    }
+}

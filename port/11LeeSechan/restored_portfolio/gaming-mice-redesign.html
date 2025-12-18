@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>게이밍 마우스 | Star G</title>
+    <meta name="description" content="로지텍, 레이저, 커세어, 스틸시리즈, ASUS ROG 등 다양한 브랜드의 게이밍 마우스 제품 특징을 확인하고 나에게 맞는 마우스를 찾아보세요.">
+    <style>
+        :root {
+            --bg: #0b0d12;
+            --panel: #121522;
+            --panel-2: #161a2b;
+            --text: #e8ecf1;
+            --muted: #9aa4b2;
+            --brand: #00d4ff;
+            --brand-2: #0ff;
+            --accent: #7cf7ff;
+            --border: #242a3d;
+            --danger: #ff4d5a;
+            --success: #61d095;
+        }
+
+        /* Theme: Neon */
+        [data-theme="neon"] {
+            --bg: #07090f;
+            --panel: #0f1220;
+            --panel-2: #0b0f1a;
+            --text: #e9f8ff;
+            --muted: #9fd2e0;
+            --brand: #00ffd1;
+            --brand-2: #03f;
+            --accent: #5df9e9;
+            --border: #1b2240;
+        }
+
+        /* Theme: Minimal (dim light) */
+        [data-theme="minimal"] {
+            --bg: #0e1116;
+            --panel: #12161f;
+            --panel-2: #141a24;
+            --text: #f2f5f8;
+            --muted: #aab4c0;
+            --brand: #7aa2f7;
+            --brand-2: #9ab8ff;
+            --accent: #b5c6ff;
+            --border: #242a36;
+        }
+
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            background: radial-gradient(1200px 600px at 80% -10%, rgba(0, 212, 255, 0.08), transparent 60%),
+                        radial-gradient(900px 500px at -10% 20%, rgba(124, 247, 255, 0.06), transparent 50%),
+                        var(--bg);
+            color: var(--text);
+            font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+            line-height: 1.5;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        img { max-width: 100%; display: block; }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: saturate(160%) blur(12px);
+            background: linear-gradient(180deg, rgba(11,13,18,.85), rgba(11,13,18,.55));
+            border-bottom: 1px solid var(--border);
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            letter-spacing: .4px;
+        }
+        .brand-badge {
+            width: 28px; height: 28px;
+            border-radius: 8px;
+            background: radial-gradient(circle at 30% 30%, var(--brand-2), var(--brand) 55%, #007a99 100%);
+            box-shadow: 0 0 18px rgba(0, 212, 255, .45), inset 0 0 10px rgba(0, 212, 255, .35);
+        }
+        .nav {
+            margin-left: auto;
+            display: none;
+            gap: 14px;
+        }
+        .nav a {
+            padding: 8px 10px;
+            color: var(--muted);
+        }
+        .nav a:hover { color: var(--text); }
+        .menu-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 10px; cursor: pointer; }
+        .theme-select { background: transparent; color: var(--text); border: 1px solid var(--border); padding: 8px 12px; border-radius: 10px; }
+
+        /* Layout */
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .page-title { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 10px 0 18px; }
+        .page-title h1 { margin: 0; font-size: 28px; }
+        .subtitle { color: var(--muted); font-size: 14px; }
+
+        .layout { display: grid; grid-template-columns: 1fr; gap: 18px; }
+        .sidebar {
+            background: linear-gradient(180deg, var(--panel), var(--panel-2));
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+        }
+        .filters-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+        .filters-title { font-weight: 600; }
+        .clear-btn { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+
+        .filter-group { border-top: 1px dashed var(--border); padding-top: 12px; margin-top: 12px; }
+        .filter-group:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+        .filter-group h3 { margin: 0 0 8px; font-size: 14px; color: var(--accent); }
+        .option { display: flex; align-items: center; gap: 8px; margin: 6px 0; color: var(--text); font-size: 14px; }
+        .option input { accent-color: var(--brand); }
+
+        .content { display: flex; flex-direction: column; gap: 16px; }
+        .toolbar { display: flex; align-items: center; gap: 10px; }
+        .sort { margin-left: auto; background: transparent; color: var(--text); border: 1px solid var(--border); padding: 8px 12px; border-radius: 10px; }
+        .search { flex: 1 1 260px; min-width: 180px; background: transparent; color: var(--text); border: 1px solid var(--border); padding: 8px 12px; border-radius: 10px; }
+        .results { color: var(--muted); font-size: 13px; }
+
+        .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+        .empty { grid-column: 1 / -1; text-align: center; padding: 26px; color: var(--muted); border: 1px dashed var(--border); border-radius: 12px; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)); }
+        .card {
+            background: linear-gradient(180deg, #0f1322, #0c111d);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+        }
+        .card:hover { transform: translateY(-2px); border-color: rgba(0,212,255,.35); box-shadow: 0 8px 24px rgba(0, 212, 255, .08); }
+        .card-media { aspect-ratio: 4/3; background: radial-gradient(600px 300px at 50% 30%, rgba(0, 212, 255, .12), transparent 55%); display: grid; place-items: center; }
+        .card-media a { width: 100%; height: 100%; display: grid; place-items: center; }
+        .card-media img { max-width: 75%; max-height: 75%; width: auto; height: auto; object-fit: contain; transform-origin: center center; }
+        .mock-img { width: 72%; height: 60%; background: linear-gradient(135deg, #1f2437, #2a3350); border-radius: 28px 28px 18px 18px; position: relative; box-shadow: inset 0 0 20px rgba(255,255,255,.04), 0 10px 30px rgba(0,0,0,.5); }
+        .mock-img::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; box-shadow: 0 0 60px rgba(0,212,255,.15); }
+        .badge { position: absolute; top: 10px; left: 10px; background: rgba(0,212,255,.1); color: var(--brand); border: 1px solid rgba(0,212,255,.35); padding: 4px 8px; font-size: 12px; border-radius: 999px; }
+        .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+        .title { font-weight: 600; }
+        .meta { color: var(--muted); font-size: 12px; }
+        .description { color: var(--text); font-size: 13px; line-height: 1.4; margin: 4px 0 2px; opacity: 0.9; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; height: 36px; }
+        .price { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-top: auto; }
+        .price .strike { color: var(--muted); text-decoration: line-through; font-weight: 500; }
+        .cta-row { display: flex; gap: 8px; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); color: var(--text); background: transparent; cursor: pointer; }
+        .btn.primary { background: linear-gradient(180deg, rgba(0,212,255,.25), rgba(0,212,255,.15)); border-color: rgba(0,212,255,.45); box-shadow: inset 0 0 10px rgba(0,212,255,.25); }
+        .btn.primary:hover { filter: brightness(1.08); }
+
+        /* Variants (color swatches) */
+        .swatches { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; min-height: 24px; }
+        .swatch { border: 1px solid var(--border); background: transparent; color: var(--muted); padding: 4px 8px; border-radius: 999px; font-size: 12px; cursor: pointer; }
+        .swatch[aria-pressed="true"] { color: var(--text); border-color: rgba(0,212,255,.45); box-shadow: inset 0 0 6px rgba(0,212,255,.15); }
+
+        /* FAQ */
+        .faq { margin-top: 10px; background: linear-gradient(180deg, var(--panel), var(--panel-2)); border: 1px solid var(--border); border-radius: 14px; }
+        .faq h2 { margin: 0; padding: 14px; border-bottom: 1px dashed var(--border); }
+        .accordion { padding: 0 14px 14px; }
+        .accordion-item { border-bottom: 1px dashed var(--border); }
+        .accordion-item:last-child { border-bottom: 0; }
+        .accordion-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; cursor: pointer; }
+        .accordion-header .q { font-weight: 600; }
+        .accordion-header .icon { width: 20px; height: 20px; border-radius: 6px; border: 1px solid var(--border); display: grid; place-items: center; color: var(--muted); }
+        .accordion-panel { display: none; color: var(--muted); padding: 0 0 12px; }
+        .accordion-item.active .accordion-panel { display: block; }
+
+        /* Footer */
+        .footer { padding: 30px 20px 40px; color: var(--muted); text-align: center; }
+        .footer a { color: var(--accent); }
+
+        /* Mini cart */
+        .cart-btn { position: relative; background: transparent; color: var(--text); border: 1px solid var(--border); padding: 8px 12px; border-radius: 10px; cursor: pointer; }
+        .cart-badge { position: absolute; top: -6px; right: -6px; background: var(--brand); color: #000; font-weight: 700; font-size: 11px; border-radius: 999px; padding: 2px 6px; }
+        .cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(380px, 92vw); background: linear-gradient(180deg, var(--panel), var(--panel-2)); border-left: 1px solid var(--border); transform: translateX(100%); transition: transform .2s ease; z-index: 60; display: flex; flex-direction: column; }
+        .cart-drawer.open { transform: translateX(0); }
+        .cart-head { display: flex; align-items: center; justify-content: space-between; padding: 14px; border-bottom: 1px solid var(--border); }
+        .cart-list { flex: 1; overflow: auto; padding: 12px; display: grid; gap: 10px; }
+        .cart-item { display: grid; grid-template-columns: 56px 1fr auto; gap: 10px; align-items: center; border: 1px solid var(--border); border-radius: 10px; padding: 8px; background: #0c111d; }
+        .cart-thumb { width: 56px; height: 40px; border-radius: 8px; background: linear-gradient(135deg, #1f2437, #2a3350); }
+        .cart-name { font-size: 14px; }
+        .cart-qty { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+        .cart-qty button { background: transparent; color: var(--text); border: 0; padding: 6px 8px; cursor: pointer; }
+        .cart-qty span { padding: 0 10px; }
+        .cart-foot { border-top: 1px solid var(--border); padding: 12px 14px; display: grid; gap: 10px; }
+        .cart-row { display: flex; align-items: center; justify-content: space-between; }
+
+        /* Responsive */
+        @media (min-width: 960px) {
+            .nav { display: inline-flex; }
+            .menu-btn { display: none; }
+            .layout { grid-template-columns: 260px 1fr; }
+            .grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+        }
+        @media (min-width: 1200px) {
+            .grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" role="banner">
+        <div class="header-inner">
+            <a class="brand" href="#" aria-label="Star G Home">
+                <span class="brand-badge" aria-hidden="true"></span>
+                <span>Star G</span>
+            </a>
+            <nav class="nav" aria-label="Primary">
+                <a href="gaming-mice.html" class="active">게이밍 마우스</a>
+                <a href="gaming-keyboards.html">게이밍 키보드</a>
+                <a href="gaming-headsets.html">헤드셋</a>
+                <a href="racing-gear.html">레이싱 기어</a>
+                <a href="accessories.html">액세서리</a>
+            </nav>
+            <button class="menu-btn" type="button" aria-label="메뉴 열기" id="menuBtn">메뉴</button>
+            <button class="cart-btn" type="button" id="openCart">장바구니<span class="cart-badge" id="cartBadge" hidden>0</span></button>
+            <select id="themeSelect" class="theme-select" aria-label="테마 선택">
+                <option value="default">Modern</option>
+                <option value="neon">Neon</option>
+                <option value="minimal">Minimal</option>
+            </select>
+        </div>
+    </header>
+
+    <main class="container" role="main">
+        <div class="page-title">
+            <div>
+                <h1>게이밍 마우스</h1>
+                <div class="subtitle">무선/유선, 센서, 기능, 무게, 그립 등 다양한 필터로 나에게 맞는 게이밍 마우스를 찾아보세요.</div>
+            </div>
+        </div>
+
+        <section class="layout">
+            <aside class="sidebar" id="sidebar" aria-label="필터">
+                <div class="filters-header">
+                    <div class="filters-title">필터</div>
+                    <button class="clear-btn" id="clearFilters" type="button">모두 지우기</button>
+                </div>
+
+                <div class="filter-group" data-group="connectivity">
+                    <h3>연결</h3>
+                    <label class="option"><input type="checkbox" value="LIGHTSPEED">LIGHTSPEED 무선</label>
+                    <label class="option"><input type="checkbox" value="Wired">유선</label>
+                    <label class="option"><input type="checkbox" value="Bluetooth">블루투스</label>
+                </div>
+
+                <div class="filter-group" data-group="brand">
+                    <h3>브랜드</h3>
+                    <label class="option"><input type="checkbox" value="Logitech">로지텍</label>
+                    <label class="option"><input type="checkbox" value="Razer">레이저</label>
+                    <label class="option"><input type="checkbox" value="Corsair">커세어</label>
+                    <label class="option"><input type="checkbox" value="SteelSeries">스틸시리즈</label>
+                    <label class="option"><input type="checkbox" value="ASUS">ASUS ROG</label>
+                </div>
+
+                <div class="filter-group" data-group="series">
+                    <h3>시리즈</h3>
+                    <label class="option"><input type="checkbox" value="PRO">PRO 시리즈</label>
+                    <label class="option"><input type="checkbox" value="G">G 시리즈</label>
+                </div>
+
+                <div class="filter-group" data-group="features">
+                    <h3>기능</h3>
+                    <label class="option"><input type="checkbox" value="LIGHTSYNC">LIGHTSYNC RGB</label>
+                    <label class="option"><input type="checkbox" value="POWERPLAY">POWERPLAY 무선 충전</label>
+                    <label class="option"><input type="checkbox" value="LIGHTFORCE">LIGHTFORCE 스위치</label>
+                    <label class="option"><input type="checkbox" value="8000Hz">8000Hz 보고율</label>
+                </div>
+
+                <div class="filter-group" data-group="sensor">
+                    <h3>센서 유형</h3>
+                    <label class="option"><input type="checkbox" value="HERO2">HERO 2 (44K DPI)</label>
+                    <label class="option"><input type="checkbox" value="HERO25K">HERO 25K (25K DPI)</label>
+                </div>
+
+                <div class="filter-group" data-group="buttons">
+                    <h3>프로그래밍 가능한 버튼</h3>
+                    <label class="option"><input type="checkbox" value=">=10">10개 이상</label>
+                    <label class="option"><input type="checkbox" value="6-9">6~9개</label>
+                    <label class="option"><input type="checkbox" value="<=6">6개 이하</label>
+                </div>
+            </aside>
+
+            <section class="content">
+                <div class="toolbar">
+                    <input id="searchInput" class="search" type="search" placeholder="제품명, 브랜드, 설명 등으로 검색 (예: G502, 로지텍, 무선)">
+                    <div class="results" id="resultsText">총 0개</div>
+                    <div class="subtitle">정렬 기준</div>
+                    <select class="sort" id="sortSelect" aria-label="정렬 기준">
+                        <option value="featured">추천</option>
+                        <option value="new">신규</option>
+                        <option value="name">이름</option>
+                        <option value="price">가격</option>
+                    </select>
+                </div>
+
+                <div class="grid" id="productGrid" aria-live="polite">
+                    <!-- Cards rendered by JS -->
+                </div>
+
+                <section class="faq" aria-label="FAQ">
+                    <h2>자주 묻는 질문</h2>
+                    <div class="accordion" id="faq">
+                        <div class="accordion-item">
+                            <div class="accordion-header" role="button" tabindex="0">
+                                <div class="q">게이밍 마우스를 고를 때 무엇을 봐야 하나요?</div>
+                                <div class="icon">+</div>
+                            </div>
+                            <div class="accordion-panel">
+                                센서 정밀도, 무게, 그립 호환성, 버튼 수, 연결 방식을 확인하세요. HERO 계열 센서는 높은 DPI와 정밀한 트래킹을 제공합니다.
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header" role="button" tabindex="0">
+                                <div class="q">무선은 지연이 있지 않나요?</div>
+                                <div class="icon">+</div>
+                            </div>
+                            <div class="accordion-panel">
+                                최신 저지연 무선(예: LIGHTSPEED)은 유선과 유사한 응답성을 제공합니다. 배터리 관리만 신경 쓰면 됩니다.
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header" role="button" tabindex="0">
+                                <div class="q">버튼 수는 어떻게 고르면 좋을까요?</div>
+                                <div class="icon">+</div>
+                            </div>
+                            <div class="accordion-panel">
+                                FPS는 경량/적은 버튼이, MMO/MOBA는 다수의 프로그래밍 버튼이 유리합니다. 플레이 장르에 맞춰 선택하세요.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div>참고 디자인: Logitech G 게이밍 마우스 목록 페이지</div>
+        <div><a href="https://www.logitechg.com/ko-kr/products/gaming-mice.html" target="_blank" rel="noopener">공식 페이지 바로가기</a></div>
+    </footer>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-label="장바구니">
+        <div class="cart-head">
+            <strong>장바구니</strong>
+            <button class="btn" id="closeCart" type="button">닫기</button>
+        </div>
+        <div class="cart-list" id="cartList"></div>
+        <div class="cart-foot">
+            <div class="cart-row"><span>소계</span><strong id="cartSubtotal">0원</strong></div>
+            <button class="btn primary" type="button">결제하기</button>
+        </div>
+    </aside>
+
+    <script>
+        const sampleProducts = [
+            // 로지텍 제품
+            { id: 1, name: "G PRO X Superlight 2", brand: "Logitech", series: "PRO", connectivity: ["LIGHTSPEED"], features: ["LIGHTSYNC"], sensor: "HERO2", buttons: 5, price: 219000, tag: "PRO", weight: 60, grip: "Palm/Claw", use: "FPS/Competitive", description: "세계 최고의 프로 게이머들과 함께 설계된 울트라 경량 무선 게이밍 마우스", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/pro-x-superlight-2/new-gallery-assets-2025/pro-x-superlight-2-mice-top-angle-black-gallery-1.png?v=1", link: "", variants: [
+                { label: "블랙", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/pro-x-superlight-2/new-gallery-assets-2025/pro-x-superlight-2-mice-top-angle-black-gallery-1.png?v=1" },
+                { label: "핑크", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/pro-x-superlight-2/new-gallery-assets-2025/pro-x-superlight-2-mice-top-angle-pink-gallery-1-new.png?v=1" },
+                { label: "화이트", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/pro-x-superlight-2/new-gallery-assets-2025/pro-x-superlight-2-mice-top-angle-white-gallery-1.png?v=1" },
+            ], defaultVariant: 2 },
+            { id: 2, name: "G502 X Lightspeed", brand: "Logitech", series: "G", connectivity: ["LIGHTSPEED"], features: ["LIGHTSYNC", "LIGHTFORCE"], sensor: "HERO25K", buttons: 13, price: 199000, tag: "신규", weight: 102, grip: "All", use: "FPS/MOBA/RPG", description: "하이브리드 광학-기계식 스위치와 13개 프로그래밍 버튼을 갖춘 프리미엄 무선 마우스", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g502x-lightspeed/gallery/g502-x-lightspeed-mouse-top-angle-white-gallery-1.png?v=1", variants: [
+                { label: "화이트", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g502x-lightspeed/gallery/g502-x-lightspeed-mouse-top-angle-white-gallery-1.png?v=1" },
+                { label: "블랙", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g502x-lightspeed/gallery/g502-x-lightspeed-mouse-top-angle-black-gallery-1.png?v=1" }
+            ], defaultVariant: 0 },
+            { id: 3, name: "G305", brand: "Logitech", series: "G", connectivity: ["LIGHTSPEED"], features: [], sensor: "HERO25K", buttons: 6, price: 59900, tag: "베스트", weight: 99, grip: "Claw/Tip", use: "All", description: "가격 대비 최고의 성능을 자랑하는 인기 무선 게이밍 마우스", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g305/2025-update/g305-lightspeed-mouse-top-angle-white-gallery-1.png?v=1", variants: [
+                { label: "화이트", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g305/2025-update/g305-lightspeed-mouse-top-angle-white-gallery-1.png?v=1" },
+                { label: "블랙", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g305/2025-update/g305-lightspeed-mouse-top-angle-black-gallery-1.png?v=1" },
+                { label: "블루", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g305/2025-update/g305-lightspeed-mouse-top-angle-blue-gallery-1.png?v=1" }
+            ], defaultVariant: 0 },
+            { id: 4, name: "G102", brand: "Logitech", series: "G", connectivity: ["Wired"], features: ["LIGHTSYNC"], sensor: "HERO25K", buttons: 6, price: 39900, tag: "가성비", weight: 85, grip: "All", use: "All", description: "입문자에게 최적화된 RGB 조명이 있는 유선 게이밍 마우스", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g203/g203-gallery-1.png?v=1", variants: [
+                { label: "블루", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g203/g203-gallery-1.png?v=1" }
+            ], defaultVariant: 0 },
+            { id: 5, name: "G703", brand: "Logitech", series: "G", connectivity: ["LIGHTSPEED"], features: ["POWERPLAY"], sensor: "HERO25K", buttons: 6, price: 129000, tag: "POWERPLAY", weight: 95, grip: "Palm", use: "FPS/MOBA", description: "Powerplay 무선 충전 지원으로 영원한 배터리 걱정 없는 중형 마우스", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g703-hero/2025-update/g703-mouse-top-angle-gallery-1.png?v=1", variants: [
+                { label: "블랙", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g703-hero/2025-update/g703-mouse-top-angle-gallery-1.png?v=1" }
+            ], defaultVariant: 0 },
+            { id: 8, name: "G502 X Plus", brand: "Logitech", series: "G", connectivity: ["LIGHTSPEED"], features: ["LIGHTSYNC"], sensor: "HERO25K", buttons: 13, price: 229000, tag: "플러스", weight: 114, grip: "All", use: "FPS/MOBA/RPG", description: "더욱 아름다운 RGB 조명과 고급 스위치를 갖춘 G502의 최상급 버전", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g502x-plus/gallery/g502x-plus-gallery-2-black.png?v=1", variants: [
+                { label: "블랙", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g502x-plus/gallery/g502x-plus-gallery-2-black.png?v=1" },
+                { label: "화이트", image: "https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g502x-plus/gallery/g502x-plus-gallery-2-white-new.png?v=1" }
+            ], defaultVariant: 0 },
+            
+            // 레이저 제품
+            { id: 10, name: "DeathAdder V3 Pro", brand: "Razer", series: "G", connectivity: ["LIGHTSPEED"], features: ["LIGHTSYNC"], sensor: "Focus Pro 30K", buttons: 5, price: 199000, tag: "프로", weight: 63, grip: "Palm", use: "FPS/Competitive", description: "전설적인 에르고노믹 디자인과 30K DPI 센서의 완벽한 조합", image: "https://assets3.razerzone.com/LZufqyVl2jCUqKmH66_tKX2eRck=/300x300/https%3A%2F%2Fmedias-p1.phoenix.razer.com%2Fsys-master-phoenix-images-container%2Fhc9%2Fh51%2F9449963946014%2Fdeathadder-v3-pro-black-v2-500x500.png", variants: [], defaultVariant: 0, imageScale: 0.85 },
+            { id: 11, name: "Viper Mini Signature Edition", brand: "Razer", series: "G", connectivity: ["LIGHTSPEED"], features: ["LIGHTSYNC"], sensor: "Focus Pro 30K", buttons: 6, price: 249000, tag: "베스트", weight: 49, grip: "Claw/Tip", use: "FPS/Competitive", description: "매그네슘 합금 허니컴 구조로 제작된 초경량 프로 마우스", image: "https://kream-phinf.pstatic.net/MjAyNTA3MzBfNzIg/MDAxNzUzODYzMTUxOTMw.EAuSCZlLxpGyrOchrOE7Tk5Zgf9pow-z35l3GEEKU3sg.t1TL9HG-iNeFwKMMjx5jU0EEu7kvuPe45w8vpA6Qmpsg.PNG/a_0bc88e52b7b64f1ea626315037bea321.png", variants: [], defaultVariant: 0 },
+            { id: 12, name: "Basilisk V3 Pro", brand: "Razer", series: "G", connectivity: ["LIGHTSPEED"], features: ["LIGHTSYNC"], sensor: "Focus Pro 30K", buttons: 11, price: 189000, tag: "신규", weight: 112, grip: "All", use: "FPS/MOBA/RPG", description: "퀵 스위치로 DPI를 즉시 조절할 수 있는 듀얼 스크롤 휠 마우스", image: "https://assets2.razerzone.com/images/pnx.assets/62dd52710c7316e57f1107a6d8a0a14d/razer-basilisk-v3-pro.webp", variants: [], defaultVariant: 0, imageScale: 0.75 },
+            
+            // 커세어 제품
+            { id: 20, name: "Sabre RGB Pro", brand: "Corsair", series: "G", connectivity: ["LIGHTSPEED"], features: ["LIGHTSYNC"], sensor: "Marksman", buttons: 8, price: 99900, tag: "가성비", weight: 79, grip: "All", use: "FPS/MOBA", description: "부드러운 퀵스탑 마감과 정밀한 트래킹 센서를 갖춘 무선 마우스", image: "", variants: [], defaultVariant: 0 },
+            { id: 21, name: "Dark Core RGB PRO", brand: "Corsair", series: "G", connectivity: ["LIGHTSPEED"], features: ["LIGHTSYNC"], sensor: "PixArt PMW3391", buttons: 8, price: 139000, tag: "PRO", weight: 135, grip: "Palm", use: "All", description: "무선 충전 지원과 슬라이딩 핑거레스트가 있는 편안한 그립 마우스", image: "", variants: [], defaultVariant: 0 },
+            
+            // 스틸시리즈 제품
+            { id: 30, name: "Aerox 9 Wireless", brand: "SteelSeries", series: "G", connectivity: ["LIGHTSPEED"], features: [], sensor: "TrueMove Pro", buttons: 18, price: 199000, tag: "MMO", weight: 89, grip: "All", use: "MMO/RPG", description: "18개의 프로그래밍 버튼으로 MMO와 MOBA 게임에 최적화", image: "", variants: [], defaultVariant: 0 },
+            { id: 31, name: "Prime Wireless", brand: "SteelSeries", series: "G", connectivity: ["LIGHTSPEED"], features: [], sensor: "TrueMove Pro", buttons: 5, price: 149000, tag: "경량", weight: 80, grip: "Palm/Claw", use: "FPS/Competitive", description: "손목에 부담을 주지 않는 가벼운 무게와 티타늄 스위치", image: "", variants: [], defaultVariant: 0 },
+            
+            // ASUS ROG 제품
+            { id: 40, name: "ROG Harpe Ace", brand: "ASUS", series: "G", connectivity: ["LIGHTSPEED"], features: ["LIGHTSYNC"], sensor: "ROG AimPoint Pro", buttons: 6, price: 149000, tag: "신규", weight: 54, grip: "Claw/Tip", use: "FPS/Competitive", description: "독특한 마그네슘 허니컴 구조로 최고 수준의 내구성 제공", image: "", variants: [], defaultVariant: 0 },
+            { id: 41, name: "ROG Gladius III Wireless", brand: "ASUS", series: "G", connectivity: ["LIGHTSPEED"], features: ["LIGHTSYNC"], sensor: "ROG AimPoint Pro", buttons: 6, price: 119000, tag: "가성비", weight: 79, grip: "Palm", use: "All", description: "핫스왑 가능한 스위치와 3가지 연결 방식 지원", image: "", variants: [], defaultVariant: 0 }
+        ];
+
+        const grid = document.getElementById('productGrid');
+        const sidebar = document.getElementById('sidebar');
+        const clearFilters = document.getElementById('clearFilters');
+        const sortSelect = document.getElementById('sortSelect');
+        const themeSelect = document.getElementById('themeSelect');
+        const searchInput = document.getElementById('searchInput');
+        const resultsText = document.getElementById('resultsText');
+        const openCartBtn = document.getElementById('openCart');
+        const closeCartBtn = document.getElementById('closeCart');
+        const cartDrawer = document.getElementById('cartDrawer');
+        const cartList = document.getElementById('cartList');
+        const cartSubtotal = document.getElementById('cartSubtotal');
+        const cartBadge = document.getElementById('cartBadge');
+
+        function formatPrice(num) {
+            return num.toLocaleString('ko-KR') + '원';
+        }
+
+        function collectFilters() {
+            const groups = Array.from(sidebar.querySelectorAll('.filter-group'));
+            const active = {};
+            for (const group of groups) {
+                const key = group.getAttribute('data-group');
+                active[key] = Array.from(group.querySelectorAll('input:checked')).map(i => i.value);
+            }
+            return { ...active, search: searchInput.value.trim(), sort: sortSelect.value };
+        }
+
+        function filterProducts(products, filters) {
+            return products.filter(p => {
+                // brand
+                if (filters.brand && filters.brand.length && !filters.brand.includes(p.brand)) return false;
+                // connectivity
+                if (filters.connectivity && filters.connectivity.length) {
+                    if (!filters.connectivity.some(v => p.connectivity.includes(v))) return false;
+                }
+                // series
+                if (filters.series && filters.series.length && !filters.series.includes(p.series)) return false;
+                // features
+                if (filters.features && filters.features.length) {
+                    if (!filters.features.every(v => p.features.includes(v))) return false;
+                }
+                // sensor
+                if (filters.sensor && filters.sensor.length && !filters.sensor.includes(p.sensor)) return false;
+                // buttons
+                if (filters.buttons && filters.buttons.length) {
+                    const rule = filters.buttons[0];
+                    if (rule === ">=10" && !(p.buttons >= 10)) return false;
+                    if (rule === "6-9" && !(p.buttons >= 6 && p.buttons <= 9)) return false;
+                    if (rule === "<=6" && !(p.buttons <= 6)) return false;
+                }
+                // search - 개선된 검색 기능
+                if (filters.search) {
+                    const q = filters.search.toLowerCase().trim();
+                    if (!q) return true; // 검색어가 없으면 통과
+                    
+                    // 브랜드명 매핑 (영문 -> 한글)
+                    const brandMap = {
+                        'logitech': '로지텍',
+                        'razer': '레이저',
+                        'corsair': '커세어',
+                        'steelseries': '스틸시리즈',
+                        'asus': 'asus rog'
+                    };
+                    
+                    let matches = false;
+                    
+                    // 제품명에서 검색
+                    if (p.name.toLowerCase().includes(q)) matches = true;
+                    
+                    // 브랜드명에서 검색 (한글/영문 모두)
+                    if (!matches) {
+                        const brandLower = p.brand.toLowerCase();
+                        const brandKor = brandMap[brandLower] || '';
+                        if (brandLower.includes(q) || brandKor.toLowerCase().includes(q)) matches = true;
+                    }
+                    
+                    // 설명에서 검색
+                    if (!matches && p.description && p.description.toLowerCase().includes(q)) matches = true;
+                    
+                    // 태그에서 검색
+                    if (!matches && p.tag && p.tag.toLowerCase().includes(q)) matches = true;
+                    
+                    // 센서 정보에서 검색
+                    if (!matches && p.sensor && p.sensor.toLowerCase().includes(q)) matches = true;
+                    
+                    // 연결 방식에서 검색 (무선, 유선 등)
+                    if (!matches && p.connectivity && p.connectivity.some(c => {
+                        const cLower = c.toLowerCase();
+                        if (cLower.includes(q)) return true;
+                        // 한글 키워드 매핑
+                        if (q.includes('무선') && (cLower.includes('lightspeed') || cLower.includes('wireless'))) return true;
+                        if (q.includes('유선') && cLower.includes('wired')) return true;
+                        return false;
+                    })) matches = true;
+                    
+                    // 기능에서 검색
+                    if (!matches && p.features && p.features.some(f => f.toLowerCase().includes(q))) matches = true;
+                    
+                    if (!matches) return false;
+                }
+                return true;
+            });
+        }
+
+        function sortProducts(products, sortKey) {
+            const items = [...products];
+            if (sortKey === 'name') items.sort((a,b) => a.name.localeCompare(b.name, 'ko'));
+            if (sortKey === 'price') items.sort((a,b) => a.price - b.price);
+            return items;
+        }
+
+        function render(products) {
+            grid.innerHTML = '';
+            if (!products.length) {
+                const empty = document.createElement('div');
+                empty.className = 'empty';
+                empty.textContent = '맞는 제품이 없습니다. 필터를 조정하거나 검색어를 변경해 보세요.';
+                grid.appendChild(empty);
+                resultsText.textContent = '총 0개';
+                return;
+            }
+            for (const p of products) {
+                const card = document.createElement('article');
+                card.className = 'card';
+                const initialImg = (p.variants && p.variants[p.defaultVariant || 0]?.image) || p.image;
+                const scaleStyle = p.imageScale ? `style="transform: scale(${p.imageScale});"` : '';
+                const mediaInner = initialImg
+                    ? p.imageScale 
+                        ? `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative;"><img class="product-img" style="max-width: 75%; max-height: 75%; width: auto; height: auto; object-fit: contain;" ${scaleStyle} src="${initialImg}" alt="${p.name} 제품 이미지" loading="lazy" referrerpolicy="no-referrer"></div>`
+                        : `<img class="product-img" ${scaleStyle} src="${initialImg}" alt="${p.name} 제품 이미지" loading="lazy" referrerpolicy="no-referrer">`
+                    : `<div class="mock-img"></div>`;
+                const media = p.link
+                    ? `<a href="${p.link}" target="_blank" rel="noopener" aria-label="${p.name} 자세히 보기">${mediaInner}</a>`
+                    : mediaInner;
+                const details = p.link
+                    ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener">자세히</a>`
+                    : `<button class="btn" type="button">자세히</button>`;
+                const swatches = (p.variants && p.variants.length > 0)
+                    ? `<div class="swatches">${p.variants.map((v, idx) => `<button class="swatch" data-id="${p.id}" data-vidx="${idx}" aria-pressed="${idx === (p.defaultVariant || 0)}">${v.label}</button>`).join('')}</div>`
+                    : '';
+                const brandName = p.brand === "Logitech" ? "로지텍" : p.brand === "Razer" ? "레이저" : p.brand === "Corsair" ? "커세어" : p.brand === "SteelSeries" ? "스틸시리즈" : p.brand === "ASUS" ? "ASUS ROG" : p.brand;
+                const specs = `${p.weight ? p.weight + 'g' : ''} ${p.grip ? '· ' + p.grip : ''} ${p.use ? '· ' + p.use : ''}`.trim();
+                card.innerHTML = `
+                    <div class="card-media">
+                        ${media}
+                        <div class="badge">${p.tag}</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="title">${p.name}</div>
+                        <div class="meta">${brandName} · ${p.sensor} · ${p.connectivity.join(', ')}</div>
+                        <div class="description">${p.description || '&nbsp;'}</div>
+                        <div class="meta" style="font-size: 11px; margin-top: 4px;">${specs || '&nbsp;'}</div>
+                        ${p.variants && p.variants.length > 0 ? swatches : '<div style="min-height: 24px;"></div>'}
+                        <div class="price"><span>${formatPrice(p.price)}</span></div>
+                        <div class="cta-row">
+                            <button class="btn primary add-to-cart" data-id="${p.id}" type="button">장바구니</button>
+                            ${details}
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            }
+            resultsText.textContent = `총 ${products.length}개`;
+
+            // Fallback: if image fails to load, swap to mock image
+            grid.querySelectorAll('img.product-img').forEach(img => {
+                img.addEventListener('error', () => {
+                    const media = img.closest('.card-media');
+                    img.remove();
+                    const mock = document.createElement('div');
+                    mock.className = 'mock-img';
+                    const badge = media?.querySelector('.badge');
+                    if (badge) media.insertBefore(mock, badge); else media?.appendChild(mock);
+                }, { once: true });
+            });
+
+            // Variant switching
+            grid.querySelectorAll('.swatch[data-id]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const card = btn.closest('.card');
+                    const pid = Number(btn.getAttribute('data-id'));
+                    const vidx = Number(btn.getAttribute('data-vidx'));
+                    const prod = sampleProducts.find(p => p.id === pid);
+                    if (!prod || !prod.variants?.[vidx]) return;
+                    const url = prod.variants[vidx].image;
+                    const media = card.querySelector('.card-media');
+                    let img = card.querySelector('img.product-img');
+                    if (url) {
+                        if (img) {
+                            img.src = url;
+                            if (prod.imageScale) {
+                                img.style.transform = `scale(${prod.imageScale})`;
+                                // wrapper가 있으면 wrapper가 이미 중앙 정렬 처리함
+                            }
+                        } else if (media) {
+                            // replace mock with image
+                            const mock = media.querySelector('.mock-img');
+                            if (mock) mock.remove();
+                            const newImg = document.createElement('img');
+                            newImg.className = 'product-img';
+                            newImg.loading = 'lazy';
+                            newImg.referrerPolicy = 'no-referrer';
+                            newImg.alt = `${prod.name} 제품 이미지`;
+                            newImg.src = url;
+                            if (prod.imageScale) {
+                                newImg.style.maxWidth = '75%';
+                                newImg.style.maxHeight = '75%';
+                                newImg.style.width = 'auto';
+                                newImg.style.height = 'auto';
+                                newImg.style.objectFit = 'contain';
+                                newImg.style.transform = `scale(${prod.imageScale})`;
+                                // wrapper 생성
+                                const wrapper = document.createElement('div');
+                                wrapper.style.width = '100%';
+                                wrapper.style.height = '100%';
+                                wrapper.style.display = 'flex';
+                                wrapper.style.alignItems = 'center';
+                                wrapper.style.justifyContent = 'center';
+                                wrapper.style.position = 'relative';
+                                wrapper.appendChild(newImg);
+                                media.insertBefore(wrapper, media.querySelector('.badge'));
+                            } else {
+                                media.insertBefore(newImg, media.querySelector('.badge'));
+                            }
+                        }
+                    } else {
+                        // no URL: show mock placeholder
+                        if (img && media) {
+                            img.remove();
+                            const mock = document.createElement('div');
+                            mock.className = 'mock-img';
+                            const badge = media.querySelector('.badge');
+                            if (badge) media.insertBefore(mock, badge); else media.appendChild(mock);
+                        }
+                    }
+                    card.querySelectorAll('.swatch').forEach(s => s.setAttribute('aria-pressed', 'false'));
+                    btn.setAttribute('aria-pressed', 'true');
+                });
+            });
+        }
+
+        function apply(push = true) {
+            const filters = collectFilters();
+            const filtered = filterProducts(sampleProducts, filters);
+            const sorted = sortProducts(filtered, sortSelect.value);
+            render(sorted);
+            if (push) updateURLFromFilters(filters);
+            hookAddToCart();
+        }
+
+        // URL sync
+        function updateURLFromFilters(filters) {
+            const params = new URLSearchParams();
+            if (filters.search) params.set('q', filters.search);
+            if (filters.sort && filters.sort !== 'featured') params.set('sort', filters.sort);
+            ['brand','connectivity','series','features','sensor','buttons'].forEach(key => {
+                if (filters[key] && filters[key].length) params.set(key, filters[key].join(','));
+            });
+            const next = `${location.pathname}?${params.toString()}`;
+            history.replaceState(null, '', next);
+        }
+        function restoreFiltersFromURL() {
+            const params = new URLSearchParams(location.search);
+            const byComma = k => (params.get(k)?.split(',').filter(Boolean)) || [];
+            const mapCheck = (groupKey, values) => {
+                const group = sidebar.querySelector(`[data-group="${groupKey}"]`);
+                if (!group) return;
+                group.querySelectorAll('input[type="checkbox"]').forEach(i => {
+                    i.checked = values.includes(i.value);
+                });
+            };
+            searchInput.value = params.get('q') || '';
+            const sort = params.get('sort') || 'featured';
+            sortSelect.value = sort;
+            mapCheck('brand', byComma('brand'));
+            mapCheck('connectivity', byComma('connectivity'));
+            mapCheck('series', byComma('series'));
+            mapCheck('features', byComma('features'));
+            mapCheck('sensor', byComma('sensor'));
+            mapCheck('buttons', byComma('buttons'));
+        }
+
+        // Events
+        sidebar.addEventListener('change', apply);
+        searchInput.addEventListener('input', apply);
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                apply();
+            }
+        });
+        sortSelect.addEventListener('change', apply);
+        clearFilters.addEventListener('click', () => {
+            sidebar.querySelectorAll('input[type="checkbox"]').forEach(i => i.checked = false);
+            searchInput.value = '';
+            sortSelect.value = 'featured';
+            apply();
+        });
+
+        const mq = window.matchMedia('(min-width: 960px)');
+        function ensureSidebarVisibility() {
+            if (mq.matches) sidebar.style.display = '';
+        }
+        mq.addEventListener?.('change', ensureSidebarVisibility);
+        ensureSidebarVisibility();
+
+        // FAQ accordion
+        document.querySelectorAll('.accordion-header').forEach(h => {
+            function toggle() {
+                const item = h.parentElement;
+                const open = item.classList.contains('active');
+                document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+                if (!open) item.classList.add('active');
+            }
+            h.addEventListener('click', toggle);
+            h.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+        });
+
+        // Mini cart
+        const cart = [];
+        function updateCartBadge() {
+            const count = cart.reduce((s, it) => s + it.qty, 0);
+            if (count > 0) {
+                cartBadge.hidden = false;
+                cartBadge.textContent = String(count);
+            } else {
+                cartBadge.hidden = true;
+            }
+        }
+        function renderCart() {
+            cartList.innerHTML = '';
+            let subtotal = 0;
+            for (const it of cart) {
+                subtotal += it.price * it.qty;
+                const row = document.createElement('div');
+                row.className = 'cart-item';
+                row.innerHTML = `
+                    <div class="cart-thumb"></div>
+                    <div>
+                        <div class="cart-name">${it.name}</div>
+                        <div class="meta">${formatPrice(it.price)}</div>
+                    </div>
+                    <div class="cart-qty">
+                        <button data-id="${it.id}" data-act="dec" aria-label="감소">-</button>
+                        <span>${it.qty}</span>
+                        <button data-id="${it.id}" data-act="inc" aria-label="증가">+</button>
+                    </div>
+                `;
+                cartList.appendChild(row);
+            }
+            cartSubtotal.textContent = formatPrice(subtotal);
+            updateCartBadge();
+        }
+        function hookAddToCart() {
+            grid.querySelectorAll('.add-to-cart').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = Number(btn.getAttribute('data-id'));
+                    const product = sampleProducts.find(p => p.id === id);
+                    if (!product) return;
+                    const existing = cart.find(c => c.id === id);
+                    if (existing) existing.qty += 1; else cart.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
+                    renderCart();
+                    cartDrawer.classList.add('open');
+                });
+            });
+        }
+        cartList.addEventListener('click', (e) => {
+            const t = e.target.closest('button');
+            if (!t) return;
+            const id = Number(t.getAttribute('data-id'));
+            const act = t.getAttribute('data-act');
+            const it = cart.find(c => c.id === id);
+            if (!it) return;
+            if (act === 'inc') it.qty += 1;
+            if (act === 'dec') it.qty -= 1;
+            if (it.qty <= 0) {
+                const idx = cart.findIndex(c => c.id === id);
+                if (idx >= 0) cart.splice(idx, 1);
+            }
+            renderCart();
+        });
+        openCartBtn.addEventListener('click', () => cartDrawer.classList.add('open'));
+        closeCartBtn.addEventListener('click', () => cartDrawer.classList.remove('open'));
+
+        // Theme handling
+        function applyTheme(themeKey) {
+            const root = document.documentElement;
+            if (!themeKey || themeKey === 'default') {
+                root.removeAttribute('data-theme');
+            } else {
+                root.setAttribute('data-theme', themeKey);
+            }
+        }
+        const savedTheme = localStorage.getItem('starTheme') || 'default';
+        applyTheme(savedTheme);
+        themeSelect.value = savedTheme;
+        themeSelect.addEventListener('change', () => {
+            const value = themeSelect.value;
+            applyTheme(value);
+            localStorage.setItem('starTheme', value);
+        });
+
+        // Set provided external link for G PRO X Superlight 2 (id:1)
+        (function setInitialLinks(){
+            const item = sampleProducts.find(p => p.id === 1);
+            if (item) item.link = "https://www.coupang.com/vp/products/7762150767?itemId=25737700659&vendorItemId=92740648686&src=1042503&spec=10304025&addtag=400&ctag=7762150767&lptag=7762150767-25737700659&itime=20251030135542&pageType=PRODUCT&pageValue=7762150767&wPcid=17538378445120183357836&wRef=www.google.com&wTime=20251030135542&redirect=landing&gclid=Cj0KCQjw9obIBhCAARIsAGHm1mTGKlD6hiDV-rrlPqRuZtPWXG3vS7DAAgT3UP8lA1JLMabasxKOoDkaAhEpEALw_wcB&mcid=7f5ea17b859e4782b679f4701bb18cb5&campaignid=22815108882&adgroupid=";
+        })();
+
+        // Initial render with URL sync
+        restoreFiltersFromURL();
+        apply(false);
+    </script>
+</body>
+</html>
+
+

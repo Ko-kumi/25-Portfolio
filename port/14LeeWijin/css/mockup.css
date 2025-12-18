@@ -1,0 +1,460 @@
+@charset "UTF-8";
+
+/* ===== 목업 디자인 섹션 스타일 ===== */
+.section.mockup-section-wrapper {
+    padding: 0 !important;
+    background: linear-gradient(135deg, #fafafa 0%, #f0f0f0 50%, #fafafa 100%) !important;
+    position: relative;
+    overflow: hidden;
+    height: 100vh !important;
+}
+
+/* 그리드 패턴 배경 */
+.section.mockup-section-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 1;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* 미묘한 텍스처 오버레이 */
+.section.mockup-section-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(0, 0, 0, 0.01) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0, 0, 0, 0.01) 0%, transparent 50%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+#mockup-design {
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    margin: 0;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 104px;
+}
+
+#mockup-design h2 {
+    font-size: clamp(40px, 5vw, 64px);
+    text-align: center;
+    margin-bottom: 56px;
+    margin-top: 0;
+    color: #0f172a;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    position: relative;
+    padding-left: 0;
+    border-left: none;
+    text-transform: uppercase;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+#mockup-design h2::after {
+    display: none;
+}
+
+/* 새로운 레이아웃 컨테이너 */
+.mockup-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr;
+    gap: 16px;
+    width: 78%;
+    max-width: 1500px;
+    height: calc(100vh - 340px);
+    padding: 32px 32px 28px;
+    position: relative;
+    align-items: flex-start;
+    align-content: flex-start;
+}
+
+/* 왼쪽 섹션 */
+.mockup-left-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* 중앙 섹션 */
+.mockup-center-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* 오른쪽 섹션 */
+.mockup-right-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+
+/* 카드 공통 스타일 */
+.mockup-card {
+    position: relative;
+    background: #f5f7fa;
+    border: 2px solid rgba(15, 23, 42, 0.18);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1),
+                box-shadow 0.55s cubic-bezier(0.23, 1, 0.32, 1),
+                border-color 0.45s ease;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.mockup-card:hover {
+    transform: translateY(-12px) scale(1.05);
+    border-color: rgba(15, 23, 42, 0.28);
+    
+}
+
+/* 큰 카드 */
+.mockup-card-large,
+.mockup-card-medium-top,
+.mockup-card-medium-bottom,
+.mockup-card-small,
+.mockup-card-wide {
+    flex: none;
+    width: 100%;
+}
+
+.mockup-card-large {
+    height: 530px;
+}
+
+.mockup-card-medium-top,
+.mockup-card-medium-bottom {
+    height: 190px;
+}
+
+.mockup-card-small {
+    height: 150px;
+}
+
+.mockup-card-wide {
+    height: 320px;
+}
+
+.mockup-card-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1),
+                filter 0.45s ease;
+}
+
+.mockup-card:hover .mockup-card-cover {
+    transform: scale(1.08);
+}
+
+/* 목업 팝업 모달 */
+.popup-modal.popup-mockup-1,
+.popup-modal.popup-mockup-2,
+.popup-modal.popup-mockup-3,
+.popup-modal.popup-mockup-4,
+.popup-modal.popup-mockup-5,
+.popup-modal.popup-mockup-6 {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translate(-50%, -50%) scale(0.8) !important;
+    pointer-events: none !important;
+}
+
+body.popup-mockup-1-active .popup-modal.popup-mockup-1,
+body.popup-mockup-2-active .popup-modal.popup-mockup-2,
+body.popup-mockup-3-active .popup-modal.popup-mockup-3,
+body.popup-mockup-4-active .popup-modal.popup-mockup-4,
+body.popup-mockup-5-active .popup-modal.popup-mockup-5,
+body.popup-mockup-6-active .popup-modal.popup-mockup-6 {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translate(-50%, -50%) scale(1) !important;
+    pointer-events: auto !important;
+}
+
+body.popup-mockup-1-active::after,
+body.popup-mockup-2-active::after,
+body.popup-mockup-3-active::after,
+body.popup-mockup-4-active::after,
+body.popup-mockup-5-active::after,
+body.popup-mockup-6-active::after {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* 목업 팝업 이미지 컨테이너 */
+.popup-modal.popup-mockup-1,
+.popup-modal.popup-mockup-2,
+.popup-modal.popup-mockup-3,
+.popup-modal.popup-mockup-4,
+.popup-modal.popup-mockup-5,
+.popup-modal.popup-mockup-6 {
+    width: 94% !important;
+    max-width: 1400px !important;
+    height: auto !important;
+    max-height: 88vh !important;
+    padding: 56px 44px !important;
+    border-radius: 0;
+    border: 3px solid #111111;
+    box-shadow: 0 32px 72px rgba(17, 24, 39, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.popup-modal.popup-mockup-1 { background: #ffffff !important; }
+.popup-modal.popup-mockup-2 { background: #ffffff !important; }
+.popup-modal.popup-mockup-3 { background: #ffffff !important; }
+.popup-modal.popup-mockup-4 { background: #ffffff !important; }
+.popup-modal.popup-mockup-5 { background: #ffffff !important; }
+.popup-modal.popup-mockup-6 { background: #ffffff !important; }
+
+.popup-modal.popup-mockup-1 .popup-content,
+.popup-modal.popup-mockup-2 .popup-content,
+.popup-modal.popup-mockup-3 .popup-content,
+.popup-modal.popup-mockup-4 .popup-content,
+.popup-modal.popup-mockup-5 .popup-content,
+.popup-modal.popup-mockup-6 .popup-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.popup-images {
+    width: 100%;
+    max-width: 1350px;
+    display: flex;
+    gap: 32px;
+    align-items: stretch;
+    justify-content: center;
+}
+
+.popup-images img {
+    flex: 1 1 calc(33.333% - 22px);
+    min-width: 0;
+    height: 420px;
+    object-fit: cover;
+    border: 3px solid rgba(17, 24, 39, 0.85);
+    background: #ffffff;
+    box-shadow: 0 28px 42px rgba(15, 23, 42, 0.18);
+}
+
+/* 반응형 디자인 */
+@media (max-width: 1200px) {
+    .mockup-layout {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        height: auto;
+        min-height: 90vh;
+    }
+
+    .mockup-right-section {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .mockup-card-medium-top {
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .mockup-card-wide {
+        flex: 2;
+        min-width: 400px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .popup-modal.popup-mockup-1,
+    .popup-modal.popup-mockup-2,
+    .popup-modal.popup-mockup-3,
+    .popup-modal.popup-mockup-4,
+    .popup-modal.popup-mockup-5,
+    .popup-modal.popup-mockup-6 {
+        padding: 48px 32px !important;
+    }
+
+    .popup-images {
+        flex-wrap: wrap;
+        gap: 24px;
+    }
+
+    .popup-images img {
+        flex: 1 1 calc(50% - 24px);
+        height: 360px;
+    }
+}
+
+@media (max-width: 768px) {
+    #mockup-design {
+        height: 100vh;
+        padding: 20px 0;
+    }
+
+    #mockup-design h2 {
+        font-size: 3.5rem;
+        margin-bottom: 30px;
+        letter-spacing: 6px;
+    }
+
+    .mockup-layout {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 20px;
+        height: auto;
+        min-height: calc(100vh - 200px);
+    }
+
+    .mockup-left-section,
+    .mockup-center-section,
+    .mockup-right-section {
+        gap: 15px;
+    }
+
+    .mockup-card-small {
+        height: 180px;
+    }
+
+    .mockup-card-medium-top,
+    .mockup-card-medium-bottom {
+        height: 220px;
+    }
+
+    .mockup-card-wide {
+        height: 200px;
+    }
+
+    .popup-modal.popup-mockup-1,
+    .popup-modal.popup-mockup-2,
+    .popup-modal.popup-mockup-3,
+    .popup-modal.popup-mockup-4,
+    .popup-modal.popup-mockup-5,
+    .popup-modal.popup-mockup-6 {
+        width: 96% !important;
+        max-height: 88vh !important;
+        padding: 40px 28px !important;
+    }
+
+    .popup-images {
+        flex-direction: column;
+        gap: 22px;
+        align-items: center;
+    }
+
+    .popup-images img {
+        width: 100%;
+        max-width: 100%;
+        height: 320px;
+    }
+}
+
+@media (max-width: 480px) {
+    #mockup-design h2 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        letter-spacing: 4px;
+    }
+
+    .mockup-layout {
+        padding: 15px;
+        gap: 12px;
+        min-height: calc(100vh - 150px);
+    }
+
+    .mockup-card {
+        padding: 20px;
+    }
+
+    .mockup-card-small {
+        height: 150px;
+    }
+
+    .mockup-card-medium-top,
+    .mockup-card-medium-bottom {
+        height: 180px;
+    }
+
+    .mockup-card-wide {
+        height: 150px;
+    }
+
+    .popup-modal.popup-mockup-1,
+    .popup-modal.popup-mockup-2,
+    .popup-modal.popup-mockup-3,
+    .popup-modal.popup-mockup-4,
+    .popup-modal.popup-mockup-5,
+    .popup-modal.popup-mockup-6 {
+        width: 97% !important;
+        max-height: 94vh !important;
+        padding: 28px 20px !important;
+    }
+
+    .popup-images {
+        gap: 16px;
+    }
+
+    .popup-images img {
+        height: 240px;
+    }
+}
+
+/* 6번째 섹션일 때 토글 버튼 색상 변경 */
+body.section-mockup .toggle,
+body.section-mockup .toggle i,
+body.section-mockup .toggle .fa-plus {
+    color: #000000 !important;
+}
+
+body.section-mockup .toggle.active,
+body.section-mockup .toggle.active i,
+body.section-mockup .toggle.active .fa-plus {
+    color: #000000 !important;
+}
+
+body.section-mockup #top {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #000;
+}
+
+body.section-mockup #top:hover {
+    background-color: #333333 !important;
+}
+
+

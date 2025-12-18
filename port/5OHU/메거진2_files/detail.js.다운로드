@@ -1,0 +1,73 @@
+function mgznLstBtn(){
+	$('._prdctLstBtn').click(function(){
+		$('._prdctLstBx').addClass('on');
+		$('body').addClass('ovtFlwHddn');
+		$("#backView").css('display', 'block').css('z-index', '89');
+	});
+
+	$('.prdctLstClsBtn').click(function(){
+		$('._prdctLstBx').removeClass('on');
+		$('body').removeClass('ovtFlwHddn');
+		$('#backView').css('display', 'none');
+		$('#backView').removeAttr('style');
+	});
+}
+
+function rcmdProductActn(){
+	$('.scrllXRst').click(function(){
+		const sldlst = $(this).parents('.slideImgLst');
+		const cptn = sldlst.parents('.slideCntntsBox');
+		const sldInfBx = cptn.find('.sldInfBx');
+		const sld = sldlst.find('.sldImgBx');
+		const sldF = sldlst.find('.sldImgBx.frst');
+		const dt = sldInfBx.find('.inSbimg');
+		const dtF = sldInfBx.find('.inSbimg:eq(0)');
+
+		sldlst.css('margin-left','0px');
+		sld.removeClass('on');
+		sldF.addClass('on');
+		dt.removeClass('on');
+		dtF.addClass('on');
+	});
+}
+
+
+function popBackViewCls(){
+	$("#backView").click(function(){
+		$("._prdctLstBx.on").removeClass('on');
+		$('body').removeClass('ovtFlwHddn');
+    });
+}
+
+/* 매거진 속 제품 mo 노출조정 */
+function showMgnPrdct(){
+	let positionY = $(window).height(); // 화면의 높이
+	const mganPrdctBtn = $('._prdctLstBtn');
+	const mganDtlPg = $('._mgznDtlPg');
+	let startHght, endHght;
+
+	$(window).scroll(function(){
+		if((mganDtlPg.hasClass('_mgznSltnDtlPg')) || (mganDtlPg.hasClass('_mgznStryDtlPg'))){ // solution, story
+			startHght = $('._typ3TtlBx').get(0).getBoundingClientRect().top;
+			endHght = $('._edtrCntntsBx').get(0).getBoundingClientRect().top;
+		}else if(mganDtlPg.hasClass('_mgznIdeaDtlPg')){ // idea
+			startOffset = $('._typ2CntntsBx .makeTmpltBox').offset().top;
+			startHght = $('._typ2CntntsBx .makeTmpltBox').get(0).getBoundingClientRect().top;
+			endHght = $('._edtrCntntsBx').get(0).getBoundingClientRect().top;
+		}else if(mganDtlPg.hasClass('_mgznPrdctDtlPg')){  // 23.06.15 product 임시 추가
+			startHght = $('._typ1TtlBx').get(0).getBoundingClientRect().top;
+			endHght = $('._edtrCntntsBx').get(0).getBoundingClientRect().top;
+		}
+		if((positionY > startHght) && (positionY < endHght)){
+			mganPrdctBtn.addClass('on');
+		}else if ((positionY < startHght) || (positionY > endHght)){
+			mganPrdctBtn.removeClass('on');
+		}
+	})
+}
+
+$(function() {
+	mgznLstBtn();
+	popBackViewCls();
+	rcmdProductActn();
+});

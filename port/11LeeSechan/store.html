@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>스타벅스 매장 찾기 – 상세 소개</title>
+    <meta name="description" content="스타벅스 매장을 찾고, 드라이브 스루 및 리저브 매장을 탐색하는 상세 페이지입니다." />
+    <meta name="keywords" content="스타벅스 매장, 드라이브 스루, 리저브, 커뮤니티 스토어" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" />
+    <link rel="stylesheet" href="main.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+  </head>
+  <body>
+    <a href="#mainContent" class="skip-link">본문으로 건너뛰기</a>
+
+    <div class="page-loader" id="pageLoader" role="status" aria-label="페이지 로딩 중">
+      <div class="loader-content">
+        <div class="loader-logo">
+          <div class="loader-icon"></div>
+        </div>
+        <div class="loader-text">로딩 중...</div>
+        <div class="loader-progress">
+          <div class="loader-progress-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-root" id="previewRoot">
+      <header class="gnb" role="banner">
+        <div class="container">
+          <div class="gnb-row">
+            <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="primaryNav" id="navToggle" type="button">
+              <span aria-hidden="true">≡</span>
+            </button>
+            <a href="main.html" class="brand" aria-label="스타벅스 메인으로 이동">
+              <span class="brand-mark" aria-hidden="true">S</span>
+              <span>STARBUCKS</span>
+            </a>
+            <form class="search" role="search" aria-label="매장 검색">
+              <label for="store-search" class="sr-only">검색어 입력</label>
+              <input
+                type="search"
+                id="store-search"
+                name="q"
+                placeholder="매장명, 지역명, 서비스 검색"
+                aria-label="검색어 입력"
+                autocomplete="off"
+              />
+              <button type="submit" aria-label="검색 실행">검색</button>
+            </form>
+            <div class="gnb-actions">
+              <button class="btn" type="button" aria-label="포트폴리오 메인으로 이동" onclick="window.location.href='main.html';">메인으로</button>
+            </div>
+          </div>
+        </div>
+        <nav class="primary" id="primaryNav" aria-label="주요 메뉴">
+          <div class="container">
+            <div class="menu" role="menubar">
+              <a href="coffee.html" role="menuitem">COFFEE</a>
+              <a href="menu.html" role="menuitem">MENU</a>
+              <a href="store.html" role="menuitem" aria-current="page">STORE</a>
+              <a href="esg.html" role="menuitem">ESG</a>
+              <a href="rewards.html" role="menuitem">REWARDS</a>
+              <a href="news.html" role="menuitem">WHAT'S NEW</a>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      <main id="mainContent">
+        <section class="hero" aria-label="스타벅스 매장 찾기">
+          <div class="slides" role="presentation">
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&h=900&fit=crop&q=80');" aria-hidden="false">
+              <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&h=900&fit=crop&q=80" alt="스타벅스 매장 내부" loading="lazy" style="display: none;" />
+            </div>
+          </div>
+          <div class="hero-overlay" aria-hidden="true"></div>
+          <div class="hero-content">
+            <div class="hero-text-wrapper">
+              <div class="hero-badge">Store</div>
+              <h1>스타벅스 매장 찾기</h1>
+              <p class="hero-subtitle">가까운 매장을 찾고, 드라이브 스루와 리저브 매장 등 다양한 경험을 즐겨보세요.</p>
+              <div class="hero-cta-group">
+                <a href="#storeMapSection" class="cta cta-primary">
+                  <span>지도에서 찾기</span>
+                  <span class="cta-arrow">→</span>
+                </a>
+                <a href="#store-services" class="cta cta-secondary">
+                  <span>서비스별 매장</span>
+                  <span class="cta-arrow">→</span>
+                </a>
+              </div>
+              <div class="hero-features">
+                <div class="hero-feature-item">
+                  <span class="feature-icon">🚗</span>
+                  <span>Drive Thru</span>
+                </div>
+                <div class="hero-feature-item">
+                  <span class="feature-icon">⭐</span>
+                  <span>Reserve</span>
+                </div>
+                <div class="hero-feature-item">
+                  <span class="feature-icon">🤝</span>
+                  <span>Community Store</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fade" id="storeMapSection" aria-label="매장 지도">
+          <div class="container">
+            <div class="section-header">
+              <h2 class="section-title">지도로 매장 찾기</h2>
+              <p class="section-subtitle">원하는 위치를 선택하거나 서비스 필터를 활용해 매장을 쉽게 찾으세요.</p>
+            </div>
+            <div class="store-grid">
+              <div class="card store-map-container">
+                <form class="search" role="search" aria-label="매장 검색">
+                  <label for="store-keyword" class="sr-only">매장 검색어 입력</label>
+                  <input type="search" id="store-keyword" placeholder="지역명, 매장명, 서비스" aria-label="매장 검색어" autocomplete="off" />
+                  <button type="submit" aria-label="매장 검색 실행">검색</button>
+                </form>
+                <div id="storeMap" class="map" role="application" aria-label="매장 위치 지도"></div>
+              </div>
+              <div class="quick">
+                <button class="q" data-type="DT" type="button" aria-label="Drive Thru 매장 보기">Drive Thru (DT) 바로가기 <span aria-hidden="true">→</span></button>
+                <button class="q" data-type="Reserve" type="button" aria-label="Reserve 매장 보기">Reserve 바로가기 <span aria-hidden="true">→</span></button>
+                <button class="q" data-type="Community" type="button" aria-label="Community Store 매장 보기">Community Store 바로가기 <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="fade" id="store-services" aria-label="매장 서비스 안내">
+          <div class="container">
+            <div class="section-header">
+              <h2 class="section-title">서비스별 매장 안내</h2>
+              <p class="section-subtitle">매장별 제공 서비스와 추천 매장을 확인하세요.</p>
+            </div>
+            <div class="grid-3">
+              <article class="card tile">
+                <div class="tile-cover">
+                  <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop&q=80" alt="Drive Thru 매장" loading="lazy" decoding="async" width="600" height="400" />
+                </div>
+                <div class="tile-body">
+                  <h3>Drive Thru</h3>
+                  <p>차 안에서 편리하게 주문하고 픽업할 수 있는 드라이브 스루 매장. 주요 도로 및 고속도로 인근에 위치합니다.</p>
+                  <ul class="feature-list">
+                    <li>실시간 픽업 알림</li>
+                    <li>차량 번호 기반 간편 결제</li>
+                    <li>추천 매장: 양재 DT, 일산 백석 DT</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="card tile">
+                <div class="tile-cover">
+                  <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&h=400&fit=crop&q=80" alt="Reserve 매장" loading="lazy" decoding="async" width="600" height="400" />
+                </div>
+                <div class="tile-body">
+                  <h3>Reserve</h3>
+                  <p>프리미엄 원두와 추출 방식을 즐길 수 있는 리저브 매장. 전문 바리스타가 상주합니다.</p>
+                  <ul class="feature-list">
+                    <li>리저브 전용 음료 &amp; 디저트</li>
+                    <li>클로버 브루, 사이폰 추출</li>
+                    <li>추천 매장: 청담스타, 을지로, 홍대 리저브</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="card tile">
+                <div class="tile-cover">
+                  <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&h=400&fit=crop&q=80" alt="Community Store" loading="lazy" decoding="async" width="600" height="400" />
+                </div>
+                <div class="tile-body">
+                  <h3>Community Store</h3>
+                  <p>지역 사회와 함께 성장하는 커뮤니티 스토어. 매출의 일부가 지역 프로젝트에 기부됩니다.</p>
+                  <ul class="feature-list">
+                    <li>지역 청년 교육 프로그램</li>
+                    <li>장애인 고용 확대 매장</li>
+                    <li>추천 매장: 경기 광주, 대구 신세계</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="fade" aria-label="추천 매장 소개">
+          <div class="container">
+            <div class="section-header">
+              <h2 class="section-title">추천 매장</h2>
+              <p class="section-subtitle">특별한 콘셉트와 인테리어를 갖춘 매장을 만나보세요.</p>
+            </div>
+            <div class="grid-3">
+              <article class="card tile">
+                <div class="tile-cover">
+                  <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&h=400&fit=crop&q=80" alt="스타벅스 커뮤니티 스토어 경기 광주" loading="lazy" decoding="async" width="600" height="400" />
+                </div>
+                <div class="tile-body">
+                  <h3>스타벅스 커뮤니티 스토어 경기 광주</h3>
+                  <p>지역 청소년을 위한 교육 프로그램을 운영하는 커뮤니티 스토어.</p>
+                </div>
+              </article>
+              <article class="card tile">
+                <div class="tile-cover">
+                  <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&h=400&fit=crop&q=80" alt="한강 잠원 DT" loading="lazy" decoding="async" width="600" height="400" />
+                </div>
+                <div class="tile-body">
+                  <h3>한강 잠원 DT</h3>
+                  <p>한강 뷰를 즐기며 드라이브 스루 서비스를 이용할 수 있는 인기 매장.</p>
+                </div>
+              </article>
+              <article class="card tile">
+                <div class="tile-cover">
+                  <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&h=400&fit=crop&q=80" alt="서울 웨이브 아트센터점" loading="lazy" decoding="async" width="600" height="400" />
+                </div>
+                <div class="tile-body">
+                  <h3>서울 웨이브 아트센터점</h3>
+                  <p>한강 위 떠 있는 특별한 건축물에서 스타벅스 커피를 즐겨보세요.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer role="contentinfo">
+        <div class="container">
+          <div class="footer-content">
+            <div class="footer-section">
+              <h3>고객센터</h3>
+              <p class="footer-contact">
+                <strong>전화:</strong> <a href="tel:1522-3232">1522-3232</a><br />
+                <strong>운영시간:</strong> 월~일 09:00 - 18:00
+              </p>
+            </div>
+            <div class="footer-section">
+              <h3>빠른 링크</h3>
+              <nav aria-label="푸터 링크">
+                <ul class="footer-links">
+                  <li><a href="main.html#privacy">개인정보처리방침</a></li>
+                  <li><a href="main.html#terms">이용약관</a></li>
+                  <li><a href="main.html#contact">고객센터</a></li>
+                  <li><a href="main.html#faq">FAQ</a></li>
+                </ul>
+              </nav>
+            </div>
+            <div class="footer-section">
+              <h3>소셜 미디어</h3>
+              <div class="social-links">
+                <a href="https://www.facebook.com/starbuckskorea" target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a href="https://www.instagram.com/starbuckskorea" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://www.youtube.com/starbuckskorea" target="_blank" rel="noopener noreferrer">YouTube</a>
+              </div>
+            </div>
+            <div class="footer-section">
+              <h3>뉴스레터 구독</h3>
+              <form class="newsletter-form" aria-label="뉴스레터 구독">
+                <label for="store-newsletter" class="sr-only">이메일 주소</label>
+                <input type="email" id="store-newsletter" placeholder="이메일 주소 입력" aria-label="이메일 주소 입력" required />
+                <button type="submit" class="btn btn-primary" aria-label="구독하기">구독</button>
+              </form>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <p>© 2024 Starbucks Coffee Korea. 본 페이지는 리디자인 포트폴리오의 매장 상세 페이지입니다.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="main.js" defer></script>
+
+    <style>
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
+      }
+      .feature-list {
+        margin: 1.5rem 0 0;
+        padding-left: 0;
+        list-style: disc;
+        list-style-position: outside;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: center;
+      }
+      .feature-list li {
+        color: #444;
+        padding-left: 1.2rem;
+        margin-left: 0;
+        line-height: 1.6;
+        text-align: left;
+        width: auto;
+        min-width: 180px;
+        white-space: nowrap;
+      }
+    </style>
+  </body>
+</html>
+

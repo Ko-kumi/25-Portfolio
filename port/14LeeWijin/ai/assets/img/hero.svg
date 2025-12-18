@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-label="Hero illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef2ff"/>
+      <stop offset="100%" stop-color="#e0e7ff"/>
+    </linearGradient>
+    <linearGradient id="b1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="b2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="640" height="400" rx="24" fill="url(#bg)"/>
+  <!-- chat bubble left -->
+  <g transform="translate(80,80)">
+    <rect x="0" y="0" width="220" height="120" rx="16" fill="#ffffff" stroke="#c7d2fe"/>
+    <circle cx="28" cy="28" r="12" fill="#fee2e2"/>
+    <text x="50" y="33" font-family="Inter, Arial" font-size="14" fill="#334155">익명의 토끼12</text>
+    <rect x="20" y="52" width="180" height="12" rx="6" fill="#e5e7eb"/>
+    <rect x="20" y="72" width="140" height="12" rx="6" fill="#e5e7eb"/>
+  </g>
+  <!-- chat bubble right -->
+  <g transform="translate(360,160)">
+    <rect x="0" y="0" width="220" height="120" rx="16" fill="#eef2ff" stroke="#c7d2fe"/>
+    <circle cx="192" cy="28" r="12" fill="#ddd6fe"/>
+    <text x="20" y="33" font-family="Inter, Arial" font-size="14" fill="#4f46e5">AI</text>
+    <rect x="20" y="52" width="180" height="12" rx="6" fill="#e0e7ff"/>
+    <rect x="20" y="72" width="160" height="12" rx="6" fill="#e0e7ff"/>
+  </g>
+  <!-- accent bars -->
+  <rect x="60" y="330" width="160" height="8" rx="4" fill="url(#b1)"/>
+  <rect x="232" y="330" width="120" height="8" rx="4" fill="url(#b2)"/>
+</svg>
+
+

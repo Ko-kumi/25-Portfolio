@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA BLEND</title>
+    <!-- 폰트 import -->
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="" href="images/aura.png">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <a href="../main/AURA BLEND.html" class="logo">AURA BLEND</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#">about</a></li>
+                    <li><a href="#">fragrance</a></li>
+                    <li><a href="#">shop</a></li>
+                    <li><a href="#">event</a></li>
+                    <li><a href="#">community</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="#"><i class="fa-solid fa-magnifying-glass"></i></a>
+                <a href="#"><i class="fa-regular fa-user"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Product Detail Section -->
+        <div class="product-detail">
+            <div class="product-detail-content">
+                <div class="product-image-section">
+                    <div class="main-product-image">
+                        <img src="images/four-1.png" alt="AURA BLEND Product" id="mainProductImage">
+                    </div>
+                </div>
+
+                <div class="product-info-section">
+                    <h1>Black Cherry</h1>
+                    <p class="product-tagline">Daffodil Diffuser</p>
+                    
+                    <p class="product-description">
+                        AURA BLEND는 향과 색으로 감정을 디자인하는 감성 디퓨저 브랜드입니다.<br>
+                        우리는 모든 순간마다 고유한 '오라(Aura)'가 존재한다고 믿습니다.<br>
+                        섬세한 향기와 컬러의 조화를 통해, 당신의 내면의 감정을 공간 속에 표현합니다.
+                    </p>
+
+                    <!-- Product Options -->
+                    <div class="product-options">
+                        <h3>제품 선택</h3>
+                        <div class="option-images">
+                            <div class="option-item active" data-image="images/four-1.png">
+                                <img src="images/four-1.png" alt="">
+                                <span>단품</span>
+                            </div>
+                            <div class="option-item" data-image="images/pl-list-1.png">
+                                <img src="images/pl-list-1.png" alt="">
+                                <span>스프레이 세트</span>
+                            </div>
+                            <div class="option-item" data-image="images/pl-list-2.png">
+                                <img src="images/pl-list-2.png" alt="">
+                                <span>풀세트</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Expandable Details -->
+                    <div class="product-details">
+                        <div class="detail-section">
+                            <div class="detail-header" onclick="toggleDetail('contents')">
+                                <span>내용물</span>
+                                <span class="toggle-icon" id="contentsToggle">+</span>
+                            </div>
+                            <div class="detail-content" id="contentsDetail">
+                                <p>디퓨저 200ml / 6.7oz + 리드 스틱 5개 + 보존된 잎 + 인공 수선화 꽃 2개</p>
+                                <p>우아한 유리병은 리드 스틱과 진짜 보존된 녹색 잎이 들어있는 6.7oz입니다.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <div class="detail-header" onclick="toggleDetail('fragrance')">
+                                <span>향기</span>
+                                <span class="toggle-icon" id="fragranceToggle">+</span>
+                            </div>
+                            <div class="detail-content" id="fragranceDetail">
+                                <p>블랙 체리 특유의 달콤하고 신비로운 향을 위해</p>
+                                <p>포도와 사과의 단맛이 섞여 실내를 밝고 활기차게 만들어줍니다.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Price and Purchase -->
+                    <div class="purchase-section">
+                        <div class="price">₩89,000</div>
+                        <div class="purchase-buttons">
+                            <button class="add-to-cart-btn">장바구니</button>
+                            <button class="buy-now-btn">구매하기</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <div class="about">
+            <h2>About AURA BLEND</h2>
+            <p class="tii">내면의 휴식을 만나는 순간</p>
+            <p>본연의 향기를 담은 향 전문 브랜드 AURA BLEND는<br>
+            내면에서 느낄 수 있는 향기를 오롯이 담아<br>
+            당신의 순간을 편안함으로 가득 채웁니다.</p>
+            <a href="#" class="view-more" onclick="toggleMoreContent(event)">VIEW MORE</a>
+            
+            <div class="more-content" id="moreContent">
+                <p>AURA BLEND는 향과 색으로 감정을 디자인하는 감성 디퓨저 브랜드입니다.</p>
+                <p>우리는 모든 순간마다 고유한 '오라(Aura)'가 존재한다고 믿습니다.</p>
+                <p>섬세한 향기와 컬러의 조화를 통해, 당신의 내면의 감정을 공간 속에 표현합니다.</p>
+                <p class="english">AURA BLEND is a sensory brand that designs emotions through fragrance and color.</p>
+                <p class="english">We believe that every moment carries a unique aura — a tone of feeling that deserves to be expressed.</p>
+                <p class="english">Our diffusers blend delicate scents and hues to reflect your inner state, creating harmony between space and emotion.</p>
+                <a href="#" class="view-less" onclick="toggleMoreContent(event)">VIEW LESS</a>
+            </div>
+        </div>
+
+        <!-- Product Highlight / Carousel -->
+        <section class="product-carousel">
+            <h2>Featured Products</h2>
+            <div class="products">
+                <div class="product-card card-2 line-1">
+                    <div class="product-img citrus"></div>
+                    <h3>시트러스 트로브 디퓨저</h3>
+                    <span>가을 햇빛 아래 싱그러운 나무숲</span>
+                    <p class="cou">35,000원</p>
+                </div>
+                <div class="product-card card-2 line-1">
+                    <div class="product-img florist"></div>
+                    <h3>플로리스트 홈 세트</h3>
+                    <span>향기로운 꽃잎부터 싱그러운 줄기까지</span>
+                    <p class="cou">49,000원</p>
+                </div>
+                <div class="product-card card-2 line-1">
+                    <div class="product-img garden"></div>
+                    <h3>가든 라벤더 디퓨저</h3>
+                    <span>자연스러운 라벤더 특유의 달콤함</span>
+                    <p class="cou">28,700원</p>
+                </div>
+                <div class="product-card card-2 line-1">
+                    <div class="product-img deep"></div>
+                    <h3>포레스트 우드 스톤 디퓨저</h3>
+                    <span>고요한 새벽 울창한 나무숲</span>
+                    <p class="cou">39,000원</p>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="aura-blend-footer">
+    <div class="footer-container">
+        <div class="footer-col brand-info">
+            <h3 class="footer-title">AURA BLEND</h3>
+            <p class="brand-motto">Where scent meets emotion.</p>
+            <p class="cs-number">blend@aurablend.co.kr</p>
+            <p class="cs-hours">평일 10:00 - 17:00 (점심시간 제외)</p>
+        </div>
+        <div class="footer-col quick-links">
+            <h4 class="col-heading">NAVIGATION</h4>
+            <ul>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Shop</a></li>
+                <li><a href="#">Event</a></li>
+                <li><a href="#">Community</a></li>
+            </ul>
+        </div>       
+        <div class="footer-col legal-sns">
+            <h4 class="col-heading">LEGAL & CONTACT</h4>
+            <ul>
+                <li><a href="#" class="policy-link">이용약관</a></li>
+                <li><a href="#" class="policy-link">개인정보처리방침</a></li>
+                <li><a href="#">Q&A 게시판</a></li>
+            </ul>
+            <div class="sns-icons">
+                <a class="sns-placeholder"><img src="images/inst.png" alt="" width="25px"></a>
+                <a class="sns-placeholder"><img src="images/face.png" alt="" width="25px"></a>
+            </div>
+        </div>       
+    </div>
+    <div class="footer-bottom">
+        <p>(주)아우라 블렌드 | CEO: 이OO | 주소: 서울시 강남구 선릉로 1234 | 사업자번호: 123-45-67890</p>
+        <p>&copy; 2025 AURA BLEND. All Rights Reserved.</p>
+    </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>

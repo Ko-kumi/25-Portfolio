@@ -1,0 +1,416 @@
+@charset "UTF-8";
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap');
+
+        *{margin: 0; padding: 0;
+        box-sizing: border-box;}
+
+        ul
+        {list-style: none;}
+        
+        a
+        {text-decoration: none;
+        color: #FFF;}
+
+        body
+        {font-size: 0.8rem;
+        font-family: "Noto Sans KR", sans-serif;
+        letter-spacing: 1px;
+        line-height: 16px;
+        text-align: center;}
+
+        /*-------- header --------*/
+
+        header
+        {background: url(../image/mo\ 1.jpg);
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        width: 100%;
+        height: 600px;
+        position: relative;}
+
+        header img
+        {position: absolute;
+        left: 250px;
+        top: 22px;}
+
+        .logo
+        {position: absolute;
+        top: 24px;
+        left: 10%;
+        }
+
+
+
+        .nav
+        {width: 100%;
+        height: 80px;
+        background: #ffbada;}
+
+        .nav ul
+        {width: 80%;
+        height: inherit;
+        /* background: #fff; */
+        margin: auto;}
+
+        .nav ul li
+        {display: inline-block;
+        float: right;
+        height: 40px;
+        /* line-height: 40px; */
+        margin-top: 20px;
+        margin-bottom: 20px;}
+
+        .nav ul li a
+        {display: block;
+        height: inherit;
+        line-height: 35px;
+        color: #333;
+        padding: 0 20px;}
+
+        .nav ul li a:hover
+        {color: #fff;}
+
+        .nav ul li:first-child a
+        {border: 1px solid #333;
+        border-radius: 20px;}
+
+        .nav ul li:first-child a:hover
+        {background: #333;
+        color: #fff;}
+
+        .caption
+        {width: 100%;
+        /*position: relative;
+        overflow: hidden;*/}
+
+        .caption .left-btn,
+        .caption .right-btn
+        {width: 50px;
+        height: 50px;
+        background: #fff;
+        color: #333;
+        text-align: center;
+        line-height: 50px;
+        position: absolute;
+        font-size: 1.3rem;
+        border-radius: 30px;
+        opacity: 50%;
+        font-weight: bold;}
+
+        .caption .left-btn
+        {top: 310px;
+        left: 100px;}
+
+        .caption .title
+        {width: 100%;
+        text-align: center;
+        color:#f5f5f5;}
+
+        .caption h1
+        {padding: 230px 0 20px;
+        font-family: "Noto Sans KR", sans-serif;
+        font-size: 2.0rem;
+        text-shadow: 0 0 5px #1a1a1a;}
+
+        .caption h3
+        {font-family: "Noto Sans KR", sans-serif;
+        font-size: 1.3rem;
+       /* background: rgba(255, 255, 255, 0.5); */
+        width: 40%;
+        padding: 20px;
+        margin: auto;}
+
+        .caption .right-btn
+        {top: 310px;
+        right: 100px;}
+
+        .caption .left-btn:hover,
+        .caption .right-btn:hover
+        {background: #333;
+        color: #fff;
+        opacity: 85%;}
+
+        /*-------- section --------*/
+
+        section
+        {width: 100%;}
+
+        .container
+        {width: 920px;
+        margin: auto;}
+
+        .block
+        {height: 80px;}
+
+        .top-con-txt
+        {}
+
+        .top-con-txt h4
+        {text-align: center;}
+
+        .top-con-txt ul
+        {width: 100%;
+        overflow: hidden;
+        margin-left: 2.083333333333333% 0 0;}
+
+        .top-con-txt ul li
+        {text-align: center;
+        margin-left: 35px;
+        margin-bottom: 2.083333333333333%;}
+
+        .top-con-txt ul li:hover
+        {color: #ccc;}
+
+        .content-top,
+        .content-middle,
+        .content-top-con
+        {width: inherit;
+        COLOR: #333;}
+
+        .container p:first-child
+        {font-family: "Noto Sans KR", sans-serif;
+        font-size: 1.8rem;
+        font-weight: bold;
+        padding-bottom: 55px;}
+
+        .content-top .content
+        {}
+
+        .content-top .content ul
+        {overflow: hidden;}
+
+        .content-top .content ul li
+        {float: left;
+        width: 300px;
+        margin-right: 10px;}
+
+        .content-top img
+        {width: 100%;}
+
+        .content-top .content ul li:last-child
+        {margin: 0;}
+
+        .content-top .content ul li img
+        {}
+
+        .content-top .content ul li .txt
+        {}
+
+        .content-top .content ul li .txt h4
+        {padding: 7px 0;}
+
+        .content-top .content ul li .txt p
+        {color: #666;}
+
+        .article
+        {border-top: 1px solid #333;
+        border-bottom: 1px solid #333;
+        margin: 50px 0;
+        padding: 50px 0;}
+
+        .article h3
+        {font-family: "Noto Sans KR", sans-serif;
+        font-size: 1.8rem;
+        color: #333;
+        letter-spacing: ;
+        padding-bottom: 40px;}
+
+        .article > p
+        {font-family: "Noto Sans KR", sans-serif;
+        color: #666;
+        padding: 10px 0 20px;
+        font-size: 0.6rem;}
+
+        .article
+        {width: 1070px;
+        margin: 60px auto;
+        /* background: red; */}
+
+        .article img
+        {width: 340px;
+        height: 300px;
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+        box-shadow: 0px 0px 5px #666;}
+
+        .article .list
+        {width: inherit;
+        position: relative;
+        margin-bottom: 20px;}
+
+        .article .list ul
+        {overflow: hidden;}
+
+        .article .list ul li
+        {float: left;
+        margin-right: 10px;}
+
+        .article .list ul li:last-child
+        {margin: 0;}
+
+        .article .list ul li.list-pic
+        {position: relative;}
+
+        .article .list ul li:hover
+        {opacity: 55%;}
+
+        .article .list .list-txt
+        {border: 1px solid #acacac;
+        box-shadow: 0px 0px 5px #666;
+        border-top: 0;
+        padding: 15px 1px 1px;
+        border-bottom-left-radius: 10px;
+        border-bottom-right-radius: 10px;
+        font-size: 0.7rem;}
+        
+        .article .list .list-txt p 
+        {margin: 0;
+        line-height: 1.2;
+        font-size: 0.7rem;}
+
+        .article .list .list-txt strong 
+        {font-size: 1rem;
+        display: block;
+        margin-bottom: 2px;}
+
+        .content-top-con
+        {}
+
+        .content-top-con > p
+        {font-family: "Noto Sans KR", sans-serif;
+        color: #333;
+        padding: 10px 0 20px;}
+
+        .content-top-con > p.hi
+        {font-weight: bold;
+        font-size: 0.9rem;
+        line-height: 1.5;}
+
+        .content-top-con .bottom-nav
+        {width: 920px;}
+
+        .bottom-nav ul
+        {overflow: hidden;
+        border-bottom: 1px solid #333;
+        width: inherit;
+        height: 50px;}
+
+        .bottom-nav ul li
+        {float: left;
+        text-align: center;
+        line-height: 50px;
+        font-weight: bold;}
+
+        .bottom-nav ul li:first-child,
+        .bottom-nav ul li:last-child
+        {width: 300px;
+        border-right: 1px solid #333;}
+
+        .bottom-nav ul li:nth-child(2),
+        .bottom-nav ul li:nth-child(3)
+        {width: 160px;
+        border-right: 1px solid #333;}
+
+        .bottom-nav ul li:last-child
+        {border: 0;}
+
+        .bottom-nav ul li a
+        {color: #333;}
+
+        .bottom-nav ul li a:hover
+        {color: red;}
+
+        .container,
+        .article 
+        {width: 100%;
+        max-width: 1070px;}
+        
+    
+
+        .fixed
+        {position: relative;
+        width: 100%;
+        height: 600px;
+        background: url(../image/dog\ sia.gif);
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;}
+
+        .text1
+        {background: #f5f5f5;
+        position: absolute;
+        left: 400px;
+        top: 45%;
+        background: #333;
+        padding: 20px;
+        border-radius: 8px;
+        color: #f5f5f5;
+        line-height: 1.6;}
+
+        .text2
+        {background: #f5f5f5;
+        position: absolute;
+        left: 750px;
+        top: 45%;
+        background: #333;
+        padding: 20px;
+        border-radius: 8px;
+        color: #f5f5f5;
+        line-height: 1.6;}
+
+        .text3
+        {background: #f5f5f5;
+        position: absolute;
+        left: 1140px;
+        top: 45%;
+        background: #333;
+        padding: 20px;
+        border-radius: 8px;
+        color: #f5f5f5;
+        line-height: 1.6;}
+
+        .button1
+        {line-height: 1.6;}
+
+        .button2
+        {line-height: 1.6;}
+
+        .button3
+        {line-height: 1.6;}
+
+        footer
+        {width: 100%;
+        background: #333;
+        padding: 50px 0;
+        color: #ccc;
+        text-align: left;}
+
+        footer p:hover
+        {width: 210px;
+        color: #cccccc6d;}
+
+        footer .footer-content
+        {overflow: hidden;}
+
+        footer .footer-content div
+        {float: left;
+        width: 205px;
+        margin-right: 20px;}
+
+        footer .footer-content div:nth-child(2)
+        {margin-right: 60px;}
+
+        footer .footer-content div:last-child
+        {margin: 0;}
+
+        footer .footer-content h4
+        {color:#ffbada;
+        margin-bottom: 10px;}
+
+        footer .footer-content p
+        {padding: 7px 0;}
+
+        footer .footer-content hr
+        {border: 1px dotted #cccccc33;}
